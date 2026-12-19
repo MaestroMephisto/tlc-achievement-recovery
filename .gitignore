@@ -1,0 +1,27 @@
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local builds and personal save data
+/dist/
+/build/
+/.tlc-recovery-*/
+*.zip
+*.AlkSave
+*.alksave
+*.bak
+*.backup
+*.log
+.env
+.env.*
+[Ss]aves/
+[Ss]ave[Ss]lot[123]/
+[Ss]ave_*/
+lastSavedFolder.txt
