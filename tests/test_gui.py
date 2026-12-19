@@ -1,4 +1,6 @@
+import os
 from pathlib import Path
+import sys
 import tempfile
 import time
 import unittest
@@ -20,6 +22,8 @@ class ReportTests(unittest.TestCase):
         self.assertIsNotNone(failure)
 
 
+@unittest.skipIf(sys.platform == "darwin" and os.environ.get("GITHUB_ACTIONS") == "true",
+                 "Tk window tests require a desktop session on macOS")
 class RecoveryAppTests(unittest.TestCase):
     def setUp(self):
         if tk is None:
