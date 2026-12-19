@@ -14,6 +14,8 @@ Thumbs.db
 /build/
 /.tlc-recovery-*/
 *.zip
+*.rar
+/tests/fixtures/real/
 *.AlkSave
 *.alksave
 *.bak
@@ -25,3 +27,9 @@ Thumbs.db
 [Ss]ave[Ss]lot[123]/
 [Ss]ave_*/
 lastSavedFolder.txt
+
+# Local web build and browser test output
+/web/node_modules/
+/web/dist/
+/web/test-results/
+/web/playwright-report/

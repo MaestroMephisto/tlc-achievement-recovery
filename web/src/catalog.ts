@@ -1,0 +1,28 @@
+import type { RepairOption } from "./protocol";
+
+export const REPAIRS: readonly RepairOption[] = [
+    { id: "air-dancer", title: "Air Dancer", category: "Achievement",
+        summary: "Rearm the qualifying kill counter at 29.",
+        action: "Launch an enemy into the air and finish it with an aerial combo." },
+    { id: "shock-trooper", title: "Shock Trooper", category: "Achievement",
+        summary: "Rearm the opportunity-attack counter at 19.",
+        action: "Parry a yellow-flashing attack and kill the enemy with the opportunity attack." },
+    { id: "crystals", title: "All the Time in the World", category: "Achievement",
+        summary: "Rearm the Time Crystals counter at 9,999.",
+        action: "Earn Time Crystals again. More than one may be needed for the game to report the award." },
+    { id: "maneater", title: "The Maneater", category: "Achievement",
+        summary: "Reopen the saved actions after the already-defeated Manticore.",
+        action: "Load the test slot and let the game finish loading." },
+    { id: "parallel-universe", title: "Parallel Universe", category: "Achievement",
+        summary: "Reopen the saved actions after the already-defeated alternate Sargon.",
+        action: "Load the test slot and let the game finish loading." },
+    { id: "silver-claw", title: "The Silver Claw", category: "Ubisoft Core",
+        summary: "Restore the previously defeated one-enemy giant crab encounter.",
+        action: "Return to the giant crab in the Depths, break its armored claw with an Athra Surge and defeat it." },
+    { id: "mixologist", title: "Mixologist", category: "Ubisoft Core",
+        summary: "Return all three potion-efficiency upgrades and refund 1,950 Time Crystals and one Xerxes coin in the test copy.",
+        action: "Repurchase all three potion-efficiency upgrades from the Mage in the Haven." },
+    { id: "honorable-end", title: "An Honorable End", category: "Achievement", advanced: true,
+        summary: "Roll back the completed quest, temporarily clear nine insignias and restore two encounters.",
+        action: "If loading the slot is insufficient, defeat one restored warrior in the Depths or Tower of Silence. Restore the original afterward." },
+];

@@ -1,0 +1,186 @@
+# Prince of Persia: The Lost Crown — Recuperar logros pendientes sin empezar de nuevo
+
+[English](Guide_EN.md) · [Italiano](Guida_IT.md) · [Deutsch](Guide_DE.md) · **Español** · [Français](Guide_FR.md)
+
+**PC / Steam y Ubisoft Connect · Probado en una partida, diciembre de 2026**
+
+## Para qué sirve esta guía
+
+¿Has cumplido un objetivo en The Lost Crown pero el logro de Steam o el desafío de Ubisoft Connect sigue bloqueado? Comprueba primero si tu propia partida ya contiene el progreso requerido.
+
+En nuestro caso jugamos con la misma copia de Steam en un PC y un dispositivo portátil y transferimos la partida con la nube integrada de Ubisoft. Usamos una copia temporal de la partida, dejamos que el juego volviera a activar las recompensas y después restauramos el original. Recuperamos **siete logros y dos desafíos Core de Ubisoft Connect**. Se desconoce qué papel tuvieron las transferencias por la nube.
+
+| Logro | Método probado en el juego |
+|---|---|
+| Warrior Within | Identificar y usar el poder de Athra que faltaba. |
+| All the Time in the World | Reactivar el contador en 9.999 y volver a recoger cristales del tiempo. |
+| Air Dancer | Reactivar el contador en 29 y derrotar a un enemigo en el aire. |
+| Shock Trooper | Reactivar el contador en 19 y derrotar a un enemigo con un ataque de oportunidad. |
+| The Maneater | Repetir las acciones posteriores a la derrota de la mantícora. |
+| Parallel Universe | Repetir las acciones posteriores a la derrota del Sargon alternativo. |
+| An Honorable End | Retroceder temporalmente la misión completada a la fase del primer guerrero perdido y volver a derrotar a uno. |
+
+| Desafío Core de Ubisoft Connect | Método probado en el juego |
+|---|---|
+| The Silver Claw | Hacer reaparecer el cangrejo gigante y derrotarlo de nuevo. |
+| Mixologist | Devolver las tres mejoras ya compradas para la eficacia de las pociones y volver a comprarlas. |
+
+Los procedimientos se probaron manualmente en una partida de PC. El resultado del script Python original se comparó con los archivos modificados manualmente que funcionaron en el juego. Las pruebas automatizadas usan partidas sintéticas. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
+
+## 1. Localiza la partida y haz una copia de seguridad
+
+1. Guarda en un árbol Wak-Wak y cierra el juego por completo.
+2. En Windows, pega esta ruta en el Explorador de archivos:
+
+   ```text
+   %USERPROFILE%\Documents\My Games\Prince Of Persia The Lost Crown\
+   ```
+
+3. Entra en la carpeta de tu cuenta y abre `Saves`. Busca la ranura afectada (`SaveSlot1`, `SaveSlot2` o `SaveSlot3`). Si OneDrive administra Documentos, busca su ubicación real. En Linux o Steam Deck, la ruta de Windows está en el prefijo de compatibilidad de Proton (ID de la aplicación de Steam 2751000).
+4. Guarda una copia de **toda la carpeta `Saves`** fuera del directorio del juego. Crea una copia separada de la ranura.
+5. Comprime la carpeta completa de la ranura en un ZIP. Conserva la estructura:
+
+   ```text
+   SaveSlot1/
+       lastSavedFolder.txt
+       Save_<timestamp>/
+           PopSaveGameSlot1Index0.AlkSave
+           ...
+   ```
+
+En Windows, usa la opción de compresión ZIP del Explorador de archivos, PowerShell 7 o 7-Zip. `Compress-Archive` en Windows PowerShell 5.1 puede escribir barras invertidas en las rutas del ZIP, que el programa rechaza.
+
+`lastSavedFolder.txt` indica qué copia carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
+
+## 2. Examina la partida
+
+En la [aplicación web](https://maestromephisto.github.io/tlc-achievement-recovery/) puedes examinar partidas, comparar copias y preparar un ZIP de prueba separado. Los archivos se procesan localmente en el navegador.
+
+En la [interfaz gráfica](../README.md#graphical-interface), ejecuta `tlc_recovery_gui.py`, elige el ZIP de origen y pulsa **Inspect save**. Para preparar un ZIP de prueba, elige las reparaciones necesarias, confirma que ya cumpliste esos objetivos y pulsa **Create test ZIP**. Los ejemplos siguientes usan la línea de comandos.
+
+Coloca `tlc_achievement_recovery.py` junto al ZIP y usa Python 3.11–3.14. El programa funciona sin conexión y usa la biblioteca estándar de Python.
+
+```powershell
+py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
+```
+
+En Linux o macOS, usa `python3` en lugar de `py -3`. La inspección solo lee el archivo. Estos valores son sintéticos:
+
+```text
+Active save: Save_123
+Read-only assessment; 'Ended' is an internal state, NOT confirmation of a platform award.
+air-dancer           stat=37/30; quest=Ended; condition=Ended; condition count=0
+shock-trooper        stat=27/20; quest=Ended; condition=Ended; condition count=0
+crystals             stat=10007/10000; quest=Ended; condition=Ended; condition count=0
+maneater             quest=Ended
+parallel-universe    quest=Ended
+honorable-end        quest=Ended
+silver-claw          quest=Ended
+mixologist           potion efficiency=3/3
+Warrior Within: non-ended Athra conditions: Focus Anti Air
+```
+
+`Ended` es un estado interno. Compáralo con la lista de logros y desafíos de tu plataforma. Para consultar el progreso general del juego, también puedes usar el [Save Game Completion Analyzer de GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/).
+
+### Warrior Within
+
+Este logro exige usar los diez poderes de Athra del juego base. En nuestra partida quedaba abierta la condición `Focus Anti Air`, que corresponde a **Shahbaz' Spirit**. Equipa el poder que falta junto a un árbol Wak-Wak y úsalo en el juego. Si aparecen varias condiciones pendientes, usa sus poderes correspondientes. También puedes probar los diez uno por uno. Esta recuperación se hace sin modificar la partida.
+
+## 3. Prepara una partida temporal de prueba
+
+Usa `repair` solo para objetivos que ya hayas cumplido. Elige un nombre de salida nuevo en una carpeta local con permisos de escritura cuyo sistema de archivos admita enlaces duros, como NTFS, APFS o ext4. El programa abre el archivo de entrada en modo de solo lectura y se detiene si falta algún requisito o si el formato no es compatible. Mantén ambos ZIP en privado porque contienen tus datos de juego.
+
+Para cada prueba, parte de una copia de seguridad intacta y usa un nombre de salida diferente.
+
+### Logros con contador
+
+```powershell
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Air_TEST.zip --fix air-dancer --confirm-earned
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Shock_TEST.zip --fix shock-trooper --confirm-earned
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
+```
+
+- **Air Dancer:** Lanza a un enemigo débil al aire y remátalo con un combo aéreo. Repite la acción si hace falta.
+- **Shock Trooper:** Para un ataque con destello amarillo y derrota al enemigo con el ataque de oportunidad que sigue.
+- **All the Time in the World:** Recoge más cristales del tiempo. A veces el logro se activa tras conseguir varios.
+
+También puedes combinar Air Dancer y Shock Trooper con `--fix air-dancer shock-trooper`. En nuestra partida funcionó. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
+
+### The Maneater y Parallel Universe
+
+```powershell
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Bosses_TEST.zip --fix maneater parallel-universe --confirm-earned
+```
+
+Carga la copia y espera a que el juego termine de cargar. La derrota de los jefes se conserva en la partida. Se vuelven a activar los pasos posteriores. En nuestra partida no hizo falta combatir de nuevo.
+
+### The Silver Claw (Ubisoft Core)
+
+```powershell
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silver-claw --confirm-earned
+```
+
+Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con un poder de Athra y derrótalo. En nuestra partida hizo falta restaurar la aparición del cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
+
+### Mixologist (Ubisoft Core)
+
+```powershell
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Potions_TEST.zip --fix mixologist --confirm-earned
+```
+
+Usa esta reparación solo si ya has mejorado al máximo la **eficacia de las pociones**. La copia de prueba devuelve esa mejora al nivel cero, repone las existencias de la comerciante y devuelve 1.950 cristales del tiempo y una moneda de Jerjes.
+
+Vuelve a comprar las tres mejoras a la Maga en el Refugio. Repetir solo la última compra no resolvió el desafío cuando se quedó en 2/3. Restaura el original después de la prueba.
+
+### An Honorable End
+
+```powershell
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fix honorable-end --confirm-earned
+```
+
+Usa esta reparación solo si ya derrotaste a los ocho guerreros perdidos y al general y tu partida contiene sus insignias. La copia de prueba retrocede temporalmente la misión y retira esas nueve insignias. Evita seguir la historia con esta copia.
+
+1. Carga la copia de prueba y comprueba si aparece el logro.
+2. Si sigue pendiente, derrota a **uno** de los guerreros restaurados en las Profundidades o en la Torre del Silencio. En nuestro caso funcionó el de la Torre.
+3. Restaura la partida original.
+
+Hacer reaparecer a los guerreros sin más nos dio insignias duplicadas. El logro saltó tras retroceder la misión y retirar las insignias. La condición interna exacta sigue sin confirmarse. [Ubicación de los guerreros en PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
+
+## 4. Carga la copia, comprueba el logro y restaura el original
+
+1. Con el juego cerrado, extrae el ZIP de prueba en una carpeta temporal.
+2. Mueve la carpeta de la ranura actual a un lugar seguro o cámbiale el nombre. Copia la carpeta completa de prueba `SaveSlotN` en `Saves`. Evita una carpeta anidada como `SaveSlot1/SaveSlot1`.
+3. Inicia el juego con Steam y Ubisoft Connect conectados. Carga la ranura y realiza la acción que corresponda a la reparación.
+4. Comprueba el logro en la plataforma correspondiente. Los desafíos Core se consultan en Ubisoft Connect.
+5. Sal del juego por completo. Retira la ranura de prueba y restaura la copia original. Comprueba que se carga antes de volver a jugar o reanudar las transferencias por la nube.
+
+Restaura el original de inmediato si el juego no carga la copia de prueba o el logro sigue bloqueado.
+
+## 5. Detalles técnicos
+
+El archivo `.AlkSave` activo del formato probado contiene una cabecera externa de 1.074 bytes seguida de un flujo GZIP. Al descomprimirlo aparecen 21 bytes antes del JSON. Tras editar el archivo se actualizan las longitudes little-endian en las posiciones 1.058 y 1.066 (64 bits) y en la posición 17 de los datos descomprimidos (32 bits). La compresión recalcula el CRC y la longitud del bloque final de GZIP.
+
+| Objetivo | Misión interna | Hash de la estadística |
+|---|---|---:|
+| Air Dancer | `!AirDancer_KillNMEInTheAir` | 871282877 |
+| Shock Trooper | `!Fearless_DoOpportunityAttacks` | -1031447560 |
+| All the Time in the World | `!SpoilOfWar_EarnCrystals` | 459411207 |
+| Warrior Within | `!Silent Quest : Achievmeent WarriorWithin` | — |
+| The Maneater | `!MANTICORE MANAGEMENT` | — |
+| Parallel Universe | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
+
+Las estadísticas están en el bloque GameStats de GameManager. Los elementos de misión aparecen en `m_questElementsFlatList`. En las reparaciones con contador, el elemento 1 usa `m_currentCount`. El estado exterior de la misión `DataNotLoaded` suele conservarse.
+
+En los jefes se conserva la condición de derrota completada. Se reabre la secuencia principal y la acción siguiente queda pendiente con `DataNotLoaded`. Las posteriores quedan inactivas hasta que se ejecute esa acción. Para el cangrejo también hay que restaurar el estado de aparición. En Mixologist, las existencias de la comerciante deben coincidir con el estado del inventario y de las mejoras del jugador.
+
+El programa comprueba el JSON reconstruido, verifica el ZIP y confirma que solo cambia el archivo `.AlkSave` activo. Antes de asignar el nombre nuevo a la salida, compara el SHA-256 del archivo de entrada. Comprueba el logro y la ranura restaurada en el juego.
+
+## Fuentes y créditos
+
+- [Save Game Completion Analyzer de GMP / PoPRuns](https://steamcommunity.com/sharedfiles/filedetails/?id=3570109146) y [código fuente](https://github.com/PoPRuns/popruns.github.io/tree/main/pop-tlc/save-analyzer).
+- [PCGamingWiki, rutas de las partidas y Proton](https://www.pcgamingwiki.com/wiki/Prince_of_Persia%3A_The_Lost_Crown).
+- [Ayuda de Ubisoft para partidas ausentes o dañadas en Steam](https://www.ubisoft.com/en-us/help/article/000109503). La página no confirma este fallo de los logros.
+- [Precios de las mejoras de las pociones](https://guides4gamers.com/prince-of-persia-the-lost-crown/pois/vendors/).
+- [Desafíos Core de Ubisoft Connect](https://www.exophase.com/game/prince-of-persia-the-lost-crown-uplay/challenges/).
+
+Esta guía es un recurso independiente de la comunidad. El repositorio solo incluye datos de prueba sintéticos.

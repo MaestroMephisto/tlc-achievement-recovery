@@ -86,19 +86,65 @@ def fixture():
         wave = {
             "@type": "Fixture.WaveSpawner", "m_IsWaveCleared": True,
             "m_CurrentSpawnCount": 1, "m_MaxUnitsAlivePossible": 1, "m_unitsData": [],
+            "m_availableSpawnIndexes": [], "m_indicesToSpawn": [],
+            "m_CurrentUnitsAliveCount": 0, "m_CurrentSpawnIndex": 0,
+            "m_RespawnPossibleTime": 0, "m_LastTimeStamp": 0,
+            "m_InitialDelayDone": True, "m_WaitRespawnPossible": False, "m_isFinished": True,
         }
         levels.append({"m_sceneName": scene, "m_entities": [
             {"m_objectGUID": object_id, "m_frames": [{"m_dataList": [
-                {}, {"m_isComplete": True, "m_data": [wave]},
-                {"m_isActive": False, "m_isComplete": True},
+                {}, {"@type": "Fixture.GameplayElementActionSaveData", "m_isComplete": True, "m_data": [wave]},
+                {"@type": "Fixture.GPEActivationSaveData", "m_isActive": False, "m_isComplete": True},
             ]}]},
         ]})
     return {"m_list": levels, "unrelated": "Synthetic root record"}
 
 
+def incompatible_layouts():
+    def crab_fixture():
+        data = fixture()
+        return data, data["m_list"][2]["m_entities"][0]["m_frames"]
+
+    data = fixture()
+    air = data["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"][0]
+    air["m_questElementsFlatList"][0].pop("m_logInfoState")
+    air["m_questElementsFlatList"][0].pop("m_waitForCondition")
+    yield "quest", "air-dancer", "Unexpected quest element layout", data
+
+    data, frames = crab_fixture()
+    frames[0]["m_dataList"][2] = {"@type": "Fixture.OtherComponent"}
+    yield "activation", "silver-claw", "Unexpected spawner activation layout", data
+
+    data, frames = crab_fixture()
+    frames[0]["m_dataList"][1]["m_data"][0].pop("m_InitialDelayDone")
+    yield "wave", "silver-claw", "Unexpected wave spawner fields", data
+
+    data, frames = crab_fixture()
+    frames.clear()
+    yield "frame", "silver-claw", "Unexpected spawner frame layout", data
+
+    data, frames = crab_fixture()
+    frames[0]["m_dataList"][1] = None
+    yield "wave-component", "silver-claw", "Unexpected spawner wave component layout", data
+
+    data, frames = crab_fixture()
+    frames[0]["m_dataList"][1]["m_data"] = []
+    yield "wave-data", "silver-claw", "Unexpected spawner wave data layout", data
+
+    data, frames = crab_fixture()
+    frames[0]["m_dataList"].pop()
+    yield "missing-activation", "silver-claw", "Unexpected spawner activation layout", data
+
+    for field, value in (("m_CurrentSpawnCount", True), ("m_MaxUnitsAlivePossible", True),
+                         ("m_IsWaveCleared", 1), ("m_unitsData", {})):
+        data, frames = crab_fixture()
+        frames[0]["m_dataList"][1]["m_data"][0][field] = value
+        yield field, "silver-claw", "CIT_DEP02_05_crabboss_Design is not a recorded one-enemy victory", data
+
+
 def blob(data=None, *, json_bytes=None):
     if json_bytes is None:
-        json_bytes = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+        json_bytes = json.dumps(data, ensure_ascii=True, separators=(",", ":")).encode("ascii")
     raw = b"S" * 17 + struct.pack("<I", len(json_bytes)) + json_bytes
     compressed = gzip.compress(raw, mtime=123)
     return b"H" * 1058 + struct.pack("<QQ", len(raw), len(compressed)) + compressed
@@ -224,6 +270,32 @@ runpy.run_path(sys.argv[0], run_name="__main__")
                          dict.fromkeys(recovery.TAGS, 0))
         self.assertTrue(recovery.TAGS.isdisjoint(inventory["m_newItems"]))
 
+    def test_repairs_lost_warriors_with_ascii_escaped_localized_name(self):
+        self.assert_localized_quest_round_trip(ensure_ascii=True, token=br"Les guerriers \u00e9gar\u00e9s")
+
+    def test_repairs_lost_warriors_with_literal_utf8_localized_name(self):
+        self.assert_localized_quest_round_trip(ensure_ascii=False, token="Les guerriers égarés".encode("utf-8"))
+
+    def assert_localized_quest_round_trip(self, *, ensure_ascii, token):
+        data = fixture()
+        quests = data["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"]
+        lost = next(quest for quest in quests if quest.get("m_GUID") == recovery.LW_GUID)
+        name = "Les guerriers égarés"
+        lost["m_elementName"] = name
+        encoded = json.dumps(data, ensure_ascii=ensure_ascii, separators=(",", ":")).encode("utf-8")
+        self.assertIn(token, encoded)
+        write_fixture(self.source, active_blob=blob(json_bytes=encoded))
+        original = self.source.read_bytes()
+
+        result = self.run_repair("honorable-end")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        repaired = recovery.Save(self.output)
+        self.assertEqual(repaired.quest(recovery.LW)["m_elementName"], name)
+        self.assertEqual(repaired.elements(recovery.LW)[5]["m_currentState"], "DataNotLoaded")
+        self.assertIn(token, repaired.js)
+        self.assertEqual(self.source.read_bytes(), original)
+
     def test_potions_restore_vendor_stock_and_exact_refund(self):
         result = self.run_repair("mixologist")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -259,6 +331,16 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         write_fixture(self.source, data=data)
         self.assert_rejected(self.run_repair("air-dancer"), "duplicate quest element ID")
 
+    def test_rejects_incompatible_repair_record_layouts(self):
+        for case, fix, reason, data in incompatible_layouts():
+            with self.subTest(case=case):
+                write_fixture(self.source, data=data)
+                original = self.source.read_bytes()
+                output = self.root / f"{case}.zip"
+                self.assert_rejected(self.run_repair(fix, output=output), reason)
+                self.assertFalse(output.exists())
+                self.assertEqual(self.source.read_bytes(), original)
+
     def test_rejects_duplicate_json_keys(self):
         write_fixture(self.source, active_blob=blob(json_bytes=b'{"m_list":[],"m_list":[]}'))
         self.assert_rejected(self.cli("inspect", self.source), "Duplicate JSON object key")
@@ -293,7 +375,8 @@ runpy.run_path(sys.argv[0], run_name="__main__")
                 if name == "a~b":
                     # zipfile normalizes backslashes when it creates a ZIP on Windows.
                     self.source.write_bytes(self.source.read_bytes().replace(b"a~b", b"a\\b"))
-                self.assert_rejected(self.run_repair("air-dancer"), "STOP:")
+                message = "ZIP uses backslashes as path separators" if name == "a~b" else "STOP:"
+                self.assert_rejected(self.run_repair("air-dancer"), message)
 
     def test_rejects_ambiguous_pointer_and_large_member(self):
         write_fixture(self.source, extra=[("SaveSlot2/lastSavedFolder.txt", b"123")])
@@ -364,6 +447,47 @@ runpy.run_path(sys.argv[0], run_name="__main__")
             with self.assertRaisesRegex(recovery.RecoveryError, "supporting hard links"):
                 save.write(self.output)
         self.assertEqual(list(self.root.iterdir()), [self.source])
+
+    def test_cleanup_failure_warns_after_successful_publication(self):
+        save = recovery.Save(self.source)
+        save.repair("air-dancer")
+        stage = tempfile.TemporaryDirectory(dir=self.root)
+        self.addCleanup(stage.cleanup)
+        blocked = mock.Mock()
+        blocked.name = stage.name
+        blocked.cleanup.side_effect = PermissionError("locked")
+        lines = []
+        with mock.patch.object(recovery.tempfile, "TemporaryDirectory", return_value=blocked):
+            save.write(self.output, emit=lines.append)
+        self.assertTrue(any("WARNING:" in line and stage.name in line for line in lines))
+        self.assertTrue(any("Verified disposable test archive" in line for line in lines))
+        with zipfile.ZipFile(self.output) as repaired:
+            self.assertIsNone(repaired.testzip())
+
+    def test_rewritten_entry_drops_stale_zip64_sizes_only(self):
+        annotated = self.root / "annotated.zip"
+        preserved_extra = struct.pack("<HH3s", 0xCAFE, 3, b"tag")
+        with zipfile.ZipFile(self.source) as original, zipfile.ZipFile(annotated, "w") as archive:
+            for info in original.infolist():
+                member = copy.copy(info)
+                zip64_extra = struct.pack("<HHQQ", 1, 16, info.file_size, info.compress_size)
+                if info.filename in (ACTIVE, EXTRA):
+                    member.extra = preserved_extra + zip64_extra
+                archive.writestr(member, original.read(info))
+        recovery.repair_archive(annotated, self.output, ["air-dancer"], confirm_earned=True, emit=lambda line: None)
+        with zipfile.ZipFile(annotated) as original, zipfile.ZipFile(self.output) as repaired:
+            self.assertEqual(repaired.getinfo(ACTIVE).extra, preserved_extra)
+            self.assertEqual(repaired.getinfo(EXTRA).extra, original.getinfo(EXTRA).extra)
+
+    def test_inspect_continues_when_potion_efficiency_is_missing(self):
+        data = fixture()
+        progression = data["m_list"][1]["m_entities"][0]["m_frames"][0]["m_dataList"][0]["m_progression"]
+        progression["m_playerUpgradeProgressionData"].pop("m_potionEffectUpgrades")
+        write_fixture(self.source, data=data)
+        result = self.cli("inspect", self.source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("unavailable: Missing required save field or record: m_potionEffectUpgrades", result.stdout)
+        self.assertIn("Warrior Within: non-ended Athra conditions", result.stdout)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,8 @@
 
 No third-party packages, network requests, account access or game files included.
 Run --help. Always retain an untouched backup; output a disposable test ZIP.
-The format and internal IDs are version-specific. Unexpected layouts are rejected.
+The format and internal IDs are version-specific. Repairs validate the layout
+of the records they modify.
 """
 import argparse
 import copy
@@ -66,6 +67,17 @@ TAGS = {f"QuestItem_DogTagLostWarrior_{i:02d}" for i in range(1, 9)} | {
 class RecoveryError(Exception):
     pass
 
+SAVE_ERRORS = (RecoveryError, KeyError, IndexError, ValueError, TypeError, AttributeError,
+               OSError, EOFError, OverflowError, RecursionError, zipfile.BadZipFile,
+               struct.error, zlib.error)
+
+def describe_save_error(error):
+    if isinstance(error, KeyError):
+        return f"Missing required save field or record: {error.args[0]}"
+    if isinstance(error, (IndexError, TypeError, AttributeError)):
+        return "Unexpected structure in a required save record"
+    return str(error)
+
 def require(condition, message):
     if not condition:
         raise RecoveryError(message)
@@ -75,8 +87,8 @@ def one(seq, predicate, label):
     require(len(matches) == 1, f"Expected exactly one {label}; found {len(matches)}")
     return matches[0]
 
-def encoded(obj):
-    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+def encoded(obj, *, ensure_ascii=False):
+    return json.dumps(obj, ensure_ascii=ensure_ascii, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 def json_object(pairs):
     obj = dict(pairs)
@@ -100,10 +112,10 @@ def quest_elements(quest):
     return by_id
 
 def state(element, status, wait=False, log="NotStarted", count=0):
-    element["m_currentState"] = status
-    element["m_waitForCondition"] = wait
-    element["m_logInfoState"] = log
-    element["m_currentCount"] = count
+    fields = dict(m_currentState=status, m_waitForCondition=wait, m_logInfoState=log,
+                  m_currentCount=count)
+    require(fields.keys() <= element.keys(), "Unexpected quest element layout")
+    element.update(fields)
 
 def read_snapshot(path):
     require(path.is_file(), "Input must be a regular ZIP file")
@@ -121,13 +133,15 @@ def archive_names(archive):
     directories, files, explicit = {}, set(), set()
     for info in infos:
         name = info.orig_filename
+        require("\\" not in name, "ZIP uses backslashes as path separators. "
+                "Recreate it with File Explorer, PowerShell 7 or 7-Zip")
         is_directory = info.is_dir()
         parts = (name[:-1] if is_directory else name).split("/")
         require(len(name) <= MAX_MEMBER_PATH_LENGTH and len(parts) <= MAX_MEMBER_PATH_DEPTH,
                 "ZIP member path too long or deep")
         require(name == info.filename and all(
             part and not part.endswith((".", " "))
-            and not any(ord(c) < 32 or c in '\\:*?"<>|' for c in part)
+            and not any(ord(c) < 32 or c in ':*?"<>|' for c in part)
             and not WINDOWS_RESERVED.fullmatch(part.split(".", 1)[0].rstrip())
             for part in parts), "Unsafe archive path")
         kind = stat.S_IFMT(info.external_attr >> 16)
@@ -155,6 +169,19 @@ def read_member(archive, info):
         contents = member.read(info.file_size + 1)
     require(len(contents) == info.file_size, "ZIP member size does not match")
     return contents
+
+def without_zip64_extra(extra):
+    fields = []
+    offset = 0
+    while offset + 4 <= len(extra):
+        field_id, length = struct.unpack_from("<HH", extra, offset)
+        end = offset + 4 + length
+        require(end <= len(extra), "Malformed ZIP extra field")
+        if field_id != 0x0001:
+            fields.append(extra[offset:end])
+        offset = end
+    fields.append(extra[offset:])
+    return b"".join(fields)
 
 def unpack_save(blob):
     require(len(blob) > HEADER + 10 and blob[HEADER:HEADER+4] == b"\x1f\x8b\x08\x00",
@@ -217,9 +244,18 @@ class Save:
         return quest_elements(self.quest(name))
 
     def change(self, previous, current, label):
-        before, after = encoded(previous), encoded(current)
+        before = encoded(previous)
+        count = self.js.count(before)
+        escape_unicode = False
+        if not before.isascii():
+            escaped = encoded(previous, ensure_ascii=True)
+            escaped_count = self.js.count(escaped)
+            count += escaped_count
+            if escaped_count:
+                before, escape_unicode = escaped, True
+        require(count == 1, f"Cannot locate unique exact record: {label}. Stop.")
+        after = encoded(current, ensure_ascii=escape_unicode)
         require(before != after, f"No changes for {label}")
-        require(self.js.count(before) == 1, f"Cannot locate unique exact record: {label}. Stop.")
         self.js = self.js.replace(before, after, 1)
         self.changes.append(label)
 
@@ -287,23 +323,45 @@ class Save:
         scene, guid = SPAWNERS[key]
         level = one(self.levels, lambda l: l["m_sceneName"] == scene, scene)
         e = one(level["m_entities"], lambda e: e["m_objectGUID"] == guid, f"spawner {guid}")
-        d = e["m_frames"][0]["m_dataList"]
-        sp = d[1]["m_data"][0]
-        a = d[2]
-        require("WaveSpawner" in sp["@type"], "Unexpected wave spawner type")
+        frames = e.get("m_frames")
+        frame = frames[0] if isinstance(frames, list) and frames else None
+        require(isinstance(frame, dict) and isinstance(frame.get("m_dataList"), list),
+                "Unexpected spawner frame layout")
+        data = frame["m_dataList"]
+        wave = data[1] if len(data) > 1 else None
+        require(isinstance(wave, dict), "Unexpected spawner wave component layout")
+        if reset:
+            require({"m_data", "m_isComplete"} <= wave.keys()
+                    and isinstance(wave.get("@type"), str)
+                    and wave["@type"].endswith("GameplayElementActionSaveData"),
+                    "Unexpected spawner wave component layout")
+        spawners = wave.get("m_data")
+        require(isinstance(spawners, list) and spawners and isinstance(spawners[0], dict),
+                "Unexpected spawner wave data layout")
+        sp = spawners[0]
+        require(isinstance(sp.get("@type"), str) and "WaveSpawner" in sp["@type"],
+                "Unexpected wave spawner type")
         if not reset:
             return sp
-        require(sp["m_IsWaveCleared"] and sp["m_CurrentSpawnCount"] == 1
-                and not sp["m_unitsData"] and sp["m_MaxUnitsAlivePossible"] == 1,
+        activation = data[2] if len(data) > 2 else None
+        require(isinstance(activation, dict) and {"m_isActive", "m_isComplete"} <= activation.keys()
+                and isinstance(activation.get("@type"), str) and activation["@type"].endswith("GPEActivationSaveData"),
+                "Unexpected spawner activation layout")
+        fields = dict(m_unitsData=[], m_availableSpawnIndexes=[0], m_indicesToSpawn=[0],
+                      m_CurrentUnitsAliveCount=0, m_CurrentSpawnCount=0, m_IsWaveCleared=False,
+                      m_CurrentSpawnIndex=0, m_RespawnPossibleTime=0, m_LastTimeStamp=0,
+                      m_InitialDelayDone=False, m_WaitRespawnPossible=False, m_isFinished=False)
+        require(fields.keys() <= sp.keys(), "Unexpected wave spawner fields")
+        counts = sp["m_CurrentSpawnCount"], sp.get("m_MaxUnitsAlivePossible")
+        require(sp["m_IsWaveCleared"] is True
+                and all(type(value) in (int, float) and value == 1 for value in counts)
+                and sp["m_unitsData"] == [],
                 f"{scene} is not a recorded one-enemy victory")
         old = copy.deepcopy(e)
-        sp.update(m_unitsData=[], m_availableSpawnIndexes=[0], m_indicesToSpawn=[0],
-                  m_CurrentUnitsAliveCount=0, m_CurrentSpawnCount=0, m_IsWaveCleared=False,
-                  m_CurrentSpawnIndex=0, m_RespawnPossibleTime=0, m_LastTimeStamp=0,
-                  m_InitialDelayDone=False, m_WaitRespawnPossible=False, m_isFinished=False)
-        d[1]["m_isComplete"] = False
-        a["m_isActive"] = True
-        a["m_isComplete"] = False
+        sp.update(fields)
+        wave["m_isComplete"] = False
+        activation["m_isActive"] = True
+        activation["m_isComplete"] = False
         self.change(old, e, f"respawn {scene}")
 
     def potion(self):
@@ -393,33 +451,36 @@ class Save:
         else:
             raise RecoveryError("Unknown repair")
 
-    def inspect(self):
-        print(f"Active save: {PurePosixPath(self.name).parent.name}")
-        print("Read-only assessment; 'Ended' is an internal state, NOT confirmation of a platform award.")
+    def inspect(self, emit=print):
+        emit(f"Active save: {PurePosixPath(self.name).parent.name}")
+        emit("Read-only assessment; 'Ended' is an internal state, NOT confirmation of a platform award.")
         for fix, (name, seq, h, threshold) in COUNTERS.items():
             try:
                 es = self.elements(name)
-                print(f"{fix:20} stat={self.stat(h)['m_value']}/{threshold}; "
-                      f"quest={es[0]['m_currentState']}; condition={es[1]['m_currentState']}; "
-                      f"condition count={es[1]['m_currentCount']}")
+                emit(f"{fix:20} stat={self.stat(h)['m_value']}/{threshold}; "
+                     f"quest={es[0]['m_currentState']}; condition={es[1]['m_currentState']}; "
+                     f"condition count={es[1]['m_currentCount']}")
             except (RecoveryError, KeyError) as err:
-                print(f"{fix:20} unavailable: {err}")
+                emit(f"{fix:20} unavailable: {describe_save_error(err)}")
         for fix, name in list(BOSSES.items()) + [("honorable-end", LW), ("silver-claw", CRAB)]:
             try:
-                print(f"{fix:20} quest={self.elements(name)[0]['m_currentState']}")
+                emit(f"{fix:20} quest={self.elements(name)[0]['m_currentState']}")
             except (RecoveryError, KeyError) as err:
-                print(f"{fix:20} unavailable: {err}")
-        print(f"{'mixologist':20} potion efficiency="
-              f"{self.player['m_playerUpgradeProgressionData']['m_potionEffectUpgrades']}/3")
+                emit(f"{fix:20} unavailable: {describe_save_error(err)}")
+        try:
+            efficiency = self.player["m_playerUpgradeProgressionData"]["m_potionEffectUpgrades"]
+            emit(f"{'mixologist':20} potion efficiency={efficiency}/3")
+        except (KeyError, TypeError) as err:
+            emit(f"{'mixologist':20} unavailable: {describe_save_error(err)}")
         try:
             es = self.elements(ATHRA)
             pending = [e["m_elementName"] for e in es.values()
                        if e["m_elementName"].startswith("Focus ") and e["m_currentState"] != "Ended"]
-            print("Warrior Within: non-ended Athra conditions:", ", ".join(pending) or "none")
+            emit("Warrior Within: non-ended Athra conditions: " + (", ".join(pending) or "none"))
         except (RecoveryError, KeyError) as err:
-            print("Warrior Within unavailable:", err)
+            emit(f"Warrior Within unavailable: {describe_save_error(err)}")
 
-    def write(self, output):
+    def write(self, output, emit=print):
         output = Path(output)
         require(output.resolve() != self.path.resolve() and not os.path.lexists(output),
                 "Output must be a NEW path; refusing to overwrite")
@@ -434,15 +495,20 @@ class Save:
         require(unpack_save(patched) == raw, "Gzip verification failed")
         # Stage privately next to the destination. A hard link publishes the
         # verified file atomically and fails if anything already owns that name.
-        with tempfile.TemporaryDirectory(prefix=".tlc-recovery-", dir=output.parent) as temp:
-            staged = Path(temp) / "verified.zip"
+        temporary = tempfile.TemporaryDirectory(prefix=".tlc-recovery-", dir=output.parent)
+        try:
+            staged = Path(temporary.name) / "verified.zip"
             with zipfile.ZipFile(io.BytesIO(self.snapshot)) as src:
                 with zipfile.ZipFile(staged, "x") as dst:
                     dst.comment = src.comment
                     for info in src.infolist():
                         original = read_member(src, info)
-                        contents = patched if info.filename == self.name else original
-                        dst.writestr(copy.copy(info), contents)
+                        member = copy.copy(info)
+                        contents = original
+                        if info.filename == self.name:
+                            member.extra = without_zip64_extra(info.extra)
+                            contents = patched
+                        dst.writestr(member, contents)
                 require(staged.stat().st_size <= MAX_ARCHIVE_BYTES, "Output ZIP too large")
                 with zipfile.ZipFile(staged) as dst:
                     require(src.namelist() == archive_names(dst) and src.comment == dst.comment,
@@ -460,10 +526,27 @@ class Save:
                 raise RecoveryError("Output must be a NEW path; refusing to overwrite") from exc
             except OSError as exc:
                 raise RecoveryError(f"Cannot publish ZIP; use a writable local folder supporting hard links: {exc}") from exc
+        finally:
+            try:
+                temporary.cleanup()
+            except OSError as exc:
+                emit(f"WARNING: Could not remove temporary save files in {temporary.name}: {exc}")
         for label in self.changes:
-            print("  changed:", label)
-        print(f"Verified disposable test archive: {output}")
-        print("Keep the original. Verify the platform award(s), then restore the original.")
+            emit(f"  changed: {label}")
+        emit(f"Verified disposable test archive: {output}")
+        emit("Keep the original. Verify the platform award(s), then restore the original.")
+
+def inspect_archive(source, *, emit=print):
+    Save(source).inspect(emit=emit)
+
+def repair_archive(source, output, fixes, *, confirm_earned, emit=print):
+    require(confirm_earned, "Pass --confirm-earned only for objectives you already earned")
+    require(fixes, "Select at least one repair")
+    require(len(fixes) == len(set(fixes)), "Duplicate repair")
+    save = Save(source)
+    for fix in fixes:
+        save.repair(fix)
+    save.write(output, emit=emit)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -478,19 +561,12 @@ def main():
                    help="confirm you already legitimately earned these objectives")
     args = parser.parse_args()
     try:
-        save = Save(args.input)
         if args.command == "inspect":
-            save.inspect()
+            inspect_archive(args.input)
         else:
-            require(args.confirm_earned, "Pass --confirm-earned only for objectives you already earned")
-            require(len(args.fix) == len(set(args.fix)), "Duplicate repair")
-            for fix in args.fix:
-                save.repair(fix)
-            save.write(args.output)
-    except (RecoveryError, KeyError, IndexError, ValueError, TypeError, AttributeError,
-            OSError, EOFError, OverflowError, RecursionError, zipfile.BadZipFile,
-            struct.error, zlib.error) as exc:
-        print("STOP:", exc, file=sys.stderr)
+            repair_archive(args.input, args.output, args.fix, confirm_earned=args.confirm_earned)
+    except SAVE_ERRORS as exc:
+        print("STOP:", describe_save_error(exc), file=sys.stderr)
         return 1
     return 0
 
