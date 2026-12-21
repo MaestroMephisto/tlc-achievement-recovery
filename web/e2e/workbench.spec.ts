@@ -18,7 +18,9 @@ test("the portable page makes a trial ZIP offline without a server", async ({ pa
   await expect.poll(() => page.evaluate(() =>
     Array.from(document.fonts).filter(face => face.status === "loaded").map(face => face.family.replace(/["']/g, "")).sort()
   )).toEqual(expect.arrayContaining(["Cinzel", "DM Sans"]));
-  expect(await page.locator(".hero").evaluate(el => getComputedStyle(el, "::before").backgroundImage)).toContain("data:image/webp");
+  const background = await page.locator(".hero").evaluate(el => getComputedStyle(el, "::before").backgroundImage);
+  const banner = await readFile(new URL("../src/art/steam-library-hero.jpg", import.meta.url));
+  expect(background.includes("data:image/jpeg;base64," + banner.toString("base64"))).toBe(true);
   await page.setViewportSize({ width: 360, height: 800 });
   await expect(page.getByRole("link", { name: "Read the full guide" })).toHaveAttribute("href", /guides\/Guide_EN.md$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);

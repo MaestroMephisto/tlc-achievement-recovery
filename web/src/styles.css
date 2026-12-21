@@ -76,7 +76,7 @@ body {
     display: flex;
     align-items: center;
     min-height: clamp(363px, 33.33vw, 550px);
-    --landscape: url("./art/mount-qaf.webp?inline");
+    --landscape: url("./art/steam-library-hero.jpg?inline");
     background: #070f1e;
     isolation: isolate;
 }
@@ -87,8 +87,8 @@ body {
     z-index: -1;
     background:
         linear-gradient(0deg, #070f1e 0%, #070f1e1a 13%, transparent 28%),
-        linear-gradient(90deg, #040d1bd1 0%, #061329c4 30%, #07132691 48%, transparent 69%),
-        var(--landscape) center 23% / cover no-repeat;
+        linear-gradient(90deg, #070f1e 24%, #081427e0 35%, #0a162b99 49%, transparent 66%),
+        var(--landscape) calc(50% + min(21vw, 355px)) top / auto 100% no-repeat;
 }
 .hero-text { padding-block: 34px 60px; }
 .game-title {
@@ -302,11 +302,11 @@ th { color: var(--muted); }
 @media (max-width: 1100px) {
     .page-width { width: calc(100% - 72px); }
     .source-section { gap: 30px; }
-    .hero::before { background-position: center, center, 60% 20%; }
     .header-controls { gap: 18px; }
     .guide-link { padding-left: 18px; }
 }
 @media (max-width: 940px) {
+    .footer { padding-block: 20px; flex-direction: column; text-align: center; gap: 10px; }
     .page-width { width: calc(100% - 48px); }
     .source-section { grid-template-columns: 1fr 1fr; gap: 22px; }
     .source-section, .workspace-body { padding: 24px; }
@@ -315,9 +315,9 @@ th { color: var(--muted); }
     .guide-link { border: 0; padding: 0; }
     .tab-bar { padding-inline: 24px; }
     .hero::before {
-        background-position: center, center, 71% top;
+        background-position: center, center, calc(50% + 24vw) top;
     }
-    .hero-text { text-shadow: 0 1px 5px #020916; }
+    .game-title { text-shadow: 0 1px 5px #020916; }
     .hero h1 { font-size: 4.9vw; }
     :lang(de) .hero h1 { font-size: 4.4vw; }
     .game-title { font-size: 11px; gap: 8px; }
@@ -356,11 +356,11 @@ th { color: var(--muted); }
     .hero { min-height: 0; align-items: flex-end; }
     .hero::before {
         background:
-            linear-gradient(0deg, #070f1e 0%, #070f1e 17%, #071326ed 33%, #071326a6 55%, transparent 69%),
+            linear-gradient(180deg, transparent 26vw, #070f1e80 43vw, #070f1eef 59vw, #070f1e 66vw),
             linear-gradient(90deg, #051128aa, transparent 70%),
-            var(--landscape) 88% top / auto 70vw no-repeat;
+            var(--landscape) calc(50% + 12vw) top / auto 66vw no-repeat;
     }
-    .hero-text { padding: 41vw 5px 55px; }
+    .hero-text { padding: 46vw 5px 52px; }
     .game-title { font-size: clamp(9px, 2.45vw, 11px); letter-spacing: .14em; }
     .hero h1, :lang(de) .hero h1 { font-size: min(8.7vw, 44px); margin-block: 12px; }
     :lang(de) .hero h1 { font-size: min(7.85vw, 41px); }
@@ -373,7 +373,6 @@ th { color: var(--muted); }
     .file-control { gap: 11px; }
     .file-name { font-size: 13px; }
     .tab-bar button { font-size: 13px; padding: 8px 3px; flex-direction: column; min-height: 62px; }
-    .footer { flex-direction: column; text-align: center; }
 }
 @media (max-width: 380px) {
     .source-section, .workspace-body { padding: 20px 14px; }

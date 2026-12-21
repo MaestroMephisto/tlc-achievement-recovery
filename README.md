@@ -137,4 +137,4 @@ Public CI uses generated synthetic saves. The project was also verified locally 
 
 The [MIT License](LICENSE) covers the project code and authored documentation. This is an independent community project for *Prince of Persia: The Lost Crown*.
 
-The banner is a fan illustration created for TLC Recovery with OpenAI image generation. The winged crown is the project's own emblem. The browser and offline versions bundle Cinzel and DM Sans under the SIL Open Font License. Neither fonts nor images are fetched from third-party services.
+The [banner artwork](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2751000/library_hero.jpg) comes from the Steam library for [Prince of Persia: The Lost Crown](https://store.steampowered.com/app/2751000/) and belongs to Ubisoft. It is not covered by the project’s MIT license. The winged crown is the project's own emblem. The browser and offline versions bundle Cinzel and DM Sans under the SIL Open Font License. Neither fonts nor images are fetched from third-party services.
