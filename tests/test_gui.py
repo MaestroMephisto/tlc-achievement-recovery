@@ -70,11 +70,37 @@ class RecoveryAppTests(unittest.TestCase):
             self.skipTest(f"Tk display is unavailable: {exc}")
         self.window.withdraw()
         self.app = RecoveryApp(self.window, language='en', name_mode='local')
+        self.window.update_idletasks()
         self.addCleanup(self.app.close)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.source = Path(temp.name) / "synthetic save.zip"
         write_fixture(self.source)
+
+    def test_artwork_and_compact_layout_preserve_selection(self):
+        from desktop import theme
+
+        banner = self.app.banner
+        self.assertTrue(all(banner.scenes + banner.titles + [banner.ornament]))
+        self.assertEqual(theme.picture(self.window, "icon").width(), 32)
+        selected = next(iter(self.app.fixes.values()))
+        selected.set(True)
+        height = int(banner.canvas["height"])
+        banner.resize(True)
+        self.assertLess(int(banner.canvas["height"]), height)
+        banner.resize(False)
+        self.assertEqual(int(banner.canvas["height"]), height)
+        self.assertTrue(selected.get())
+
+    def test_missing_artwork_keeps_text_fallback(self):
+        from desktop import theme
+
+        with patch.object(theme, "ART", self.source.parent / "missing"):
+            self.assertIsNone(theme.picture(self.window, "title"))
+            banner = theme.Banner(self.window)
+            self.assertEqual(banner.titles, [None, None])
+            banner.resize(True)
+            banner.canvas.destroy()
 
     def wait_for_report(self):
         deadline = time.monotonic() + 10

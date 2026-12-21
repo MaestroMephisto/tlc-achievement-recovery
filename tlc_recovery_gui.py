@@ -19,6 +19,8 @@ try:
     from tkinter import filedialog, ttk
 except ImportError:
     tk = None
+else:
+    from desktop import theme
 
 try:
     import tlc_achievement_recovery as recovery
@@ -91,29 +93,33 @@ class RecoveryApp:
 
         window.title("TLC Achievement Recovery — MaestroMephisto")
         window.minsize(720, 600)
+        self.fonts = theme.Fonts(window)
+        scale = max(1, self.fonts.preferred / 13)
+        width = min(round(1040 * scale), window.winfo_screenwidth() - 50)
+        height = min(round(820 * scale), window.winfo_screenheight() - 95)
+        self.fonts.fit(width, height)
+        theme.apply_theme(window, self.fonts)
+        window.geometry(f"{width}x{height}")
         window.protocol("WM_DELETE_WINDOW", self.close)
         window.columnconfigure(0, weight=1)
-        window.rowconfigure(0, weight=1)
-        form = ttk.Frame(window, padding=18)
-        form.grid(sticky="nsew")
+        window.rowconfigure(1, weight=1)
+        self.banner = theme.Banner(window)
+        form = ttk.Frame(window, padding=(22, 6, 22, 14))
+        form.grid(row=1, column=0, sticky="nsew")
         form.columnconfigure(0, weight=1)
         form.rowconfigure(5, weight=1)
 
-        header = ttk.Frame(form)
-        header.grid(row=0, column=0, sticky="ew", pady=(0, 10))
-        header.columnconfigure(0, weight=1)
-        self.intro = self.label(header, "intro", wraplength=480)
-        self.intro.grid(row=0, column=0, rowspan=2, sticky="w", padx=(0, 10))
-        header.bind("<Configure>", lambda e: self.intro.configure(wraplength=max(320, e.width - 260)))
-        self.label(header, "language").grid(row=0, column=1, sticky="e", padx=(0, 6))
-        self.language_box = ttk.Combobox(header, state="readonly", width=11, values=list(LANGUAGES.values()))
+        header = self.banner.settings
+        self.label(header, "language", style="Header.TLabel").grid(row=0, column=0, sticky="w", pady=(0, 3))
+        self.language_box = ttk.Combobox(header, state="readonly", width=19, values=list(LANGUAGES.values()))
         self.language_box.set(LANGUAGES[self.tr.code])
-        self.language_box.grid(row=0, column=2)
+        self.language_box.grid(row=1, column=0, sticky="ew")
         self.language_box.bind("<<ComboboxSelected>>", self.change_language)
 
-        self.label(header, "achievementNames").grid(row=1, column=1, sticky="e", padx=(0, 6), pady=(4, 0))
-        self.name_box = ttk.Combobox(header, state="readonly", width=11)
-        self.name_box.grid(row=1, column=2, pady=(4, 0))
+        self.label(header, "achievementNames", style="Header.TLabel").grid(
+            row=2, column=0, sticky="w", pady=(6, 3))
+        self.name_box = ttk.Combobox(header, state="readonly", width=19)
+        self.name_box.grid(row=3, column=0, sticky="ew")
         self.name_box.bind("<<ComboboxSelected>>", self.change_language)
         self.update_name_box()
 
@@ -149,7 +155,7 @@ class RecoveryApp:
             self.method_box = ttk.Combobox(panel, state="readonly")
             self.method_box.grid(row=1, column=1, sticky="ew", pady=5)
             self.method_box.bind("<<ComboboxSelected>>", self.method_changed)
-            self.hint = ttk.Label(panel, wraplength=630)
+            self.hint = ttk.Label(panel, style="Caption.TLabel", wraplength=width - 76)
             self.hint.grid(row=2, column=0, columnspan=2, sticky="w")
             self.risk_box = self.label(panel, "risk", ttk.Checkbutton, variable=self.risk)
             self.risk_box.grid(row=3, column=0, columnspan=2, sticky="w", pady=(4, 0))
@@ -163,34 +169,53 @@ class RecoveryApp:
         actions = ttk.Frame(form)
         actions.grid(row=4, column=0, sticky="ew", pady=(0, 8))
         actions.columnconfigure(3, weight=1)
-        self.inspect_button = self.label(actions, "inspect", ttk.Button, command=self.start_inspect)
+        self.inspect_button = self.label(actions, "inspect", ttk.Button, command=self.start_inspect, style="Gold.TButton")
         self.inspect_button.grid(row=0, column=0, padx=(0, 8))
         self.preview_button = self.label(actions, "preview", ttk.Button, command=self.start_preview)
         self.preview_button.grid(row=0, column=1, padx=(0, 8))
         self.preview_button.grid_remove()
-        self.repair_button = self.label(actions, "create", ttk.Button, command=self.start_repair)
+        self.repair_button = self.label(actions, "create", ttk.Button, command=self.start_repair, style="Gold.TButton")
         self.repair_button.grid(row=0, column=2)
-        ttk.Label(actions, textvariable=self.status).grid(row=0, column=3, sticky="e")
+        ttk.Label(actions, textvariable=self.status, style="Status.TLabel", wraplength=190).grid(
+            row=0, column=3, sticky="e")
 
         report = self.label(form, "report", ttk.LabelFrame, padding=6)
         report.grid(row=5, column=0, sticky="nsew")
         report.columnconfigure(0, weight=1)
         report.rowconfigure(0, weight=1)
         self.report = tk.Text(
-            report, width=70, height=9, wrap="word", font="TkFixedFont",
-            padx=6, pady=4, state="disabled", takefocus=True,
+            report, width=70, height=9, wrap="word", font=self.fonts.normal,
+            padx=10, pady=7, state="disabled", takefocus=True, relief="flat",
+            background=theme.FIELD, foreground=theme.WHITE, selectbackground=theme.AQUA,
+            selectforeground=theme.NIGHT, highlightbackground=theme.FIELD, highlightcolor=theme.AQUA,
+            highlightthickness=1, spacing1=1,
         )
+        self.report.tag_configure("heading", foreground=theme.AQUA, font=self.fonts.bold, spacing3=4)
+        self.report.tag_configure("details", foreground=theme.MUTED, font=self.fonts.fixed)
         self.report.grid(row=0, column=0, sticky="nsew")
         scrollbar = ttk.Scrollbar(report, orient="vertical", command=self.report.yview)
         scrollbar.grid(row=0, column=1, sticky="ns")
         self.report.configure(yscrollcommand=scrollbar.set)
+        self.intro = self.label(self.report, "intro", background=theme.FIELD, foreground=theme.MUTED,
+                                wraplength=width - 110)
+        self.intro.place(x=12, y=8)
+        self.report.bind("<Configure>", lambda e: self.intro.configure(wraplength=max(1, e.width - 26)))
 
         self.source.trace_add("write", self.source_changed)
         self.destination.trace_add("write", self.destination_changed)
         self.confirmed.trace_add("write", self.refresh)
         self.risk.trace_add("write", self.refresh)
         self.refresh()
+        window.bind("<Configure>", self.resize)
         self.source_entry.focus_set()
+
+    def resize(self, event):
+        if event.widget is not self.window:
+            return
+        self.fonts.fit(event.width, event.height)
+        self.banner.resize(event.height < 720 or event.width < 850)
+        for _, _, hint, _ in self.trial_panels:
+            hint.configure(wraplength=event.width - 76)
 
     def label(self, parent, key, widget=ttk.Label, **options):
         control = widget(parent, text=self.tr[key], **options)
@@ -247,6 +272,8 @@ class RecoveryApp:
         entry = ttk.Entry(parent, textvariable=value, width=50)
         entry.grid(row=row, column=1, sticky="ew", pady=3)
         button = self.label(parent, "browse", ttk.Button, command=browse)
+        if row == 0:
+            button.configure(style="Gold.TButton")
         button.grid(row=row, column=2, padx=(8, 0), pady=3)
         self.inputs.extend((entry, button))
         return entry
@@ -523,6 +550,16 @@ class RecoveryApp:
         self.report.configure(state="normal")
         self.report.delete("1.0", "end")
         self.report.insert("1.0", text)
+        if text:
+            self.report.tag_add("heading", "1.0", "1.end")
+            details = self.report.search("\n\n" + self.tr["details"] + "\n\n", "1.0", stopindex="end")
+            if details:
+                self.report.tag_add("heading", f"{details} + 2 lines linestart", f"{details} + 2 lines lineend")
+                self.report.tag_add("details", f"{details} + 4 lines linestart", "end")
+        if text or self.source_hash is not None:
+            self.intro.place_forget()
+        else:
+            self.intro.place(x=12, y=8)
         self.report.see("1.0")
         self.report.configure(state="disabled")
 

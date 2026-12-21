@@ -4,7 +4,7 @@ For the investigation that led to the current repairs, see the worked example an
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/locales/` and `web/src/`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/` and `web/src/`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|
@@ -12,6 +12,8 @@ The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and
 | macOS or Linux | `python3 tlc_recovery_gui.py` | `python3 -m tkinter` |
 
 Use **Source ZIP** to select the original slot ZIP and click **Inspect save**. The **Repairs to replay** tab covers six base achievements and two Ubisoft Connect Core challenges. To try one of the other 23 base achievements, open **Experimental**. For DLC achievements, open **DLC · Mask of Darkness**. Seven of the eleven have experimental methods for compatible saves. In either tab, select **Achievement** and **Method**, then click **Preview**. Confirm that you met the requirements, the award is still locked, you have a backup and you accept the risk. Set **Test ZIP** to a new path on a local drive that supports hard links (such as NTFS) and click **Create test ZIP**. Each experiment runs on its own.
+
+The desktop header uses the same Steam artwork and lettering as the web app. Windows loads the original Steam client icon from `web/src/art/steam-client.ico`. Tk reads the standard and compact banners and the fallback icon from `desktop/art/`. These local PNGs require no font installation, network access or additional Python packages. To rebuild them after changing the source artwork, run `node scripts/desktop-art.mjs` from `web/` with the project dependencies and Playwright Chromium installed.
 
 Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation and also offers snapshot comparison and JSON result reports.
 
