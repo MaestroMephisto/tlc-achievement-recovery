@@ -1,70 +1,146 @@
 # TLC Achievement Recovery
 
-Created by [MaestroMephisto](https://github.com/MaestroMephisto) for the *Prince of Persia: The Lost Crown* community.
+**[🇬🇧 English](#english)** · **[🇮🇹 Italiano](#italiano)**
 
-Experimental save recovery for already-earned achievements and Ubisoft Connect Core challenges in *Prince of Persia: The Lost Crown*. The tool prepares a disposable copy of a PC save so the game can replay an event or let you perform the final action again.
+*Prince of Persia: The Lost Crown* · PC · Steam & Ubisoft Connect · Created by / Creato da [MaestroMephisto](https://github.com/MaestroMephisto)
 
-[English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
+**Player guides / Guide per i giocatori** · [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
-**[Open the web app](https://maestromephisto.github.io/tlc-achievement-recovery/)** · **[Get the offline app](offline/TLC-Recovery.html)** · [Desktop app](#graphical-interface) · [How the code works](#how-the-code-works) · [Help investigate](#help-investigate-a-missing-award) · [Italiano](#italiano) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
+## English
 
-[Open the tool](https://maestromephisto.github.io/tlc-achievement-recovery/) to process a save locally in your browser. For offline use, visit the [HTML file page](offline/TLC-Recovery.html), click **Download raw file** (↓), then open the downloaded file in your browser. You can also [download the repository ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it and open `offline/TLC-Recovery.html`. Neither option requires installing software.
+**[Open the web app](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Offline version](#web-application) · [Desktop app](#graphical-interface) · [Full guide](guides/Guide_EN.md) · [How the code works](#how-the-code-works)
 
-## Why I built this
+Already beat a boss but the achievement is still locked? TLC Achievement Recovery reads your PC save and prepares a **separate test copy** so the game can replay an event or let you repeat the final action. Use it only for objectives you’ve already earned. Your files stay on your device. Check Steam or Ubisoft Connect to see whether the award unlocked.
 
-I’d already beaten the Manticore and the alternate Sargon. Both achievements were still locked, and some of my other counters showed zero. I searched online and found [many players reporting similar problems](docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate). I found several tools for looking at saves, but none I could use to try the missed events again in my own playthrough.
+### Why I built this
 
-That’s when I asked ChatGPT to help me read the save. Both victories were still there. I edited a copy to let the game run the actions after each fight again. Both achievements unlocked as soon as I loaded it. I published the code so other players could try this on their own saves and help figure out the cases I couldn’t test.
+I’d beaten the Manticore and the alternate Sargon, yet both achievements were still locked. That made me check the whole list. Ubisoft Connect showed **0/10,000 Time Crystals**. I couldn’t remember exactly how many I’d collected, but zero? I’d made it to the final boss.
 
-I recovered **six achievements and two Ubisoft Connect Core challenges** using edited copies. I unlocked Warrior Within through normal play on my original save. I transferred my save between devices through Ubisoft’s in-game cloud and still don’t know whether that contributed to the problem.
+I found [other players with the same problem](docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate) and several tools for inspecting saves. I wanted to retry the missed events in my own playthrough. When I couldn’t find a tool for that, I started looking into my save with some help from ChatGPT.
 
-| What you can try | Worked in my game | Other cases |
+The game had recorded **10,015 crystals**. On a copy, I set the counter to 9,999 and picked up another 121. Nothing happened. The quest kept a second count. Once I set both counters to 9,999 and reset the next action, picking up more crystals unlocked the achievement.
+
+For the two bosses, loading a copy that replayed the actions after each fight was enough. For **The Silver Claw**, I had to fight the giant crab again. And for **Warrior Within**, my save pointed to one Athra Surge I’d missed. I used **Shahbaz’ Spirit** on my original save and the achievement unlocked. That one needed no edits.
+
+After some trial and error I recovered **six achievements and two Ubisoft Connect Core challenges** with edited copies. I’d moved my save between devices using Ubisoft’s in-game cloud. I still don’t know whether that played a part. I published the tool so other players could try it and tell me what happens in cases I can’t test myself.
+
+| Objectives | What worked in my playthrough | What else you can try |
 |---|---|---|
-| 29 base-game Steam achievements | Six ZIP repairs | Both apps offer experimental methods for the other 23 when the required records are present. |
-| 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
-| 11 *Mask of Darkness* achievements | None verified in game | Experimental tests for seven when the completed sequence is present. The other four are for investigation only. |
+| 29 base-game Steam achievements | [Six procedures](guides/Guide_EN.md#how-this-started) | Experimental methods for the other 23, depending on the records in your save. |
+| 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the requirements for the other 15 in the catalog and verify them in Ubisoft Connect. |
+| 11 *Mask of Darkness* achievements | No DLC method verified in game | Experimental methods for seven on compatible saves. The other four have information only. |
 
 [Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md)
 
-## Choose an interface
+### Choose an interface
 
-| Interface | What you can do | What you need |
+Both apps work locally in English, Italian, German, Spanish and French. The browser also lets you compare snapshots or ZIPs and download a result report. The desktop app starts in your system language when supported.
+
+If Ubisoft Connect shows English names, you can keep a different interface language and display the local Steam title, the English title or both. Look for the name selector below the desktop language menu or beside the category filter in **Analyze** after opening a ZIP. Core challenge names stay in English.
+
+**Before you start**, save at a Wak-Wak Tree and quit the game. [Find your slot](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), copy the entire `Saves` folder somewhere safe outside the game and OneDrive, then ZIP **one complete slot**, such as `SaveSlot1`. Include `lastSavedFolder.txt` and every `Save_…` subfolder.
+
+### Web application
+
+[Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) in a current browser. For offline use, open [TLC-Recovery.html](offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser. The HTML file works on its own.
+
+1. Open the slot ZIP. In **Analyze**, use **Show objectives** to choose the base game, DLC or Ubisoft Connect Core. If you can still complete an action normally, try that first.
+2. Check the platform and mark an earned objective **Still locked**. For an established procedure, tick **Select for repair** and click **Review selected repairs**. For an experiment, choose one method on the card and click **Repair**. Missing or ambiguous records can leave you without a compatible method.
+3. In **Repair**, read the next in-game action and confirm your backup and any risks shown. Click **Preview repair**, check **Technical details** and click **Download test ZIP**. [Test the copy and restore your original](#test-and-restore).
+
+### Graphical interface
+
+[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it with its folder structure intact and open `tlc_recovery_gui.py` with **Python 3.11–3.14 and Tkinter**. The older v0.2.0 release has only the eight established procedures. [Desktop setup](docs/TECHNICAL.md#desktop-setup)
+
+1. Choose **Source ZIP**, click **Inspect save** and compare the report with Steam or Ubisoft Connect.
+2. Choose **Repairs to replay** for the six achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**. For the DLC, open **DLC · Mask of Darkness**. In either experimental tab, choose an **Achievement** and one available **Method**, click **Preview** and check **Report**.
+3. Under **Test ZIP**, choose a new filename on a local drive that supports hard links, such as NTFS. Confirm that you earned the objective, it’s still locked and you have a backup. Acknowledge any experimental risks. Click **Create test ZIP** and follow **Report**.
+
+### Test and restore
+
+A test may repeat other quest events or fail to load. Keep the test copy out of Ubisoft’s cloud. If OneDrive syncs your saves, pause it during the test. Keep Steam and Ubisoft Connect online.
+
+1. With the game closed, extract the test ZIP separately. Move your original slot somewhere safe outside `Saves` and OneDrive, then put the test slot in its place.
+2. Load the copy, perform the suggested action and check the platform.
+3. Quit the game, move the test slot out and **restore the original without merging folders**, even if the award stayed locked. Check that the original loads before resuming sync. Start each new test from the original ZIP.
+
+[Full restoration instructions](guides/Guide_EN.md#4-install-the-test-verify-then-restore) · [Report a result](#help-investigate-a-missing-award) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
+
+---
+
+## Italiano
+
+**[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Versione offline](#nel-browser) · [App desktop](#app-desktop) · [Guida completa in italiano](guides/Guida_IT.md) · [English](#english)
+
+Hai già sconfitto un boss e l’achievement è ancora bloccato? TLC Achievement Recovery legge il tuo salvataggio PC e prepara una **copia di prova separata**. Il gioco può così ripetere un evento o darti la possibilità di rifare l’ultima azione. Usa lo strumento solo per obiettivi di cui hai già soddisfatto i requisiti. I file restano sul tuo dispositivo. Per sapere se l’achievement si è sbloccato, controlla Steam o Ubisoft Connect.
+
+### Perché ho creato questo strumento
+
+Mi sono accorto per caso che gli achievement della Manticora e di Sargon alternativo erano ancora bloccati. Li avevo già sconfitti entrambi, così sono andato a controllare tutta la lista. Su Ubisoft Connect, alla voce **Tutto il tempo del mondo**, leggevo **0/10.000 cristalli del tempo**. Non avrei saputo dire quanti ne avessi raccolti, ma zero? Ero arrivato al boss finale.
+
+Ho cercato online e ho trovato [parecchi giocatori nella stessa situazione](docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate). C’erano diversi strumenti per esaminare i salvataggi. Io volevo poter ripetere nella mia partita l’evento che avrebbe dovuto sbloccare l’achievement. Non trovando quello che mi serviva, ho iniziato a esaminare il salvataggio con l’aiuto di ChatGPT.
+
+Il gioco aveva registrato **10.015 cristalli**. Su una copia ho portato il contatore a 9.999 e ho raccolto altri 121 cristalli. Niente. La missione aveva un secondo contatore. Quando ho portato entrambi a 9.999 e riattivato il passaggio successivo, mi è bastato raccogliere qualche altro cristallo.
+
+Per i due boss è stato sufficiente caricare una copia che ripeteva le azioni successive agli scontri. Per **The Silver Claw** ho dovuto affrontare di nuovo il granchio gigante. Per **Spirito guerriero**, invece, dal salvataggio risultava che mi mancava un’Onda di Athra. Ho equipaggiato **Spirito di Shahbaz** sulla partita originale, l’ho usato e l’achievement si è sbloccato senza modificare nulla.
+
+Dopo vari tentativi ho recuperato **sei achievement e due sfide Core di Ubisoft Connect** usando copie modificate. Trasferivo la partita tra due dispositivi con il cloud interno di Ubisoft e ancora oggi non so se questo abbia influito. Ho pubblicato lo strumento perché anche tu possa provarlo sulla tua partita e farmi sapere come va nei casi che non posso verificare di persona.
+
+| Obiettivi | Cosa ha funzionato nella mia partita | Cosa puoi provare negli altri casi |
 |---|---|---|
-| [Desktop GUI in the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) | Inspect the active save, use the eight established procedures or preview and try an experimental method. | Python 3.11–3.14 with Tkinter |
-| [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game and seven Mask of Darkness achievements. | A current browser |
+| 29 achievement Steam del gioco base | [Sei procedure](guides/Guida_IT.md#perché-ho-creato-questo-strumento) | Per gli altri 23 ci sono metodi sperimentali, se lo slot contiene i dati necessari. |
+| 17 sfide Core di Ubisoft Connect | The Silver Claw e Mixologist | Per le altre 15 consulta i requisiti nel catalogo e verifica i progressi su Ubisoft Connect. |
+| 11 achievement di *Mask of Darkness* | Nessun metodo verificato in gioco | Per sette ci sono prove sperimentali su slot compatibili. Per gli altri quattro trovi solo indicazioni. |
 
-Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
+### Quale versione scegliere
 
-## Web application
+Entrambe le app elaborano lo ZIP sul tuo dispositivo e sono disponibili in italiano, inglese, tedesco, spagnolo e francese. Nel browser puoi anche confrontare due istantanee o due ZIP e scaricare il resoconto di una prova. L’app desktop si avvia nella lingua del sistema, se disponibile.
 
-[Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) or launch `offline/TLC-Recovery.html` in a current browser. The app works in English, Italian, French, German and Spanish. You can give another player just the HTML file.
+Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser compare in **Analizza** accanto al filtro degli obiettivi dopo aver aperto lo ZIP. I nomi delle sfide Core restano in inglese.
 
-1. Quit the game, [find your save](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), back up your entire `Saves` folder and ZIP one complete slot.
-2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Choose the base game, DLC or Ubisoft Connect Core under **Show objectives**.
-3. Check each award on its platform and mark it **Still locked** in Analyze. For an established procedure, tick **Select for repair** and click **Review selected repairs**. For an experiment, choose a single method on the card and click **Repair**. If an event remains open, try completing it normally first. Missing or ambiguous records can prevent an edit.
-4. Review the selected objectives in **Repair**. The app shows the next in-game action for each repair.
-5. Click **Preview repair**, check **Technical details** and download a separate test ZIP. After checking the award, close the game and move the test slot out of `Saves` before restoring the original. Never merge the folders. The [full guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) has more details.
-6. If needed, choose another method from the **original ZIP**. An experiment may repeat other quest events or fail to load. After a trial you can download a small JSON result and [report what happened](docs/INVESTIGATING_OTHER_OBJECTIVES.md). Keep your saves private.
+**Prima di iniziare**, salva a un albero Wak-Wak e chiudi il gioco. [Trova lo slot e fai il backup](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup), anche se OneDrive sincronizza la cartella Documenti. Copia l’intera cartella `Saves` in un posto sicuro fuori dalla cartella del gioco e da OneDrive. Comprimi in ZIP **un solo slot completo**, per esempio `SaveSlot1`, con `lastSavedFolder.txt` e tutte le sottocartelle `Save_…`.
 
-## Graphical interface
+### Nel browser
 
-After **Inspect save**, open **DLC · Mask of Darkness** for the eleven DLC achievements. [Evidence and limitations](docs/DIAGNOSTIC_CATALOG.md#mask-of-darkness)
+[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) con un browser aggiornato. Per usarlo offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser. Basta il file HTML.
 
-The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.
+1. Apri lo ZIP dello slot. In **Analizza**, usa **Mostra obiettivi** per scegliere il gioco base, il DLC o Ubisoft Connect Core. Se puoi ancora completare l’azione normalmente, prova prima nella partita originale.
+2. Controlla la piattaforma. Se hai soddisfatto i requisiti e l’obiettivo manca, scegli **Ancora bloccato**. Per una procedura verificata spunta **Seleziona per riparare** e premi **Rivedi le riparazioni selezionate**. Per una prova sperimentale scegli un solo metodo sulla scheda e premi **Ripara**. Se i dati mancano o sono ambigui, potresti non avere metodi disponibili.
+3. In **Ripara**, leggi cosa dovrai fare in gioco e conferma il backup e gli eventuali rischi. Premi **Mostra anteprima**, controlla i **Dettagli tecnici** e scegli **Scarica ZIP di prova**. [Carica la copia e ripristina la partita originale](#prova-e-ripristino).
 
-[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open `tlc_recovery_gui.py` with Python 3.11–3.14 and Tkinter in the extracted folder. Keep the directory structure intact. Keep all Python modules and the desktop and web resource folders together. The older v0.2.0 desktop release has only the eight established procedures. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
+### App desktop
 
-1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
-2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.
-3. Use **Repairs to replay** for the six base achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**. For the DLC, open **DLC · Mask of Darkness**. In either experimental tab, select an **Achievement** and a **Method**, then click **Preview**. Read the changes under **Report**. A slot can offer different methods or none at all.
-4. Choose a new filename under **Test ZIP** on a local drive that supports hard links. Confirm the requirements and backup. For an experimental method, also acknowledge the risks. Click **Create test ZIP**.
-5. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). After testing, close the game and move the test slot out of `Saves` before restoring the original, even if the award stays locked. Start each alternative from your original ZIP. Snapshot comparison and downloadable trial reports are available in the browser.
+[Scarica lo ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), estrailo mantenendo la struttura delle cartelle e apri `tlc_recovery_gui.py` con **Python 3.11–3.14 e Tkinter**. La vecchia versione v0.2.0 comprende solo le otto procedure verificate.
+
+1. Scegli il file in **ZIP originale**, premi **Analizza salvataggio** e confronta il resoconto con Steam o Ubisoft Connect.
+2. Per i sei achievement e le due sfide Core che ho recuperato, apri **Procedure verificate**. Per gli altri 23 achievement del gioco base apri **Prove sperimentali**. Per il DLC apri **DLC · Mask of Darkness**. In entrambe le schede sperimentali scegli un obiettivo in **Achievement** e una sola opzione in **Metodo**, premi **Anteprima** e controlla le modifiche in **Resoconto**.
+3. In **ZIP di prova** scegli un nome di file nuovo su un’unità locale che supporti i collegamenti fisici, per esempio un disco NTFS su Windows. Conferma di aver raggiunto l’obiettivo, che risulta ancora bloccato e che hai un backup intatto. Per le prove sperimentali conferma anche di aver compreso i rischi. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
+
+### Prova e ripristino
+
+La copia potrebbe far ripartire altri eventi o non caricarsi. Tienila fuori dal cloud di Ubisoft. Se OneDrive sincronizza i salvataggi, sospendilo durante la prova. Lascia Steam e Ubisoft Connect connessi.
+
+1. A gioco chiuso, estrai lo ZIP di prova in una cartella temporanea. Sposta lo slot originale in un posto sicuro fuori da `Saves` e da OneDrive, poi metti al suo posto lo slot di prova.
+2. Carica la copia, esegui l’azione indicata e controlla il risultato sulla piattaforma.
+3. Chiudi il gioco, sposta lo slot di prova fuori da `Saves` e **rimetti al suo posto l’originale senza unire le cartelle**, anche se l’achievement è rimasto bloccato. Verifica che la partita originale si carichi prima di riattivare la sincronizzazione. Per ogni nuovo tentativo riparti dallo ZIP originale.
+
+[Procedura completa di ripristino](guides/Guida_IT.md#4-caricare-il-file-modificato-e-ripristinare-quello-originale) · [Esempi di prove alternative](guides/Guida_IT.md#altri-obiettivi-bloccati)
+
+### Come segnalare il risultato
+
+Mi è utile sapere anche quando una prova fallisce. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) indicando l’obiettivo, il metodo, se la copia si è caricata e cosa mostrava ciascuna piattaforma prima e dopo. Nel browser, dopo una prova sperimentale, puoi registrare l’esito e scegliere **Scarica resoconto**. Puoi allegare il piccolo file JSON con obiettivo, metodo ed esito. Tieni privati lo ZIP, i confronti completi e i codici dell’account.
+
+Per approfondire, in inglese trovi [l’esempio dei cristalli](docs/SAVE_INVESTIGATION.md#crystals), [i tentativi falliti e riusciti](docs/SAVE_INVESTIGATION.md#timeline), [le due prove per Ora d’aria](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test) e [la mappa del codice](docs/SAVE_INVESTIGATION.md#code).
+
+[↑ Torna all’inizio](#tlc-achievement-recovery) · [Documentazione tecnica in inglese](docs/TECHNICAL.md)
+
+---
+
+## How the code works
 
 <a name="command-line"></a>
 
 The [optional Python command line](docs/TECHNICAL.md#command-line) covers the eight established procedures.
-
-## How the code works
 
 A save can say `Ended` while the platform still shows a locked achievement. The tool prepares a temporary copy so the game can process the event again. **Only a player checking the platform can confirm the result.**
 
@@ -108,26 +184,6 @@ A failed attempt is useful too. Use the [short report template](docs/INVESTIGATI
 If you can isolate one action, compare two snapshots of the same slot immediately before and after it. For example, **Deadly Trap** has two steps with the same name. Does one kill on spikes change step 1’s count, candidate statistic `-108326301`, or both? A short, anonymized list of field names, IDs and old and new values would help test that hypothesis.
 
 [How to add a diagnostic](docs/SAVE_INVESTIGATION.md#extend) · [Source map](docs/SAVE_INVESTIGATION.md#code) · [Open questions](docs/INVESTIGATING_OTHER_OBJECTIVES.md) · [Synthetic trial tests](web/tests/trials.test.ts)
-
-## Italiano
-
-Avevo già sconfitto la Manticora e Sargon alternativo, ma i due achievement erano ancora bloccati. Cercando online ho trovato molti giocatori nella stessa situazione e diversi strumenti per esaminare i salvataggi. Nessuno di quelli che ho trovato mi permetteva di riprovare l’evento nella mia partita. Solo allora ho chiesto aiuto a ChatGPT per leggere il salvataggio.
-
-Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare le azioni successive agli scontri e ho ottenuto entrambi gli achievement al caricamento. In tutto ho recuperato **sei achievement e due sfide Core**. Non so se i trasferimenti tramite il cloud di Ubisoft abbiano contribuito al problema.
-
-[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova.
-
-L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Connect ti mostra gli achievement in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser apri lo ZIP e cerca il menu accanto al filtro degli obiettivi in **Analizza**. I nomi delle sfide Core restano in inglese.
-
-Per gli 11 achievement del DLC apri **DLC · Mask of Darkness** sul desktop o seleziona il DLC in **Analizza** nel browser. Sette hanno prove sperimentali su slot compatibili. Nessuna è verificata in gioco.
-
-Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei achievement e le due sfide Core che ho recuperato nella mia partita, sul desktop usa **Procedure verificate**. Per gli altri 23 achievement del gioco base fai clic su **Analizza salvataggio**, apri **Prove sperimentali** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
-
-### Come funziona il recupero
-
-Per i cristalli, la statistica globale `459411207` e la condizione 1 della missione `!SpoilOfWar_EarnCrystals` tengono due conteggi distinti. Avevo impostato solo il primo a 9.999. Dopo aver raccolto 121 cristalli, il secondo segnava 121 e il primo era ancora fermo. Ho ottenuto l’achievement quando ho portato anche il secondo a 9.999, ho riportato l’azione 4 a `Unavailable` e ho raccolto altri cristalli.
-
-Nell’[indagine tecnica in inglese](docs/SAVE_INVESTIGATION.md) trovi [i campi modificati](docs/SAVE_INVESTIGATION.md#crystals), [i tentativi falliti e riusciti](docs/SAVE_INVESTIGATION.md#timeline), [le due prove per Ora d’aria (Time Served)](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test) e la [mappa del codice](docs/SAVE_INVESTIGATION.md#code). Se hai un altro obiettivo bloccato, puoi [segnalare una prova](guides/Guida_IT.md#altri-obiettivi-bloccati) oppure [confrontare due salvataggi prima e dopo una singola azione](docs/SAVE_INVESTIGATION.md#extend). Bastano i campi che cambiano e l’esito sulla piattaforma. Tieni privati il salvataggio e gli identificativi dell’account.
 
 ## Tests and license
 

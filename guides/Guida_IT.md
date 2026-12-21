@@ -99,7 +99,7 @@ In tutti i miei salvataggi avevo già sconfitto Uvishka e completato **Una serpe
 
 ### Se preferisci l’interfaccia desktop
 
-Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#graphical-interface)
+Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#app-desktop)
 
 L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Connect ti mostra gli achievement in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser apri lo ZIP e cerca il menu accanto al filtro degli obiettivi in **Analizza**. I nomi delle sfide Core restano in inglese.
 
