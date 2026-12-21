@@ -46,13 +46,26 @@ Log the objective, game version, platform, starting state, method, and file veri
 
 | Objective | Candidate and result |
 |---|---|
-| **Time Served** | A completed boss quest contained a death check followed by award-related actions. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. Whether this triggers the award in-game is **untested**. |
+| **Time Served** | The [two variants for the Jailer](SAVE_INVESTIGATION.md#an-open-case-you-can-test) differ in how they handle step 3 after the award action. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. Whether this triggers the award in-game is **untested**. |
 | **The True Moon** | Quest names and elements related to the Moon Gatherer are present. The examined snapshots did not provide a matching before-and-after transition for a specific award action. Compare the last turn-in if a pair becomes available. |
 | **Deadly Trap** | A matching quest is present. The examined snapshots did not establish the corresponding counter and how a qualifying kill updates it. Compare one qualifying kill through normal play. |
 | **Wrathful Challenge** | The name search found no matching quest in the examined snapshots. A before-and-after pair around a qualifying Wrath defeat could help identify a counter without relying on the quest name. |
 
 ## What to report
 
-Open a [GitHub issue](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues) with the exact objective, platform or storefront, game version, whether DLC is involved, the action you performed, and what each platform showed before and after. Include whether a clean launch or a repeatable action changed the outcome. A short, manually reviewed comparison excerpt can help if it contains no account data, personal paths or other identifying details. Keep original saves, ZIPs, full reports and account identifiers private.
+Copy the fields you can answer into a [new GitHub issue](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new). A failed load, a trial that leaves the objective locked, or a successful retry through normal play can all help narrow down the cause.
+
+```text
+Objective and category (base game, DLC or Core)
+Game version and storefront
+What I had already done in the game
+Status before the test on Steam and/or Ubisoft Connect
+Tool and method, or the normal action I retried
+Did the copy load? What did I do next?
+Status after the test on each platform
+Optional technical details (record ID, field, old value -> new value)
+```
+
+For a browser experiment, **Download result report** saves just the objective, method and outcome as JSON. You can attach that report. If you compared snapshots, include only relevant, manually reviewed changes. Keep your save ZIPs, full comparison, personal paths and account identifiers private.
 
 A candidate save change needs evidence specific to that objective. For a counter, identify what the legitimate action changes and whether an associated quest condition also changes. For a one-time event, capture its quest and encounter changes. For a shop objective, check the relationship between the purchase, inventory and shop stock. A repair can be verified only by reproducing the missing award and confirming the outcome in-game. Synthetic tests can verify file handling and the intended change to a record.

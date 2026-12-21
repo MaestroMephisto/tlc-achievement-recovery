@@ -4,19 +4,25 @@ Experimental save recovery for already-earned achievements and Ubisoft Connect C
 
 [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
-**[Get the offline app](offline/TLC-Recovery.html)** · [GitHub Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md) · [Technical documentation](docs/TECHNICAL.md) · [Objective catalog](docs/DIAGNOSTIC_CATALOG.md)
+**[Get the offline app](offline/TLC-Recovery.html)** · [Desktop app](#graphical-interface) · [How the code works](#how-the-code-works) · [Help investigate](#help-investigate-a-missing-award) · [Italiano](#italiano) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
 
 The website is offline. On the [HTML file page](offline/TLC-Recovery.html), click **Download raw file** (↓), then open the downloaded file in your browser. You can also [download the repository ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it and open `offline/TLC-Recovery.html`. Neither option requires installing software.
 
-I started the project after asking ChatGPT for help with achievements that stayed locked in my game. I investigated the save with its help, tested the steps in-game and published the tool so other players could try them with their own saves.
+## Why I built this
 
-I recovered **six achievements and two Ubisoft Connect Core challenges** using temporary, edited copies of my save. I unlocked Warrior Within during normal play by using an Athra Surge on my original save. The eight recovery procedures are available in the tool. The original Python script’s output was compared with the manually edited files that worked in-game. Automated tests use synthetic data.
+I’d already beaten the Manticore and the alternate Sargon. Both achievements were still locked, and some of my other counters showed zero. I searched online and found [many players reporting similar problems](docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate). I found several tools for looking at saves, but none I could use to try the missed events again in my own playthrough.
 
-I transferred my save between devices using the in-game cloud. I don’t know whether those transfers contributed to the missing awards.
+That’s when I asked ChatGPT to help me read the save. Both victories were still there. I edited a copy to let the game run the actions after each fight again. Both achievements unlocked as soon as I loaded it. I published the code so other players could try this on their own saves and help figure out the cases I couldn’t test.
 
-The browser version in this checkout can generate test ZIPs for **all 29 base-game Steam achievements** when the active save contains the relevant records. Six have a previously successful ZIP procedure. The other 23 have experimental edits, including two alternatives for Warrior Within if normal play fails. The 11 *Mask of Darkness* achievements remain read-only. Of the 17 Ubisoft Connect Core challenges, The Silver Claw and Mixologist have tested repairs. [Methods and limitations](docs/DIAGNOSTIC_CATALOG.md)
+I recovered **six achievements and two Ubisoft Connect Core challenges** using edited copies. I unlocked Warrior Within through normal play on my original save. I transferred my save between devices through Ubisoft’s in-game cloud and still don’t know whether that contributed to the problem.
 
-The investigation guides explain what the save records, why some attempts failed, and how to add a diagnostic. [Technical investigation in English](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
+| What you can try | Worked in my game | Other cases |
+|---|---|---|
+| 29 base-game Steam achievements | Six ZIP repairs | The offline browser app offers experimental methods for the other 23 when the required records are present. |
+| 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
+| 11 *Mask of Darkness* achievements | None tested | Read-only investigation and comparison. |
+
+[Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
 
 ## Choose an interface
 
@@ -25,11 +31,11 @@ The investigation guides explain what the save records, why some attempts failed
 | [Download the desktop GUI](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
 | [Offline browser app](offline/TLC-Recovery.html) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
 
-Both interfaces process the selected save locally. The [command line](#command-line) is also available.
+Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
 
 ## Web application
 
-Open `offline/TLC-Recovery.html` in a current browser. You can give another player just this file. The language menu offers English, Italian, French, German and Spanish. The experimental methods are available in the browser app. The desktop and command-line versions keep the eight established procedures.
+Open `offline/TLC-Recovery.html` in a current browser. The app works in English, Italian, French, German and Spanish. You can give another player just the HTML file.
 
 1. Quit the game, [find your save](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), back up your entire `Saves` folder and ZIP one complete slot.
 2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Use the group filter to browse Steam base, DLC and Ubisoft Core.
@@ -38,58 +44,78 @@ Open `offline/TLC-Recovery.html` in a current browser. You can give another play
 5. Preview the changes, download a separate test ZIP, then follow the on-screen steps to load the test slot, verify the award and restore the original. The [full guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) has more details.
 6. If needed, choose another method from the **original ZIP**. An experiment may repeat other quest events or fail to load. After a trial you can download a small JSON result and [report what happened](docs/INVESTIGATING_OTHER_OBJECTIVES.md). Keep your saves private.
 
-The browser processes the files locally in memory. The app does not upload files, log in to any account, or write to the game's save directory. A current browser must support the native GZIP and raw DEFLATE streams. The offline app was tested on Windows in Edge, Playwright Firefox and Playwright WebKit. To build it from source, run `npm ci` and `npm run portable` in `web/` with Node.js 24. The output is `dist/TLC-Recovery.html` in the repository root.
-
 ## Graphical interface
 
-Quit the game, back up your `Saves` folder, and ZIP a separate copy of the slot you want to examine. In the extracted desktop package or a checkout, keep `tlc_recovery_gui.py` and `tlc_achievement_recovery.py` in the same folder. Open a terminal there and launch the window with Python 3.11–3.14 and Tkinter.
+[Download the desktop ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) and extract it. With Python 3.11–3.14 and Tkinter installed, open `tlc_recovery_gui.py` with Python. Keep `tlc_achievement_recovery.py` beside it. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
 
-```powershell
-py -3 tlc_recovery_gui.py
-```
+1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
+2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.
+3. Choose an already-earned objective in **Repairs to replay**. Pick a new filename in **Test ZIP** on a local drive that supports hard links. Confirm that you earned the objective and click **Create test ZIP**.
+4. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). Restore the original after testing, even if the award stays locked.
 
-On Linux or macOS, run `python3 tlc_recovery_gui.py`. To check for Tkinter, use `py -3 -m tkinter` on Windows or `python3 -m tkinter` on Linux or macOS. Some Python distributions package Tkinter separately.
+<a name="command-line"></a>
+The same eight procedures are available through the [optional Python command line](docs/TECHNICAL.md#command-line).
 
-Select your **Source ZIP** and click **Inspect save**. To prepare a test archive, choose the repairs for objectives you already earned, check the confirmation, and click **Create test ZIP**. The report lists the in-game steps for the selected repairs and explains how to restore the original.
+## How the code works
 
-## Command line
+A save can say `Ended` while the platform still shows a locked achievement. The tool prepares a temporary copy so the game can process the event again. **Only a player checking the platform can confirm the result.**
 
-1. Quit the game and back up your entire `Saves` folder. ZIP a separate copy of the slot you want to examine, including `lastSavedFolder.txt` and its snapshot folder. Keep the original backup outside your working folder.
-2. Download and extract the release ZIP. Use Python 3.11–3.14 in a local working folder. The tool uses the Python standard library.
-3. Inspect the slot and compare its recorded progress with your actual platform awards.
+1. **Find the active save.** [`openSlot` and `openSnapshot`](web/src/save-archive.ts) read `lastSavedFolder.txt` as text and select `Save_<timestamp>/PopSaveGameSlot…Index0.AlkSave`. The reader checks the lengths in the 1,074-byte header and validates the GZIP stream, then reads UTF-8 JSON after a 21-byte prefix. The browser can compare older snapshots. Edits always target the active one.
+2. **Locate the relevant records.** In `GameManager`, the engine reads quests from `QuestSaveDataFrame.m_Data` and global statistics from `GameStatsDataFrame.m_gameStatsSaves`. It matches a quest by GUID or exact internal name, its steps by `m_saveID` and a statistic by the signed `m_hashCodeStatData`. The root, condition, sequence and follow-up actions can each have a different state.
+3. **Choose a change.** The [desktop GUI](tlc_recovery_gui.py) passes the selected IDs to [`repair_archive`, which calls `Save.repair`](tlc_achievement_recovery.py). In the browser, [`executeJob`](web/src/worker-api.ts) applies either the same rules through [`RecoveryModel.repair`](web/src/recovery.ts) or a single [experimental method](web/src/trials.ts). Preview and download each start from the original active snapshot.
+4. **Verify the copy.** Both engines parse the edited JSON again, check it against the intended changes, update the lengths, recompress the save and reopen the new ZIP. They compare every entry’s contents with the source, allowing only the verified replacement of the active save. [File format and validation](docs/TECHNICAL.md#archive-and-save-validation)
 
-   ```powershell
-   py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
-   ```
+### Why changing one counter failed
 
-4. For an objective you already earned, choose the matching repair and use a new destination. This example prepares All the Time in the World.
+For **All the Time in the World**, the target is 10,000 Time Crystals. I found two separate counters. One is `m_value` on statistic `459411207`. The other is `m_currentCount` on step 1 of `!SpoilOfWar_EarnCrystals`.
 
-   ```powershell
-   py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
-   ```
+| Attempt | What I changed on the copy | What happened in the game |
+|---|---|---|
+| First | Set the global statistic to 9,999. The quest condition started at zero. | I picked up 121 crystals. The condition reached 121, the statistic stayed at 9,999 and the achievement stayed locked. |
+| Second | Set the condition to 9,999 as well and reset follow-up action 4 to `Unavailable`. | I picked up more crystals. The statistic reached 10,000 and the achievement unlocked. |
 
-5. Follow the [English guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) or [Italian guide](guides/Guida_IT.md#4-caricare-il-file-modificato-e-ripristinare-quello-originale) to load the test slot, verify the award and restore your original.
+The current `counter` implementation first requires a fully ended quest and a recorded total of at least 10,000. It sets both counts to 9,999, starts the root, condition and sequence (IDs 0, 1 and 5), and sets actions 2–4 to `Unavailable`. The next pickup gives the game a chance to process the threshold again. [Exact fields and test history](docs/SAVE_INVESTIGATION.md#crystals)
 
-On Linux or macOS, use `python3` in place of `py -3`. See the guides for game save locations and the action for each repair.
+### When replaying an action is enough
 
-## Save handling
+| Objective | What I observed | What worked in my playthrough |
+|---|---|---|
+| The Maneater and Parallel Universe | Both boss deaths were already recorded. | `replayActions` kept the death condition complete and reopened the following actions. Loading the copy was enough. |
+| The Silver Claw | Replaying the actions after the crab died completed them locally. The Core challenge stayed locked. | `rearmDeath` and `resetSpawner` restored the encounter. I fought the giant crab again. |
+| Mixologist | My save had all three efficiency upgrades. The challenge showed 2/3. Buying only the last upgrade again failed. | `potion` removed the three upgrades from my inventory, reset their level, restocked the Mage’s shop and refunded the cost on the copy. I bought all three again. |
+| An Honorable End | Respawning two warriors gave me duplicate insignias. | `honorable` reset the quest, encounters and insignias together. I defeated the Tower of Silence warrior. I have no post-award snapshot to isolate which change mattered. |
 
-- Both commands read the ZIP you specify. `repair` writes a separately verified ZIP and refuses an existing output path. Use a writable local folder supporting hard links, such as one on NTFS, APFS or ext4.
-- The tool makes no network requests and uses no Steam or Ubisoft credentials. The game and platform clients handle award reporting during your in-game test.
-- The accepted input is a single-slot ZIP with stored or deflated entries and a supported `.AlkSave` layout. The tool stops on unsupported layouts or missing prerequisites. Game compatibility is based on one PC playthrough.
-- Keep backups and generated test archives private. The output retains the other contents of your input ZIP and can include personal save data.
+### How experimental methods are selected
+
+The [catalog](web/src/objectives.json) lists the candidate records for each experimental method. [Observations](web/src/observations.ts) and [suggestions](web/src/recovery-suggestions.ts) help interpret a save. [`availableTrials` and `applyTrial`](web/src/trials.ts) check the actual quest GUID, step IDs, action names and sequence layout before offering or applying an edit. A missing or ambiguous match can leave no applicable method.
+
+For [**Time Served**](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test), a completed `!Jailer Death Manager` can support two tests. One reopens the award action (step 2). The other also resets the following action (step 3). Both preserve the Jailer’s recorded death. `Jailer Escape Management` is a different quest. I’ve verified the ZIP structure, but I still need an in-game result from a player with the missing achievement.
+
+## Help investigate a missing award
+
+A failed attempt is useful too. Use the [short report template](docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) to [open a GitHub issue](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new). Include what you tried, whether the copy loaded and what each platform showed before and after. After an experimental test, click **Download result report** to save a small JSON file containing the objective, method and outcome. You can attach that file to the issue. Keep the ZIP, full comparison and account identifiers private.
+
+If you can isolate one action, compare two snapshots of the same slot immediately before and after it. For example, **Deadly Trap** has two steps with the same name. Does one kill on spikes change step 1’s count, candidate statistic `-108326301`, or both? A short, anonymized list of field names, IDs and old and new values would help test that hypothesis.
+
+[How to add a diagnostic](docs/SAVE_INVESTIGATION.md#extend) · [Source map](docs/SAVE_INVESTIGATION.md#code) · [Open questions](docs/INVESTIGATING_OTHER_OBJECTIVES.md) · [Synthetic trial tests](web/tests/trials.test.ts)
 
 ## Italiano
 
-Strumento sperimentale per recuperare achievement già conseguiti e sfide Core di Ubisoft Connect. Lo script lavora offline su uno ZIP dello slot e produce uno ZIP separato per la prova. Segui la [guida italiana per trovare il salvataggio anche con OneDrive](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup), conserva una copia integra di `Saves` e ripristina lo slot originale dopo la prova in gioco. Nella mia partita su PC ho recuperato **sei achievement e due sfide Core**. Il ruolo della sincronizzazione cloud resta da accertare.
+Avevo già sconfitto la Manticora e Sargon alternativo, ma i due achievement erano ancora bloccati. Cercando online ho trovato molti giocatori nella stessa situazione e diversi strumenti per esaminare i salvataggi. Nessuno di quelli che ho trovato mi permetteva di riprovare l’evento nella mia partita. Solo allora ho chiesto aiuto a ChatGPT per leggere il salvataggio.
 
-Il sito è offline. Apri [TLC-Recovery.html](offline/TLC-Recovery.html) su GitHub e premi **Download raw file** (↓). Apri il file scaricato nel browser, scegli lo ZIP del tuo slot e segna l’obiettivo come **Ancora bloccato**. Se il salvataggio contiene i dati necessari, puoi provare tutti e 29 gli achievement Steam base. Per 6 obiettivi c’è una procedura già riuscita con lo ZIP. Per gli altri 23 ci sono modifiche sperimentali, comprese due alternative per Spirito guerriero se l’uso normale dell’Onda non basta. [Come provare e riferire l’esito](guides/Guida_IT.md#altri-obiettivi-bloccati)
+Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare le azioni successive agli scontri e ho ottenuto entrambi gli achievement al caricamento. In tutto ho recuperato **sei achievement e due sfide Core**. Non so se i trasferimenti tramite il cloud di Ubisoft abbiano contribuito al problema.
 
-Puoi scegliere la [GUI desktop con Python e Tkinter](#graphical-interface) oppure la [GUI web con confronto degli snapshot](#web-application).
+Il sito è offline. Apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova. Con i dati necessari il browser offre tentativi per tutti i 29 achievement base, di cui 23 sperimentali.
+
+### Come funziona il recupero
+
+Per i cristalli, la statistica globale `459411207` e la condizione 1 della missione `!SpoilOfWar_EarnCrystals` tengono due conteggi distinti. Avevo impostato solo il primo a 9.999. Dopo aver raccolto 121 cristalli, il secondo segnava 121 e il primo era ancora fermo. Ho ottenuto l’achievement quando ho portato anche il secondo a 9.999, ho riportato l’azione 4 a `Unavailable` e ho raccolto altri cristalli.
+
+Nell’[indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md) trovi [i campi modificati](docs/INDAGINE_SALVATAGGI.md#crystals), [i tentativi falliti e riusciti](docs/INDAGINE_SALVATAGGI.md#timeline), [le due prove per Time Served](docs/INDAGINE_SALVATAGGI.md#un-caso-ancora-aperto-da-verificare) e la [mappa del codice](docs/INDAGINE_SALVATAGGI.md#code). Se hai un altro obiettivo bloccato, puoi [segnalare una prova](guides/Guida_IT.md#altri-obiettivi-bloccati) oppure [confrontare due salvataggi prima e dopo una singola azione](docs/INDAGINE_SALVATAGGI.md#extend). Bastano i campi che cambiano e l’esito sulla piattaforma. Tieni privati il salvataggio e gli identificativi dell’account.
 
 ## Tests and license
 
-Run the Python suite with `python -m unittest discover -s tests -v`. Inside `web/`, run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:regression`, and `npm run build`. Browser tests exercise the production build. [Local build and browser test instructions](docs/TECHNICAL.md#build-and-verification)
+[Build and test instructions](docs/TECHNICAL.md#build-and-verification) · [Python and browser regression tests](tests/web_regression.py) · [Technical documentation](docs/TECHNICAL.md)
 
 Public CI uses generated synthetic saves. The project was also verified locally against 16 minimal real archives. Those archives are private, and the website and release downloads contain only application files, source and documentation.
 

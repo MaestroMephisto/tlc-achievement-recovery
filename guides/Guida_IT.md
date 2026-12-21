@@ -4,17 +4,19 @@
 
 **PC / Steam e Ubisoft Connect · Metodo sperimentato nel dicembre 2026**
 
-## Il problema e la soluzione
+## Perché ho creato questo strumento
 
-Il progetto è nato quando ho chiesto aiuto a ChatGPT per gli achievement che restavano bloccati nella mia partita. Con il suo aiuto ho analizzato il salvataggio, poi ho provato i passaggi nel gioco e ho pubblicato lo strumento perché anche altri potessero provarlo con i propri salvataggi.
+Quando ho controllato gli achievement che mi mancavano, ho trovato ancora bloccati quelli della Manticora e di Sargon alternativo. Eppure li avevo già sconfitti entrambi. Guardando gli altri obiettivi su Steam e Ubisoft Connect, ho notato anche alcuni contatori fermi a zero.
 
-Avevo completato diversi obiettivi, ma Steam e Ubisoft Connect li mostravano ancora bloccati, in alcuni casi con il contatore a zero. Giocavo su PC e su una console portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
+Ho cercato online per capire se fosse successo anche ad altri. Nelle [discussioni che ho letto](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate) molti giocatori raccontavano problemi simili. Ho trovato diversi strumenti per esaminare i salvataggi, ma nessuno che mi permettesse di far scattare di nuovo l’evento nella mia partita senza ricominciare da capo.
 
-Nel salvataggio ho ritrovato quasi tutti i miei progressi. Ho recuperato **sei achievement e due sfide Core di Ubisoft Connect**. Per ciascuna prova ho modificato una copia temporanea della partita, ho fatto ripartire gli eventi nel gioco e poi ho ripristinato l’originale.
+Solo allora ho chiesto a ChatGPT di aiutarmi a capire cosa avesse registrato il gioco. Nel salvataggio risultavano entrambe le vittorie. Ho modificato una copia della partita per ripetere le azioni successive agli scontri. Quando l’ho caricata, ho ottenuto entrambi gli achievement senza dover riaffrontare i boss.
 
-Il metodo è destinato soltanto a obiettivi già conseguiti. Non richiede una nuova partita, ma alcune riparazioni prevedono di ripetere una singola azione o un combattimento.
+Per altri obiettivi ho dovuto ripetere un’azione o un combattimento. In tutto ho recuperato **sei achievement e due sfide Core di Ubisoft Connect**. Dopo le prove ho ripristinato il salvataggio originale. Ho pubblicato lo strumento e il codice perché tu possa provarlo sulla tua partita. Se un tentativo fallisce, mi è utile saperlo.
 
-Ho verificato in gioco le procedure delle due tabelle qui sotto. La versione per browser include anche [prove sperimentali per il gioco base](#altri-obiettivi-bloccati).
+Giocavo su PC e su una console portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
+
+Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti. Ho verificato in gioco le otto procedure delle due tabelle qui sotto. Per gli altri achievement del gioco base puoi provare le [varianti sperimentali nel browser](#altri-obiettivi-bloccati).
 
 | Achievement | Metodo verificato |
 |---|---|
@@ -32,7 +34,7 @@ Le due sfide Core che ho recuperato si controllano direttamente in Ubisoft Conne
 | The Silver Claw | Far ricomparire e sconfiggere il granchio gigante. |
 | Mixologist | Riacquistare tutti e tre i potenziamenti dell'efficacia delle pozioni. |
 
-**Limiti.** Il metodo è stato provato manualmente in una partita su PC. L'output dello script originale è stato confrontato con i file modificati manualmente con successo. La release include test automatici su dati sintetici. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se lo script rifiuta una riparazione, tieni lo slot originale.
+**Limiti.** Ho provato queste procedure su una sola partita PC. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se il programma rifiuta una riparazione, conserva lo slot originale.
 
 L’indice pubblico comprende 17 sfide Core. Per le altre 15 puoi consultare i requisiti nel catalogo. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
@@ -82,7 +84,7 @@ Durante i test usa un solo dispositivo. Tieni la copia sperimentale fuori dal cl
 
 Il sito è offline. Apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser. Se hai già estratto il repository, fai doppio clic su `offline/TLC-Recovery.html`. Il programma elabora lo ZIP sul tuo dispositivo.
 
-1. Apri lo ZIP di uno slot. In **Analizza**, scegli il gioco base Steam e cerca l’achievement. Controlla su Steam che sia ancora bloccato e seleziona **Ancora bloccato**.
+1. Apri lo ZIP di uno slot. In **Analizza** scegli il gioco base Steam oppure le sfide Core di Ubisoft Connect. Cerca l’obiettivo, controlla il suo stato sulla piattaforma corrispondente e scegli **Ancora bloccato** se hai già soddisfatto i requisiti.
 2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.
 3. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
@@ -90,17 +92,13 @@ Sono coperti tutti i 29 achievement base, quando lo slot contiene i dati necessa
 
 Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
 
-Se preferisci l'[interfaccia desktop](../README.md#graphical-interface), avvia `tlc_recovery_gui.py`, scegli lo ZIP sorgente e fai clic su **Inspect save**. Per preparare lo ZIP di prova, seleziona le riparazioni necessarie, conferma di aver già conseguito gli obiettivi e fai clic su **Create test ZIP**. I passaggi qui sotto usano la riga di comando.
+### Se preferisci l’interfaccia desktop
 
-Il [Save Game Completion Analyzer di GMP/PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) è utile per verificare la percentuale di completamento. Lo script Python serve a diagnosticare e ricostruire gli eventi legati agli achievement.
+L’[applicazione desktop](../README.md#graphical-interface) comprende le otto procedure delle tabelle iniziali. Scegli lo ZIP originale in **Source ZIP** e premi **Inspect save**. Nel riquadro **Repairs to replay** seleziona l’obiettivo, controlla che **Test ZIP** indichi un file nuovo, conferma di aver già raggiunto l’obiettivo e premi **Create test ZIP**. In **Report** trovi le istruzioni da seguire in gioco.
 
-Lo script funziona offline con Python 3.11–3.14 e usa la libreria standard. Metti lo script accanto allo ZIP e apri un terminale.
+### Come leggere il risultato
 
-```powershell
-py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
-```
-
-Su Linux/macOS usa `python3` invece di `py -3`. Lo script si limita a leggere.
+Il [Save Game Completion Analyzer di GMP/PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) è utile per verificare la percentuale di completamento. Per gli achievement, confronta i dati dello slot con quello che vedi su Steam o Ubisoft Connect.
 
 Nel mio salvataggio il contatore interno di Danza in aria era a 31/30, quello di Soldato d’assalto a 20/20 e quello dei cristalli a 10015/10000. Le rispettive missioni risultavano `Ended`, ma i trofei erano ancora bloccati. Lo stato interno del gioco da solo non conferma lo sblocco sulla piattaforma.
 
@@ -110,35 +108,25 @@ Per **Spirito guerriero** (Warrior Within) devi usare tutte e dieci le Onde di A
 
 Controlla quali Onde risultano ancora da usare e provale sul tuo salvataggio originale. Se hai dubbi, usale tutte e dieci, una alla volta.
 
-## 3. Riparazioni
+## 3. Cosa fare in gioco per ogni obiettivo
 
-Lo script apre il sorgente in sola lettura e richiede un nome nuovo in una cartella locale scrivibile che supporti i collegamenti fisici, per esempio su NTFS, APFS o ext4. Tieni privati entrambi gli ZIP perché contengono i tuoi dati di gioco. Usa la copia di test per verificare un obiettivo già guadagnato e poi ripristina lo slot originale.
+Scegli l’obiettivo nell’interfaccia che preferisci e crea lo ZIP di prova come descritto al punto 2. Caricalo seguendo il punto 4, poi esegui l’azione corrispondente qui sotto. Per ogni nuovo tentativo riparti dallo ZIP originale. Conserva entrambi gli archivi in privato.
 
 ### Contatori bloccati
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Aria_TEST.zip --fix air-dancer --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Assalto_TEST.zip --fix shock-trooper --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Cristalli_TEST.zip --fix crystals --confirm-earned
-```
+- **Danza in aria** — Solleva un nemico debole e finiscilo con una combo aerea.
+- **Soldato d’assalto** — Para un attacco giallo e assicurati che il contrattacco uccida il nemico.
+- **Tutto il tempo del mondo** — Raccogli uno o più Cristalli del Tempo.
 
-Carica il relativo ZIP seguendo il paragrafo 4. Uccidi un nemico in aria con una combo aerea, elimina un nemico parando il suo attacco giallo e contrattaccando, oppure raccogli cristalli. Puoi provare qualche azione in più se non scatta al primo tentativo. Danza in aria e Soldato d'assalto possono anche essere riparati insieme con `--fix air-dancer shock-trooper`.
+Se il primo tentativo non basta, ripeti l’azione. Io ho selezionato Danza in aria e Soldato d’assalto insieme nella stessa copia di prova.
 
-Modificare la sola statistica globale non bastava: il gioco possiede una condizione interna con il proprio `m_currentCount`. È stato necessario riattivare anche quella condizione e le azioni successive.
+Al primo tentativo avevo modificato solo la statistica globale. La condizione della missione aveva un contatore separato, `m_currentCount`. Per far ripartire il conteggio ho dovuto aggiornare anche quel campo e riattivare i passaggi successivi. [I due tentativi con i cristalli](../docs/INDAGINE_SALVATAGGI.md#crystals)
 
 ### Il divoratore e Universo parallelo
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Boss_TEST.zip --fix maneater parallel-universe --confirm-earned
-```
 
 Carica la copia e attendi il caricamento completo. Nel mio caso entrambi gli achievement si sono sbloccati senza ripetere i combattimenti. Il gioco aveva già registrato la sconfitta dei nemici e la modifica ha riattivato le azioni successive.
 
 ### The Silver Claw
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Granchio_TEST.zip --fix silver-claw --confirm-earned
-```
 
 Raggiungi le Catacombe nelle Profondità e affronta nuovamente il granchio gigante. Dal teletrasporto delle Catacombe vai verso destra, poi sali di un livello verso il corto corridoio. Rompi la chela corazzata con un'Onda di Athra e sconfiggilo.
 
@@ -146,19 +134,11 @@ Raggiungi le Catacombe nelle Profondità e affronta nuovamente il granchio gigan
 
 ### Mixologist
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Pozioni_TEST.zip --fix mixologist --confirm-earned
-```
-
-Solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. Lo script ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce i 1.950 cristalli e la moneta di Serse spesi. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nella mia partita riacquistare soltanto l’ultimo non era bastato.
+Solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. La copia di prova ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce i 1.950 cristalli e la moneta di Serse spesi. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nella mia partita riacquistare soltanto l’ultimo non era bastato.
 
 ### Una fine dignitosa — attenzione
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Guerrieri_TEST.zip --fix honorable-end --confirm-earned
-```
-
-**Procedura sperimentale, esclusivamente per chi ha già completato tutta la missione I guerrieri smarriti, generale compreso.** Vengono temporaneamente azzerate le insegne dei guerrieri e del generale e riportata indietro la missione. I due guerrieri delle Profondità e della Torre del Silenzio vengono fatti ricomparire.
+**Prova questa procedura da sola e solo se hai già completato la missione I guerrieri smarriti, generale compreso.** Vengono temporaneamente azzerate le insegne dei guerrieri e del generale e riportata indietro la missione. I due guerrieri delle Profondità e della Torre del Silenzio vengono fatti ricomparire.
 
 Prova prima a caricare la copia. Se il trofeo non scatta, sconfiggi un solo guerriero. Io ho ottenuto l’achievement sconfiggendo quello della **Torre del Silenzio**.
 
@@ -193,17 +173,17 @@ Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristin
 2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Tieni la copia di prova fuori dal cloud e ripristina lo slot attuale dopo la verifica.
 3. **Confronta le istantanee.** Se puoi, usa Confronta con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
 
-Puoi aprire una segnalazione con il nome esatto dell’obiettivo, la piattaforma, la versione del gioco, l’azione eseguita e lo stato visto su ciascuna piattaforma. Tieni privati ZIP, salvataggi e identificativi account. [GitHub Issues](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues) · [Elenco dei casi segnalati, in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate)
+Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco, metodo scelto e azione eseguita. Dimmi se lo slot si è caricato e cosa vedevi su ciascuna piattaforma prima e dopo. Tieni privati ZIP, confronti completi e identificativi account. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) · [Modello di segnalazione in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report)
 
-## 5. Perché funziona (aspetti tecnici)
+## 5. Come funziona il recupero
 
 Nella guida tecnica puoi seguire l’esempio dei cristalli dal salvataggio alla prova in gioco, vedere quali tentativi sono falliti e capire come aggiungere una diagnosi. [Cosa ho scoperto nel salvataggio](../docs/INDAGINE_SALVATAGGI.md)
 
 Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058, 1.066 e 17 (quest'ultimo nei dati decompressi).
 
-Il programma modifica solo i record necessari e verifica che il JSON risultante corrisponda alle modifiche richieste. Prima di pubblicare lo ZIP con il nuovo nome, controlla l'integrità dell'archivio, verifica che sia cambiato solo il file del salvataggio attivo e confronta l'hash SHA-256 del file sorgente. Controlla in gioco l'assegnazione dell'obiettivo e il caricamento dello slot ripristinato.
+Entrambe le versioni rileggono il JSON modificato e verificano che nell’archivio sia cambiato solo il contenuto del file `.AlkSave` attivo. La versione desktop controlla anche che l’hash SHA-256 dello ZIP originale sia rimasto identico. Solo la prova in gioco può confermare lo sblocco sulla piattaforma.
 
-Il documento inglese contiene anche gli identificativi tecnici delle missioni e delle statistiche, per chi voglia approfondire.
+Se vuoi contribuire, nella [mappa del codice](../docs/INDAGINE_SALVATAGGI.md#code) trovi i file che leggono, confrontano e modificano i dati. Un [confronto prima e dopo una sola azione](../docs/INDAGINE_SALVATAGGI.md#extend) può aiutare a capire perché un tentativo non ha funzionato.
 
 ## Fonti e crediti
 

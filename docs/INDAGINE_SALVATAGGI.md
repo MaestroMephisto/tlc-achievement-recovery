@@ -56,8 +56,8 @@ Nel formato osservato il contenitore della missione può avere `m_currentState` 
 
 La missione è `!SpoilOfWar_EarnCrystals`, l'hash della statistica è `459411207` e il traguardo è 10.000.
 
-1. Una prova parziale impostò la statistica globale a 9.999 con la condizione della missione a zero. Dopo aver raccolto 121 cristalli, la condizione segnava 121. La statistica era ancora a 9.999 e il premio risultava bloccato.
-2. Nella prova successiva la condizione fu portata a 9.999 e l’azione 4 riportata a `Unavailable`. Con una nuova raccolta la statistica globale arrivò a 10.000 e il giocatore confermò lo sblocco.
+1. Ho impostato a 9.999 la statistica globale, lasciando a zero la condizione della missione. Ho raccolto 121 cristalli. Il contatore della condizione è salito a 121, la statistica è rimasta a 9.999 e l’achievement è rimasto bloccato.
+2. Ho portato a 9.999 anche il contatore della condizione e ho riportato l’azione 4 a `Unavailable`. Quando ho raccolto altri cristalli, la statistica globale ha raggiunto 10.000 e ho ottenuto l’achievement.
 
 La riparazione attuale richiede un progresso registrato di almeno 10.000 e una missione interamente conclusa. Porta la statistica a 9.999 e prepara insieme questi elementi:
 
@@ -92,13 +92,28 @@ Gli esiti della stessa prova sono osservazioni collegate tra loro.
 
 **Silver Claw** è riuscito dopo un nuovo combattimento contro l'ondata ripristinata, composta da un solo nemico. **Mixologist** è riuscito dopo tutti e tre gli acquisti di efficacia, partendo da una copia con il livello del potenziamento a zero, gli oggetti rimossi, le scorte ripristinate e il costo rimborsato.
 
-Per **An Honorable End**, la ricomparsa dei guerrieri ha duplicato le insegne senza assegnare il premio. Un ripristino di missioni, scontri e insegne, seguito dal combattimento nella Torre del Silenzio, ha funzionato una volta. L’esito viene dal riscontro del giocatore. Manca uno snapshot successivo al premio e il contributo di ciascuna modifica resta da isolare.
+Per **An Honorable End**, quando ho sconfitto di nuovo i guerrieri ho ricevuto insegne duplicate e l’achievement è rimasto bloccato. L’ho sbloccato dopo aver riportato indietro insieme lo stato della missione, degli scontri e delle insegne e aver affrontato il guerriero nella Torre del Silenzio. Non ho un salvataggio successivo allo sblocco, quindi non so quale modifica sia stata decisiva.
 
 Per **Spirito guerriero** (Warrior Within) ho trovato una sola condizione ancora aperta, `Focus Anti Air`. Probabilmente non avevo mai usato Spirito di Shahbaz. Ho sbloccato l’achievement usando quell’Onda sul salvataggio originale, senza modifiche. Per questo lo escludo dal conteggio dei recuperi.
 
 Non so se i trasferimenti tramite cloud abbiano contribuito agli altri problemi.
 
-Per **Time Served**, un controllo strutturale ha prodotto uno ZIP valido e conservato la condizione di morte. La prova di recupero in gioco è ancora da svolgere.
+## Un caso ancora aperto da verificare
+
+Per **Time Served** ho verificato la struttura dello ZIP di prova. Mi manca il riscontro di un giocatore a cui l’achievement sia rimasto bloccato dopo aver sconfitto il Carceriere.
+
+Il [catalogo](../web/src/objectives.json) associa `time-served` a `!Jailer Death Manager`, la missione con GUID `6fd719fd24ad6de47bc239da093262fe`. La voce `Jailer Escape Management` riguarda un evento diverso. La funzione [`resolve` in trials.ts](../web/src/trials.ts) cerca una corrispondenza univoca, controlla la struttura della sequenza e i nomi dei passaggi previsti. In una sequenza compatibile già conclusa, la differenza tra le due prove riguarda un solo passaggio.
+
+| `m_saveID` | Ruolo | `replay` | `sequence` |
+|---|---|---|---|
+| 0 e 4 | Radice e sequenza | `Started` | `Started` |
+| 1 | Morte del Carceriere | Resta `Ended` | Resta `Ended` |
+| 2 | Azione dell’achievement | `DataNotLoaded` | `DataNotLoaded` |
+| 3 | Azione successiva | Invariata | `Unavailable` |
+
+La tabella mostra il campo `m_currentState`. Per i passaggi che modifica in queste due prove, [`setState`](../web/src/recovery.ts) imposta anche `m_waitForCondition` a `false`, `m_logInfoState` a `NotStarted` e `m_currentCount` a zero. La condizione di morte resta intatta. Se l’azione successiva è già `Unavailable`, il programma omette la seconda variante perché produrrebbe la stessa modifica.
+
+Prova prima `replay`. Solo se l’achievement rimane bloccato, riparti dallo **ZIP originale** e prova `sequence` se disponibile. Segnala se lo slot si carica, se il Carceriere resta sconfitto e quale piattaforma assegna il premio. Ripristinare il salvataggio non azzera un achievement già registrato sulla piattaforma. Dopo lo sblocco non puoi più verificare l’altra variante in modo indipendente su quell’account.
 
 <a name="extend"></a>
 ## Aggiungere una diagnosi
@@ -113,7 +128,7 @@ Parti da un’osservazione in sola lettura. Valuta un’eventuale riparazione co
 6. **Verifica la modifica su una copia.** Le prove sperimentali sono disponibili nel browser. Per le riparazioni consolidate mantieni la parità tra Python e TypeScript.
 7. **Verifica separatamente gli esiti.** Registra i controlli sul file, il comportamento del gioco e lo stato su ogni piattaforma.
 
-La [guida all'indagine](INVESTIGATING_OTHER_OBJECTIVES.md) spiega cosa segnalare mantenendo privati salvataggi e dati dell'account.
+La [guida alle segnalazioni](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) spiega quali dati condividere. Per **Deadly Trap**, per esempio, sarebbe utile confrontare lo slot subito prima e dopo una sola uccisione sugli spuntoni. Controlla se cambiano `m_currentCount` nel passaggio 1 e `m_value` nella possibile statistica `-108326301`. I passaggi 2 e 4 hanno lo stesso nome nella struttura prevista, quindi riporta anche i loro ID e stati. Se un dato manca, segnalalo. Tieni privati lo ZIP e il confronto completo.
 
 <a name="code"></a>
 ## Mappa del codice
@@ -125,9 +140,11 @@ La [guida all'indagine](INVESTIGATING_OTHER_OBJECTIVES.md) spiega cosa segnalare
 | [`compare.ts`](../web/src/compare.ts) | Confronto in sola lettura dei campi selezionati |
 | [`objectives.json`](../web/src/objectives.json) | Copertura, profili e prove |
 | [`observations.ts`](../web/src/observations.ts) | Osservazioni delle missioni in sola lettura |
-| [`trials.ts`](../web/src/trials.ts) | Varianti sperimentali per il gioco base, una alla volta |
+| [`recovery-suggestions.ts`](../web/src/recovery-suggestions.ts) | Suggerisce una prova in base ai passaggi osservati e ai possibili contatori |
+| [`trials.ts`](../web/src/trials.ts) | Prepara una variante sperimentale alla volta e la verifica di nuovo sul salvataggio fornito |
 | [`recovery.ts`](../web/src/recovery.ts) | Regole di riparazione nel browser |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Collega le operazioni del browser |
-| [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Implementazione Python di riferimento |
+| [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Interfaccia desktop e istruzioni per la prova in gioco |
+| [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Motore Python condiviso dall’interfaccia desktop e dalla riga di comando |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Validazione locale e report di copertura |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Parità Python e TypeScript e controlli sugli archivi |

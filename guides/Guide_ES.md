@@ -4,15 +4,19 @@
 
 **PC / Steam y Ubisoft Connect · Probado en una partida, diciembre de 2026**
 
-## Para qué sirve esta guía
+## Cómo surgió esta guía
 
-¿Has cumplido un objetivo en The Lost Crown pero el logro de Steam o el desafío de Ubisoft Connect sigue bloqueado? Comprueba primero si tu propia partida ya contiene el progreso requerido.
+Ya había derrotado a la Mantícora y al Sargón alternativo. Al repasar los logros que me faltaban, vi que los de ambos jefes seguían bloqueados. Revisé el resto de los objetivos en Steam y Ubisoft Connect. Varios seguían bloqueados, algunos con el contador a cero.
 
-El proyecto nació cuando pedí ayuda a ChatGPT con unos logros que seguían bloqueados en mi partida. Con su ayuda analicé el guardado, probé los pasos en el juego y publiqué la herramienta para que otros jugadores pudieran usarlos con sus propias partidas.
+Busqué en internet si le había pasado a alguien más. Encontré muchos [testimonios de otros jugadores](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) y varias herramientas para analizar partidas guardadas. Yo quería volver a activar el evento que debía darme el logro en mi propia partida, sin empezar de cero. Ninguna de las herramientas que encontré me permitía hacerlo.
 
-Jugué con la misma copia de Steam en un PC y un dispositivo portátil y transferí la partida mediante la nube del juego de Ubisoft. Recuperé **seis logros y dos desafíos Core de Ubisoft Connect**. En cada prueba modifiqué una copia temporal de la partida, volví a activar los eventos en el juego y después restauré el original. Desconozco qué papel tuvieron las transferencias por la nube.
+Solo entonces pedí ayuda a ChatGPT para entender qué había registrado el juego. Las dos victorias seguían en mi partida. Modifiqué una copia para ver si el juego volvía a ejecutar las acciones posteriores a los combates. Al cargarla, se desbloquearon los dos logros sin que tuviera que luchar de nuevo contra los jefes.
 
-Probé en mi partida los ocho procedimientos de las dos tablas siguientes. Para cualquier otro logro o desafío Core, consulta los [pasos de diagnóstico para otros objetivos](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) en inglés.
+Para otros objetivos tuve que repetir una acción o un combate. En total recuperé **seis logros y dos desafíos Core de Ubisoft Connect**. Tras las pruebas restauré mi partida original. Publiqué la herramienta y el código para que otros jugadores pudieran probarla con sus propias partidas.
+
+Jugué en un PC y un dispositivo portátil y transferí la partida mediante la nube del juego de Ubisoft. Desconozco si esas transferencias influyeron en el problema.
+
+Usa estos procedimientos solo si ya has cumplido los requisitos del objetivo. Probé en mi partida los ocho procedimientos de las tablas siguientes. Para otros casos, consulta los [pasos de diagnóstico en inglés](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
 | Logro | Método probado en el juego |
 |---|---|
@@ -28,9 +32,9 @@ Probé en mi partida los ocho procedimientos de las dos tablas siguientes. Para 
 | The Silver Claw | Hacer reaparecer el cangrejo gigante y derrotarlo de nuevo. |
 | Mixologist | Devolver las tres mejoras ya compradas para la eficacia de las pociones y volver a comprarlas. |
 
-Los procedimientos se probaron manualmente en una partida de PC. El resultado del script Python original se comparó con los archivos modificados manualmente que funcionaron en el juego. Las pruebas automatizadas usan partidas sintéticas. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
+Probé estos procedimientos en una sola partida de PC. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
 
-El catálogo de solo lectura incluye los 17 desafíos Core del índice público. Comprueba su progreso en Ubisoft Connect. Los dos procedimientos anteriores se probaron en el juego. [Cobertura Core en inglés](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
+El catálogo incluye los 17 desafíos Core del índice público. Comprueba su progreso en Ubisoft Connect. [Cobertura Core en inglés](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Localiza la partida y haz una copia de seguridad
 
@@ -76,7 +80,7 @@ El número de `lastSavedFolder.txt` coincide con el que aparece después de `Sav
 
 El sitio está fuera de línea. Abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador. Si ya has descomprimido el repositorio, abre `offline/TLC-Recovery.html`. El ZIP se procesa en tu dispositivo.
 
-1. Abre el ZIP de una ranura. En **Analizar**, selecciona el juego base de Steam y busca el logro. Comprueba su estado en Steam y elige **Sigue bloqueado** si ya cumpliste el objetivo.
+1. Abre el ZIP de una ranura. En **Analizar**, selecciona el juego base de Steam o los desafíos Core de Ubisoft Connect. Busca el objetivo y comprueba su estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
 2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
 3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
@@ -86,29 +90,11 @@ Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la
 
 Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo incluye los logros del DLC para investigarlos en modo de solo lectura.
 
-En la [interfaz gráfica](../README.md#graphical-interface), ejecuta `tlc_recovery_gui.py`, elige el ZIP de origen y pulsa **Inspect save**. Para preparar un ZIP de prueba, elige las reparaciones necesarias, confirma que ya cumpliste esos objetivos y pulsa **Create test ZIP**. Los ejemplos siguientes usan la línea de comandos.
+### Con la aplicación de escritorio
 
-Coloca `tlc_achievement_recovery.py` junto al ZIP y usa Python 3.11–3.14. El programa funciona sin conexión y usa la biblioteca estándar de Python.
+La [aplicación de escritorio](../README.md#graphical-interface) ofrece los ocho procedimientos de las tablas anteriores. Elige el ZIP original en **Source ZIP** y pulsa **Inspect save**. Marca tu objetivo en **Repairs to replay**. Comprueba que **Test ZIP** tenga un nombre de archivo nuevo, confirma que ya cumpliste el objetivo y pulsa **Create test ZIP**. En **Report** verás los pasos que debes seguir en el juego.
 
-```powershell
-py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
-```
-
-En Linux o macOS, usa `python3` en lugar de `py -3`. La inspección solo lee el archivo. Estos valores son sintéticos:
-
-```text
-Active save: Save_123
-Read-only assessment; 'Ended' is an internal state, NOT confirmation of a platform award.
-air-dancer           stat=37/30; quest=Ended; condition=Ended; condition count=0
-shock-trooper        stat=27/20; quest=Ended; condition=Ended; condition count=0
-crystals             stat=10007/10000; quest=Ended; condition=Ended; condition count=0
-maneater             quest=Ended
-parallel-universe    quest=Ended
-honorable-end        quest=Ended
-silver-claw          quest=Ended
-mixologist           potion efficiency=3/3
-Warrior Within: non-ended Athra conditions: Focus Anti Air
-```
+### Cómo interpretar el resultado
 
 `Ended` es un estado interno. Compáralo con la lista de logros y desafíos de tu plataforma. Para consultar el progreso general del juego, también puedes usar el [Save Game Completion Analyzer de GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/).
 
@@ -118,47 +104,27 @@ Para conseguir **Warrior Within** tienes que usar los diez poderes de Athra del 
 
 Prueba los poderes que siguen pendientes en tu partida original. Si tienes dudas, usa los diez uno por uno.
 
-## 3. Prepara una partida temporal de prueba
+## 3. Qué hacer en el juego
 
-Usa `repair` solo para objetivos que ya hayas cumplido. Elige un nombre de salida nuevo en una carpeta local con permisos de escritura cuyo sistema de archivos admita enlaces duros, como NTFS, APFS o ext4. El programa abre el archivo de entrada en modo de solo lectura y se detiene si falta algún requisito o si el formato no es compatible. Mantén ambos ZIP en privado porque contienen tus datos de juego.
-
-Para cada prueba, parte de una copia de seguridad intacta y usa un nombre de salida diferente.
+Crea el ZIP de prueba con una de las dos interfaces del apartado 2. Carga la copia siguiendo el apartado 4 y realiza la acción que corresponda. Para cada prueba parte del ZIP original y mantén ambos archivos en privado.
 
 ### Logros con contador
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Air_TEST.zip --fix air-dancer --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Shock_TEST.zip --fix shock-trooper --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
-```
 
 - **Air Dancer:** Lanza a un enemigo débil al aire y remátalo con un combo aéreo. Repite la acción si hace falta.
 - **Shock Trooper:** Para un ataque con destello amarillo y derrota al enemigo con el ataque de oportunidad que sigue.
 - **All the Time in the World:** Recoge más cristales del tiempo. A veces el logro se activa tras conseguir varios.
 
-También puedes combinar Air Dancer y Shock Trooper con `--fix air-dancer shock-trooper`. En mi partida funcionó. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
+Seleccioné Air Dancer y Shock Trooper en la misma copia de prueba y conseguí ambos logros. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
 
 ### The Maneater y Parallel Universe
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Bosses_TEST.zip --fix maneater parallel-universe --confirm-earned
-```
 
 Carga la copia y espera a que el juego termine de cargar. La derrota de los jefes se conserva en la partida. Se vuelven a activar los pasos posteriores. En mi partida no hizo falta combatir de nuevo.
 
 ### The Silver Claw (Ubisoft Core)
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silver-claw --confirm-earned
-```
-
 Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con un poder de Athra y derrótalo. Tuve que hacer reaparecer al cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
 ### Mixologist (Ubisoft Core)
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Potions_TEST.zip --fix mixologist --confirm-earned
-```
 
 Usa esta reparación solo si ya has mejorado al máximo la **eficacia de las pociones**. La copia de prueba devuelve esa mejora al nivel cero, repone las existencias de la comerciante y devuelve 1.950 cristales del tiempo y una moneda de Jerjes.
 
@@ -166,11 +132,7 @@ Vuelve a comprar las tres mejoras a la Maga en el Refugio. Repetir solo la últi
 
 ### An Honorable End
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fix honorable-end --confirm-earned
-```
-
-Usa esta reparación solo si ya derrotaste a los ocho guerreros perdidos y al general y tu partida contiene sus insignias. La copia de prueba retrocede temporalmente la misión y retira esas nueve insignias. Evita seguir la historia con esta copia.
+Prueba esta reparación por separado y solo si ya derrotaste a los ocho guerreros perdidos y al general y tu partida contiene sus insignias. La copia de prueba retrocede temporalmente la misión y retira esas nueve insignias. Evita seguir la historia con esta copia.
 
 1. Carga la copia de prueba y comprueba si aparece el logro.
 2. Si sigue pendiente, derrota a **uno** de los guerreros restaurados en las Profundidades o en la Torre del Silencio. En mi caso funcionó el de la Torre.
@@ -207,7 +169,7 @@ Las estadísticas están en el bloque GameStats de GameManager. Los elementos de
 
 En los jefes se conserva la condición de derrota completada. Se reabre la secuencia principal y la acción siguiente queda pendiente con `DataNotLoaded`. Las posteriores quedan inactivas hasta que se ejecute esa acción. Para el cangrejo también hay que restaurar el estado de aparición. En Mixologist, las existencias de la comerciante deben coincidir con el estado del inventario y de las mejoras del jugador.
 
-El programa comprueba el JSON reconstruido, verifica el ZIP y confirma que solo cambia el archivo `.AlkSave` activo. Antes de asignar el nombre nuevo a la salida, compara el SHA-256 del archivo de entrada. Comprueba el logro y la ranura restaurada en el juego.
+Las dos versiones comprueban el JSON reconstruido y verifican que solo haya cambiado el contenido del archivo `.AlkSave` activo en el ZIP. La aplicación de escritorio también comprueba que el SHA-256 del archivo original siga intacto. Comprueba el logro y la ranura restaurada en el juego. [Código y pasos para investigar otros casos, en inglés](../docs/SAVE_INVESTIGATION.md#extend)
 
 ## Fuentes y créditos
 

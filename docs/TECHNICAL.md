@@ -2,6 +2,45 @@
 
 For the investigation that led to the current repairs, see the worked example and evidence timeline. [English](SAVE_INVESTIGATION.md) · [Italiano](INDAGINE_SALVATAGGI.md)
 
+## Desktop setup
+
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the desktop ZIP before opening the app. Keep `tlc_recovery_gui.py` and `tlc_achievement_recovery.py` in the same folder. If double-clicking opens an editor, open a terminal in that folder and run the command for your system.
+
+| System | Start the desktop app | Check that Tkinter opens a test window |
+|---|---|---|
+| Windows | `py -3 tlc_recovery_gui.py` | `py -3 -m tkinter` |
+| macOS or Linux | `python3 tlc_recovery_gui.py` | `python3 -m tkinter` |
+
+Some Python distributions package Tkinter separately. The [offline browser app](../README.md#web-application) needs no Python installation.
+
+## Command line
+
+These optional commands call the same Python engine as the desktop GUI. Run them in the extracted folder or the repository root with Python 3.11–3.14. On Linux and macOS, use `python3` in place of `py -3`. The two commands are independent. Inspection is read-only.
+
+1. Quit the game, [back up all of `Saves`](../guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and make a ZIP of one complete slot. Substitute its path for `SaveSlot1.zip`.
+2. Run `inspect` and check the result against the platform’s award list. A quest marked `Ended` can still have a missing award.
+3. For an objective you already earned, run `repair` with the matching ID and a new filename. The example below prepares a copy for **All the Time in the World**. Use `--confirm-earned` only after you’ve checked the requirements.
+
+```powershell
+py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
+py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
+```
+
+| Objective | Value after `--fix` |
+|---|---|
+| All the Time in the World | `crystals` |
+| Air Dancer | `air-dancer` |
+| Shock Trooper | `shock-trooper` |
+| The Maneater | `maneater` |
+| Parallel Universe | `parallel-universe` |
+| The Silver Claw (Core) | `silver-claw` |
+| Mixologist (Core) | `mixologist` |
+| An Honorable End | `honorable-end` |
+
+The Python engine accepts multiple IDs after one `--fix`, for example `--fix air-dancer shock-trooper`. Test An Honorable End by itself because it rolls back the quest and clears the insignias on the copy. Experimental methods for the other 23 base-game achievements are available only in the browser app.
+
+Both Python interfaces require a new output path on a writable local file system supporting hard links, such as NTFS, APFS or ext4. `Save.write` checks the rebuilt archive and the SHA-256 of the original ZIP before publishing the verified copy with `os.link`. Keep both archives private. [Install the test, check the award and restore the original](../guides/Guide_EN.md#4-install-the-test-verify-then-restore).
+
 ## Components
 
 The Python CLI is the reference for validated repairs. The desktop Tkinter application calls the same Python functions. The static React interface sends user-selected `File` objects and operation parameters to a dedicated TypeScript Web Worker. It receives limited evidence, comparison rows, or a separately generated ZIP `Blob`. The interface uses an in-memory object URL for local downloads and has no backend, account integration, persistent save storage or upload path.
@@ -34,6 +73,8 @@ Both implementations require a boolean `true` for `m_IsWaveCleared`, numeric val
 The comparator aligns known progression data by scene identity, entity ID, component type, quest GUID, element save ID, signed statistic hash and item type. It represents absent values and warns if a repeated identifier or fallback name makes pairing ambiguous. It ignores fields outside the allowlist, including cameras, coordinates, screenshots and clocks. The view and local export cap the number of comparable changes and omit the original save payload and snapshot timestamps.
 
 ## Build and verification
+
+The offline HTML file uses native GZIP and raw DEFLATE streams. From `web/`, run `npm ci` and `npm run portable` with Node.js 24 to create `dist/TLC-Recovery.html` in the repository root. The browser reads the selected files in memory and downloads a separate ZIP. It never writes to the game directory.
 
 Use Node.js 24 and Python 3.11–3.14. Run these commands in `web/`.
 

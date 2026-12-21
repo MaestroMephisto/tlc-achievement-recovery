@@ -56,8 +56,8 @@ For the tested format, the quest container’s own `m_currentState` can stay at 
 
 The quest is `!SpoilOfWar_EarnCrystals`, the statistic hash is `459411207` and the target is 10,000.
 
-1. A partial test set the global statistic to 9,999 and left the quest condition at zero. Collecting 121 crystals advanced the condition to 121. The statistic stayed at 9,999 and the award stayed locked.
-2. The next test brought the quest condition to 9,999 and reset action 4 to `Unavailable`. Further collection took the global statistic to 10,000 and the player reported the award.
+1. I set the global statistic to 9,999 and left the quest condition at zero. I collected 121 crystals. The condition reached 121, the statistic stayed at 9,999 and the achievement stayed locked.
+2. I set the quest condition to 9,999 too and reset action 4 to `Unavailable`. When I picked up more crystals, the global statistic reached 10,000 and the achievement unlocked.
 
 The current repair requires recorded progress of at least 10,000 and a fully ended quest. It sets the statistic to 9,999 and prepares these elements together:
 
@@ -92,13 +92,28 @@ Outcomes in the same trial are related observations.
 
 **Silver Claw** succeeded after a new fight against the restored single-enemy wave. **Mixologist** succeeded after all three efficiency purchases, starting from a test copy with the upgrade level reset to zero, the items removed, stock restored and the purchase cost refunded.
 
-For **An Honorable End**, respawning the warriors duplicated insignias without granting the award. A rollback of quests, encounters and insignias, followed by the Tower of Silence fight, worked once. The result comes from the player’s report. A post-award snapshot is unavailable and the contribution of each change remains unknown.
+For **An Honorable End**, I got duplicate insignias when I defeated the respawned warriors. The achievement stayed locked. I unlocked it after rolling back the quest, encounters and insignias together and fighting the warrior in the Tower of Silence. I have no snapshot from after the award, so I can’t isolate which change made the difference.
 
 For **Warrior Within**, I found one pending condition, `Focus Anti Air`. I had probably never used Shahbaz’ Spirit. I unlocked the achievement by using that surge on my original save, without any edits. I exclude it from the recovery count.
 
 I don’t know whether cloud transfers contributed to the other issues.
 
-For **Time Served**, a structural check produced a valid ZIP and preserved the death condition. The recovery playtest remains pending.
+## An open case you can test
+
+I verified the structure of a **Time Served** test ZIP. I still need a result from a player whose achievement stayed locked after defeating the Jailer.
+
+The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death Manager`, quest GUID `6fd719fd24ad6de47bc239da093262fe`. The similarly named `Jailer Escape Management` tracks a different event. [`resolve` in trials.ts](../web/src/trials.ts) checks for a unique matching quest, the layout and the expected step names. For a fully completed matching sequence, the variants differ in one follow-up step.
+
+| `m_saveID` | Role | `replay` | `sequence` |
+|---|---|---|---|
+| 0 and 4 | Root and sequence | `Started` | `Started` |
+| 1 | Jailer death condition | Keep `Ended` | Keep `Ended` |
+| 2 | Achievement action | `DataNotLoaded` | `DataNotLoaded` |
+| 3 | Follow-up action | Leave unchanged | `Unavailable` |
+
+The table shows `m_currentState`. For steps it rewrites here, [`setState`](../web/src/recovery.ts) also sets `m_waitForCondition` to `false`, `m_logInfoState` to `NotStarted` and `m_currentCount` to zero. The death condition stays intact. If the follow-up is already unavailable, the browser omits the redundant second variant.
+
+Try `replay` first. Only if the award stays locked, start again with the **original ZIP** and try `sequence` if offered. Report whether the copy loaded, whether the Jailer stayed defeated and which platform registered the achievement. Restoring your save does not reset a platform award, so once it unlocks you can’t test the other variant independently on that account.
 
 <a name="extend"></a>
 ## Adding a diagnostic
@@ -113,7 +128,7 @@ Start with a read-only observation and treat a repair as a separate step.
 6. **Test edits on a copy.** Experimental trials are available in the browser. Keep Python and TypeScript in sync for established repairs.
 7. **Verify outcomes separately.** Record file checks, game behavior and each platform's status.
 
-The [investigation guide](INVESTIGATING_OTHER_OBJECTIVES.md) explains what to report while keeping saves and account details private.
+The [reporting guide](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) explains which details to send. For example, for **Deadly Trap** a useful comparison would follow one spike kill. Check the change to `m_currentCount` on step 1 and `m_value` on candidate statistic `-108326301`. Steps 2 and 4 share the same name in the expected layout, so include their IDs and states. If a record is missing, say so. Keep the underlying ZIP and full comparison private.
 
 <a name="code"></a>
 ## Code map
@@ -125,9 +140,11 @@ The [investigation guide](INVESTIGATING_OTHER_OBJECTIVES.md) explains what to re
 | [`compare.ts`](../web/src/compare.ts) | Read-only comparison of selected fields |
 | [`objectives.json`](../web/src/objectives.json) | Coverage, profiles and evidence |
 | [`observations.ts`](../web/src/observations.ts) | Read-only quest observations |
-| [`trials.ts`](../web/src/trials.ts) | Isolated experimental edits for the base game |
+| [`recovery-suggestions.ts`](../web/src/recovery-suggestions.ts) | Suggests an approach using the observed steps and candidate counters |
+| [`trials.ts`](../web/src/trials.ts) | Builds one experimental method at a time and checks it again against the supplied save |
 | [`recovery.ts`](../web/src/recovery.ts) | Browser repair rules |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Connects the browser operations |
-| [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Python reference implementation |
+| [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Desktop controls and in-game instructions |
+| [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Python reference engine shared by the desktop and command line |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Local validation and coverage report |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Python and TypeScript parity plus archive checks |

@@ -4,17 +4,19 @@
 
 **PC / Steam + Ubisoft Connect | Recovery tested in one playthrough | December 2026**
 
-## What this guide is for
+## How this started
 
-Have you completed an objective in The Lost Crown, but the corresponding Steam achievement or Ubisoft Connect objective is still locked or its counter is stuck at zero? Before starting the game again, check whether your *own* save file already records the required progress.
+I’d already beaten the Manticore and the alternate Sargon. When I went through my missing achievements, both bosses were on the list. I checked the rest of my objectives on Steam and Ubisoft Connect. Several were still locked, some with counters stuck at zero.
 
-I started this project after asking ChatGPT for help with achievements that stayed locked in my playthrough. I investigated the save with its help, tested the recovery steps in-game and made the tool available so other players could try the procedures on their own saves.
+I searched online to see if anyone else had run into this. I found plenty of [reports from other players](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) and several tools for examining saves. What I wanted was a way to trigger the missed event again in my own playthrough without starting over. None of the tools I found could do that.
 
-I played the same Steam copy on a PC and a handheld PC, transferring my save through Ubisoft’s in-game cloud. The game had recorded my progress, but several awards were still locked. I recovered **six achievements and two Ubisoft Connect Core challenges**. For each test I edited a temporary copy of my save, triggered the events in the game and then restored the original.
+That’s when I asked ChatGPT to help me work out what the game had recorded. Both boss defeats were still in my save. I edited a copy to see if the game would replay the actions after each fight. Both achievements unlocked when I loaded that copy. I didn’t have to fight either boss again.
 
-The role of cross-device cloud transfers remains unknown. This independent recovery method is for objectives you already earned.
+Other objectives took another action or a fresh fight. In total I recovered **six achievements and two Ubisoft Connect Core challenges**. I restored my original save after testing and published the tool and its source so other players could try it on their own saves.
 
-I tested the eight procedures in the two tables below in my own game. If another achievement or Core challenge stays locked, start with the [diagnostic steps for other objectives](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
+I played on a PC and a handheld PC, transferring my save through Ubisoft’s in-game cloud. I don’t know whether those transfers contributed to the problem.
+
+Use these procedures only for objectives whose requirements you already met. I tested the eight procedures in the tables below in my own game. For other cases, see [how to investigate a missing award](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
 ### Objectives I recovered using edited saves
 
@@ -32,9 +34,9 @@ I tested the eight procedures in the two tables below in my own game. If another
 | The Silver Claw | Restore the defeated giant crab encounter, then win the fight again. |
 | Mixologist | Return all three previously purchased potion-efficiency upgrades to the shop and purchase them again. |
 
-**Scope.** The procedures were tested manually in one PC playthrough. The original Python helper's output was compared with the manually successful files. The release includes automated tests on synthetic saves. Compatibility depends on the game version and save layout. If a repair is rejected, leave the original in place.
+**Scope.** I tested these procedures in one PC playthrough. Compatibility depends on the game version and save layout. If a repair is rejected, leave the original in place.
 
-The read-only catalog includes the 17 Core challenges in the public index. Check each challenge’s progress in Ubisoft Connect. The two procedures above are the ones tested in-game. [Core scope and coverage](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
+The catalog lists all 17 Core challenges in the public index. Check each challenge in Ubisoft Connect. [Core scope and coverage](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Find your save and make a backup
 
@@ -82,7 +84,7 @@ One slot can contain several `Save_…` folders. The number in `lastSavedFolder.
 
 The website is offline. Open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser. If you already extracted the repository, open `offline/TLC-Recovery.html`. The app processes your ZIP locally.
 
-1. Open one slot ZIP. In **Analyze**, select the Steam base game and find your achievement. Check Steam and choose **Still locked** if you earned it but the award is missing.
+1. Open a single-slot ZIP. In **Analyze**, select the Steam base game or Ubisoft Connect Core and find your objective. Check its status on the corresponding platform and choose **Still locked** if you met the requirements but the award is missing.
 2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
 3. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
@@ -92,31 +94,13 @@ For **Time Served**, replay just the award step first. If it fails, try the vari
 
 I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures after I can test them in-game. The catalog lists the DLC achievements for read-only investigation. For the first *Total Recall* observation, use two snapshots of the same slot from immediately before and after collecting one memory fragment.
 
-If you prefer the [desktop interface](../README.md#graphical-interface), open `tlc_recovery_gui.py`, choose your source ZIP and click **Inspect save**. To prepare a test ZIP, select only the repairs you need, confirm you already earned those objectives, and click **Create test ZIP**. The steps below use the command line.
+### Using the desktop app
 
-The excellent community [Save Game Completion Analyzer by GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) is useful for checking completion. Its processing is local; it is not the repair tool described here.
+The [desktop interface](../README.md#graphical-interface) includes the eight procedures in the tables above. Choose the original archive under **Source ZIP** and click **Inspect save**. Under **Repairs to replay**, select your objective. Check that **Test ZIP** points to a new file, confirm you earned the objective and click **Create test ZIP**. The **Report** panel lists the next steps in the game.
 
-The companion script, `tlc_achievement_recovery.py`, runs offline with Python 3.11–3.14 and the standard library. Save the script beside your ZIP and open a terminal in that folder.
+### Reading the results
 
-```powershell
-py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
-```
-
-On Linux/macOS, substitute `python3` for `py -3`. Inspection is read-only. This example uses synthetic values.
-
-```
-Active save: Save_123
-Read-only assessment; 'Ended' is an internal state, NOT confirmation of a platform award.
-air-dancer           stat=37/30; quest=Ended; condition=Ended; condition count=0
-shock-trooper        stat=27/20; quest=Ended; condition=Ended; condition count=0
-crystals             stat=10007/10000; quest=Ended; condition=Ended; condition count=0
-maneater             quest=Ended
-parallel-universe    quest=Ended
-honorable-end        quest=Ended
-silver-claw          quest=Ended
-mixologist           potion efficiency=3/3
-Warrior Within: non-ended Athra conditions: Focus Anti Air
-```
+The community [Save Game Completion Analyzer by GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) can help you check overall completion. For achievements, compare the local records with the platform’s list.
 
 An internal `Ended` state does **not** prove an award was registered on Steam or Ubisoft. Compare the output with your actual platform achievements/challenges. If you have not legitimately earned an objective, complete it normally instead.
 
@@ -126,51 +110,25 @@ An internal `Ended` state does **not** prove an award was registered on Steam or
 
 Try the surges still marked as pending on your original save. If you’re unsure which ones are missing, use all ten in turn.
 
-## 3. Generate a temporary test save
+## 3. What to do in the game
 
-Use the helper only if the corresponding internal progress is already completed. Do not use it as an achievement unlocker for unearned progress.
-
-Example for All the Time in the World:
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
-```
-
-The program requires a new output filename in a writable local folder supporting hard links, such as a folder on NTFS, APFS or ext4. It opens the input read-only. It stops if the expected record is missing, the counter is below the target, the enemy encounter has not been completed, or the save format does not match the tested layout. Keep both archives private because they contain your game data.
-
-**Always start from a clean backup** (or a new clean backup after normal gameplay). Do not combine unrelated experimental changes unless you intend to test them together. The following commands show independent examples: replace the source filename as necessary and use a unique output filename.
+Use either interface in section 2 to prepare a test ZIP for the objective you already earned. Install the copy using section 4, then perform the relevant action below. Start each new test from the original ZIP and keep both archives private.
 
 ### A. Counter-based achievements
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Air_TEST.zip --fix air-dancer --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Shock_TEST.zip --fix shock-trooper --confirm-earned
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix crystals --confirm-earned
-```
-
-Install the test ZIP using section 4, then perform one qualifying action:
 
 - **Air Dancer:** launch a weak enemy into the air and finish it with an aerial combo. Repeat a few times if needed; not every airborne interaction counts.
 - **Shock Trooper:** kill an enemy with a successful opportunity attack (parry its yellow-flashing attack and ensure the counterattack kills it).
 - **All the Time in the World:** earn at least one Time Crystal. The trigger may process after picking up more crystals.
 
-You can also combine Air Dancer and Shock Trooper with `--fix air-dancer shock-trooper`. That combination worked in my playthrough.
+If both achievements are missing, you can select Air Dancer and Shock Trooper together. I recovered both in the same test.
 
 Changing the visible game statistic alone did not work. The separate hidden quest condition has its own `m_currentCount`. I had to reset the condition, sequence, and award actions together and set that count to one below the threshold.
 
 ### B. The Maneater and Parallel Universe
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Bosses_TEST.zip --fix maneater parallel-universe --confirm-earned
-```
-
-Load the modified copy and allow the game to finish loading. These two awards were granted again without having to resurrect or fight either boss. The helper keeps the death check as completed and reopens the subsequent saved actions.
+Load the test save and wait for loading to finish. Both achievements unlocked for me without another fight. The repair preserves the recorded boss defeat and reopens the actions that followed it.
 
 ### C. The Silver Claw (Ubisoft Core challenge)
-
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silver-claw --confirm-earned
-```
 
 Load the test save, travel to **the Catacombs fast travel point in the Depths**, head right and then up into the short corridor leading to the giant crab. Break its armored claw using an Athra Surge and defeat it.
 
@@ -180,21 +138,13 @@ Location guide: [The Silver Claw — Game of Guides](https://video-game-guide-wa
 
 ### D. Mixologist (Ubisoft Core challenge)
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Potions_TEST.zip --fix mixologist --confirm-earned
-```
-
 This repair is only for a save where potion efficiency is already fully upgraded. It temporarily rolls **efficiency** (not potion quantity) back to zero, restores the three upgrades in the Mage's stock, and refunds the 1,950 Time Crystals and one Xerxes coin paid for them.
 
 Go to the Mage in the Haven and purchase the three efficiency upgrades again. My challenge stayed at 2/3 when I repeated only the last upgrade. Buying all three again worked. No permanent currency should be gained by restoring your original afterward.
 
 ### E. An Honorable End — advanced, disposable test only
 
-```powershell
-py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fix honorable-end --confirm-earned
-```
-
-**Important:** this particular repair is intentionally limited to saves where all eight Lost Warriors and the general were already defeated and their insignias are recorded. It temporarily rolls back the side quest and clears those nine combat insignias from the test copy. Do not continue the story on this test save.
+**Test this repair on its own.** Use it only if all eight Lost Warriors and the general were already defeated and their insignias are recorded. It temporarily rolls back the side quest and clears those nine combat insignias from the test copy. Do not continue the story on this test save.
 
 1. Load it and see whether the missing award is triggered.
 2. If not, defeat **one** of the restored warriors: the one in the Depths or the one in the Tower of Silence.
@@ -232,11 +182,11 @@ I verified the following internal values in my save.
 | Manticore | `!MANTICORE MANAGEMENT` | — |
 | Alternate Sargon | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
-The relevant statistics live in the GameManager's GameStats frame. Quest elements are stored in `m_questElementsFlatList`. For the counter repairs, the save ID 1 condition uses `m_currentCount`; the outer quest object's `DataNotLoaded` field is normally left alone. Completing the event again is what allowed the game to report the award.
+The `GameStatsDataFrame` in `GameManager` holds the global statistics. For counter repairs, the condition with `m_saveID` 1 also has its own `m_currentCount` in `m_questElementsFlatList`. The containing quest’s `m_currentState` can read `DataNotLoaded` even after completion. Check the root element (ID 0) and its individual steps. [Why the first counter edit failed](../docs/SAVE_INVESTIGATION.md#crystals)
 
 For boss action replay, the already-ended death condition is preserved. The next action is made pending (`DataNotLoaded`), its parent sequence is reopened, and any subsequent actions are marked unavailable until executed. For the Core crab challenge, the wave spawner has to be restored. For Mixologist, the vendor inventory and player progression must agree. For An Honorable End, the relevant mission stage matters as well as the actual kill.
 
-The helper performs narrow record substitutions and checks that the reconstructed JSON matches the intended changes. Before publishing the output under its new filename, it verifies the archive, checks that only the active `.AlkSave` changed and confirms that the input file's SHA-256 is unchanged. Verify the award and the restored slot in-game.
+Both versions reparse the edited JSON and verify that only the active `.AlkSave` content changed in the ZIP. The desktop app also checks that the original ZIP’s SHA-256 hash is unchanged. Check the award and the restored slot in-game. To contribute, see the [code map](../docs/SAVE_INVESTIGATION.md#code) and [how to compare saves around one action](../docs/SAVE_INVESTIGATION.md#extend).
 
 ## References and credit
 
