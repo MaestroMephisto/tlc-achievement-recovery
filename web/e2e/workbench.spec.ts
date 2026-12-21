@@ -14,6 +14,14 @@ test("the portable page makes a trial ZIP offline without a server", async ({ pa
   execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/portable.mjs", import.meta.url)), portable]);
   await context.setOffline(true);
   await page.goto(pathToFileURL(portable).href);
+  await expect(page.locator(".hero")).toBeVisible();
+  await expect.poll(() => page.evaluate(() =>
+    Array.from(document.fonts).filter(face => face.status === "loaded").map(face => face.family.replace(/["']/g, "")).sort()
+  )).toEqual(expect.arrayContaining(["Cinzel", "DM Sans"]));
+  expect(await page.locator(".hero").evaluate(el => getComputedStyle(el, "::before").backgroundImage)).toContain("data:image/webp");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.getByRole("link", { name: "Read the full guide" })).toHaveAttribute("href", /guides\/Guide_EN.md$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.locator("#source-zip").setInputFiles(testInfo.outputPath("synthetic-candidate.zip"));
   const row = page.locator('[data-objective="time-served"]');
   await row.getByRole("combobox").selectOption("locked");

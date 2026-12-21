@@ -6,6 +6,7 @@ import type { ChangeEvent, KeyboardEvent } from "react";
 import { REPAIRS } from "./catalog";
 import { compatibleSelection, eligibleFix } from "./objective-selection";
 import type { AwardStatus } from "./objective-selection";
+import Icon from "./Icon";
 import { ObjectiveCatalog } from "./ObjectiveCatalog";
 import type { Analysis, Category, Comparison, FixId, Preview, SlotInfo, SnapshotSource, Trial } from "./protocol";
 import { useSaveWorker } from "./worker-client";
@@ -41,6 +42,7 @@ function ArchivePicker({ id, label, archive, disabled, onPick, t }: {
     onPick: (file: File) => void;
     t: Text;
 }) {
+    const [dragging, setDragging] = useState(false);
     function choose(event: ChangeEvent<HTMLInputElement>) {
         const file = event.target.files?.[0];
         event.target.value = "";
@@ -50,9 +52,10 @@ function ArchivePicker({ id, label, archive, disabled, onPick, t }: {
     return (
         <div className="file-picker">
             <label htmlFor={id} className="field-label">{label}</label>
-            <div className="file-control">
-                <input id={id} aria-describedby={`${id}-name`} type="file" accept=".zip,application/zip" disabled={disabled} onChange={choose} />
-                <span className={`button file-button${disabled ? " is-disabled" : ""}`} aria-hidden="true">{archive ? t.changeZip : t.chooseZip}</span>
+            <div className={dragging && !disabled ? "file-control is-dragging" : "file-control"}>
+                <input id={id} aria-describedby={`${id}-name`} type="file" accept=".zip,application/zip" disabled={disabled} onChange={choose}
+                    onDragEnter={() => setDragging(true)} onDragLeave={() => setDragging(false)} onDrop={() => setDragging(false)} />
+                <span className={`button file-button${disabled ? " is-disabled" : ""}`} aria-hidden="true"><Icon name="upload" />{archive ? t.changeZip : t.chooseZip}</span>
                 <span id={`${id}-name`} className="file-name">{archive?.file.name ?? t.noZip}</span>
             </div>
             {archive && <p className="file-meta">{archive.info.slot} <span aria-hidden="true">·</span> {archive.info.snapshots.length} {archive.info.snapshots.length === 1 ? t.oneSnapshot : t.manySnapshots}</p>}
@@ -389,41 +392,48 @@ export function App() {
         document.getElementById(`tab-${next}`)?.focus();
     }
 
+    const [firstWord, ...rest] = t.title.split(" ");
     return (
         <>
             <a className="skip-link" href="#workspace">{t.skip}</a>
             <header className="site-header">
                 <div className="page-width header-inner">
-                    <div className="wordmark"><span className="brand-mark" aria-hidden="true" />TLC Recovery</div>
+                    <div className="wordmark"><span className="brand-mark" aria-hidden="true" /><span>TLC <b>Recovery</b></span></div>
                     <div className="header-controls">
-                        <span className="local-indicator"><span aria-hidden="true" />{t.local}</span>
-                        <select className="language-select" aria-label={t.language} value={language} onChange={(event) => {
-                            const next = event.target.value as Language;
-                            setLanguage(next);
-                            storeLanguage(next);
-                        }}>
-                            {(Object.keys(LANGUAGES) as Language[]).map((code) => (
-                                <option key={code} value={code} lang={code}>{LANGUAGES[code].name}</option>
-                            ))}
-                        </select>
+                        <span className="local-indicator"><Icon name="local" />{t.local}</span>
+                        <a className="guide-link" href={`https://github.com/MaestroMephisto/tlc-achievement-recovery/blob/main/guides/${LANGUAGES[language].guide}`}
+                            target="_blank" rel="noopener noreferrer" aria-label={t.languageGuide} title={t.languageGuide}>
+                            <Icon name="book" /><span>{t.languageGuide}</span>
+                        </a>
+                        <div className="language-control">
+                            <Icon name="language" />
+                            <select className="language-select" aria-label={t.language} value={language} onChange={(event) => {
+                                const next = event.target.value as Language;
+                                setLanguage(next);
+                                storeLanguage(next);
+                            }}>
+                                {(Object.keys(LANGUAGES) as Language[]).map((code) => (
+                                    <option key={code} value={code} lang={code}>{LANGUAGES[code].name}</option>
+                                ))}
+                            </select>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <main className="page-width">
+            <main>
                 <section className="hero" aria-labelledby="app-title">
-                    <div className="hero-text">
-                        <p className="game-title">Prince of Persia <span aria-hidden="true">/</span> The Lost Crown</p>
-                        <h1 id="app-title"><span>{t.title}</span></h1>
+                    <div className="page-width hero-text">
+                        <p className="game-title">Prince of Persia <span aria-hidden="true">◆</span> The Lost Crown</p>
+                        <h1 id="app-title">{firstWord} <span>{rest.join(" ")}</span></h1>
                         <p>{t.tagline}</p>
                     </div>
-                    <div className="hero-art" aria-hidden="true"><i /><i /><i /><i /><span /></div>
                 </section>
 
-                <div className="workspace" id="workspace">
+                <div className="page-width workspace" id="workspace">
                     <section className="source-section" aria-labelledby="source-heading">
                         <div>
-                            <h2 id="source-heading">{t.open}</h2>
+                            <h2 id="source-heading"><Icon name="folder" />{t.open}</h2>
                             <p>{t.backup}</p>
                         </div>
                         <ArchivePicker id="source-zip" label={t.saveZip} archive={archive} disabled={!!busy} onPick={openArchive} t={t} />
@@ -433,7 +443,7 @@ export function App() {
                         {TABS.map((item, index) => (
                             <button key={item} type="button" role="tab" id={`tab-${item}`} aria-controls={`panel-${item}`} aria-selected={tab === item}
                                 aria-disabled={!!busy} tabIndex={tab === item ? 0 : -1} onClick={() => !busy && chooseTab(item)} onKeyDown={(event) => navigateTabs(event, index)}>
-                                {t[item]}
+                                <Icon name={item} />{t[item]}
                             </button>
                         ))}
                     </div>
@@ -577,7 +587,7 @@ export function App() {
                     </div>
                 </div>
             </main>
-            <footer className="page-width footer"><span>{t.community} · <a href="https://github.com/MaestroMephisto/tlc-achievement-recovery">© 2026 MaestroMephisto</a></span><a href={`https://github.com/MaestroMephisto/tlc-achievement-recovery/blob/main/guides/${LANGUAGES[language].guide}`}>{t.languageGuide}</a><span>{t.private}</span></footer>
+            <footer className="page-width footer"><span>{t.community} · <a href="https://github.com/MaestroMephisto/tlc-achievement-recovery">© 2026 MaestroMephisto</a></span><span className="privacy"><Icon name="lock" />{t.private}</span></footer>
         </>
     );
 }

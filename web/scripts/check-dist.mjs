@@ -14,11 +14,13 @@ const fingerprints = [
 let foundIndex = false;
 let foundScript = false;
 let foundZipLicense = false;
+let foundFontLicense = false;
 for (const file of files) {
   if (file.isDirectory()) continue;
   const isIndex = file.parentPath === dist && file.name === "index.html";
   const isZipLicense = file.parentPath === dist && file.name === "zip.js-LICENSE.txt";
-  const isNotice = (file.parentPath === dist && file.name === "THIRD-PARTY-NOTICES.md") || isZipLicense;
+  const isFontLicense = file.parentPath === dist && file.name === "fonts-LICENSE.txt";
+  const isNotice = (file.parentPath === dist && file.name === "THIRD-PARTY-NOTICES.md") || isZipLicense || isFontLicense;
   const isAsset = file.parentPath === join(dist, "assets");
   const extension = extname(file.name);
   assert.ok(
@@ -28,6 +30,7 @@ for (const file of files) {
   foundIndex ||= isIndex;
   foundScript ||= extension === ".js";
   foundZipLicense ||= isZipLicense;
+  foundFontLicense ||= isFontLicense;
   const bytes = await readFile(join(file.parentPath, file.name));
   if (isIndex) {
     const markup = bytes.toString("utf8").replace(/&#(?:39|x27);/gi, "'");
@@ -41,4 +44,5 @@ for (const file of files) {
   }
 }
 assert.ok(foundIndex && foundScript, "Missing web build entry point or scripts");
+assert.ok(foundFontLicense, "Missing font license notices");
 assert.ok(foundZipLicense, "Missing the zip.js worker license notice");

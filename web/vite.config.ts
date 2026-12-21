@@ -6,6 +6,9 @@ import { defineConfig } from "vite";
 
 const require = createRequire(import.meta.url);
 const zipPackage = dirname(require.resolve("@zip.js/zip.js/index-native.js"));
+const fonts = ["cinzel", "dm-sans"].map(name =>
+  readFileSync(join(import.meta.dirname, "node_modules/@fontsource-variable", name, "LICENSE"), "utf8").trim()
+);
 const zipLicense = readFileSync(join(zipPackage, "LICENSE"), "utf8").trim();
 
 export default defineConfig({
@@ -13,9 +16,10 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: "zip-worker-license",
+      name: "bundled-licenses",
       apply: "build",
       generateBundle() {
+        this.emitFile({ type: "asset", fileName: "fonts-LICENSE.txt", source: fonts.join("\n\n") + "\n" });
         this.emitFile({ type: "asset", fileName: "zip.js-LICENSE.txt", source: zipLicense + "\n" });
       },
     },
@@ -28,7 +32,7 @@ export default defineConfig({
           attrs: {
             "http-equiv": "Content-Security-Policy",
             content: "default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:; "
-              + "img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'",
+              + "font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'",
           },
           injectTo: "head-prepend",
         }];

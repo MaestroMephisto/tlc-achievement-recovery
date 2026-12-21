@@ -136,3 +136,5 @@ Nell’[indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md) trovi [i camp
 Public CI uses generated synthetic saves. The project was also verified locally against 16 minimal real archives. Those archives are private, and the website and release downloads contain only application files, source and documentation.
 
 The [MIT License](LICENSE) covers the project code and authored documentation. This is an independent community project for *Prince of Persia: The Lost Crown*.
+
+The banner is a fan illustration created for TLC Recovery with OpenAI image generation. The winged crown is the project's own emblem. The browser and offline versions bundle Cinzel and DM Sans under the SIL Open Font License. Neither fonts nor images are fetched from third-party services.

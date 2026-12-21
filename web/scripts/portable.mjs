@@ -25,7 +25,7 @@ const style = read(".css");
 assert.doesNotMatch(script, /<\/script/i);
 assert.doesNotMatch(style, /<\/style/i);
 const hash = source => "'sha256-" + createHash("sha256").update(source).digest("base64") + "'";
-const notices = [await readFile(join(root, "../LICENSE"), "utf8"), read("THIRD-PARTY-NOTICES.md"), read("zip.js-LICENSE.txt")];
+const notices = [await readFile(join(root, "../LICENSE"), "utf8"), read("THIRD-PARTY-NOTICES.md"), read("zip.js-LICENSE.txt"), read("fonts-LICENSE.txt")];
 const licenses = notices.join("\n").replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const html = read("index.html")
   .replace("script-src &#39;self&#39;", "script-src " + hash(script))

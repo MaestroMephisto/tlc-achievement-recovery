@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "./Icon";
 import { REPAIRS } from "./catalog";
 import { LANGUAGES } from "./i18n";
 import type { Dictionary, NameMode, Text, TextKey } from "./i18n";
@@ -141,7 +142,9 @@ function Entry({ objective, dictionary, selection }: {
         <li className="objective" data-objective={objective.id}>
             <div className="objective-heading">
                 <h5>{title}</h5>
-                <span className="tag">{t[COVERAGE_KEYS[objective.coverage]]}</span>
+                <span className={`tag coverage-${objective.coverage}`}>
+                    <Icon name={objective.coverage} />{t[COVERAGE_KEYS[objective.coverage]]}
+                </span>
             </div>
             {requirement && <p>{requirement}</p>}
             <p><strong>{t.saveStateLabel}</strong> · {progressLabel}</p>
