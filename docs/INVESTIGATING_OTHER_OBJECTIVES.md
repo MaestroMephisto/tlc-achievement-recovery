@@ -51,10 +51,13 @@ Log the objective, game version, platform, starting state, method, and file veri
 
 ### First local observations
 
+The [base-game loading tests](LOAD_TESTS.md#results) used an account with all 29 achievements already unlocked. The observations below leave the platform outcome open.
+
 | Objective | Candidate and result |
 |---|---|
-| **Time Served** | The [two variants for the Jailer](SAVE_INVESTIGATION.md#an-open-case-you-can-test) differ in how they handle step 3 after the award action. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. Whether this triggers the award in-game is **untested**. |
-| **The True Moon** | Quest names and elements related to the Moon Gatherer are present. The examined snapshots did not provide a matching before-and-after transition for a specific award action. Compare the last turn-in if a pair becomes available. |
+| **Time Served** | The [two variants for the Jailer](SAVE_INVESTIGATION.md#an-open-case-you-can-test) differ in how they handle step 3 after the award action. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. The `sequence` copy loaded in game. The `replay` variant passed file checks only. |
+| **The True Moon** | The Moon Gatherer quest banner appeared when the `sequence` copy loaded. A pair of snapshots immediately before and after the final turn-in could help identify the award action. |
+| **Written in the Sand** | The game autosaved after loading the `sequence` copy. Step 30 (`Achievement`) returned to `Ended`. A player with the award still locked would need to check the platform after loading. |
 | **Deadly Trap** | A matching quest is present. The examined snapshots did not establish the corresponding counter and how a qualifying kill updates it. Compare one qualifying kill through normal play. |
 | **Wrathful Challenge** | The name search found no matching quest in the examined snapshots. A before-and-after pair around a qualifying Wrath defeat could help identify a counter without relying on the quest name. |
 

@@ -32,6 +32,8 @@ Utilisez ces procédures uniquement si vous avez déjà rempli les conditions de
 | The Silver Claw | Faire réapparaître le crabe géant et le vaincre à nouveau. |
 | Mixologist | Remettre en vente les trois améliorations d’efficacité des potions déjà achetées, puis les racheter. |
 
+**Test de chargement.** Sur Steam pour Windows, [les 29 copies de test du jeu de base](../docs/LOAD_TESTS.md#results) se sont chargées et Sargon a répondu à la commande d’attaque à chaque fois. Une seule méthode a été testée par succès. Les 29 succès étaient déjà débloqués. L’efficacité des méthodes expérimentales pour les 23 succès concernés reste à confirmer.
+
 J’ai testé ces procédures sur une seule partie PC. La compatibilité dépend de la version du jeu et du format de la sauvegarde. Si le programme refuse une réparation, conservez votre sauvegarde d’origine.
 
 Le catalogue reprend les 17 défis Core de l’index public. Vérifiez leur progression dans Ubisoft Connect. [Couverture Core en anglais](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)

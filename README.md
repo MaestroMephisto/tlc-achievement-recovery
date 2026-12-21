@@ -50,6 +50,8 @@ After some trial and error I recovered **six achievements and two Ubisoft Connec
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the requirements for the other 15 in the catalog and verify them in Ubisoft Connect. |
 | 11 *Mask of Darkness* achievements | No DLC unlock verified with these methods | Experimental methods for seven on compatible saves. The other four have information only. |
 
+**Save loading on Steam for Windows.** The game loaded [one test copy for each of the 29 base-game achievements](docs/LOAD_TESTS.md#english) and Sargon executed an attack in every case. All 29 were already unlocked on Steam. These checks could not verify new unlocks.
+
 [Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md)
 
 ### Choose an interface
@@ -139,6 +141,8 @@ Dopo vari tentativi ho recuperato **sei achievement e due sfide Core di Ubisoft 
 | 29 achievement Steam del gioco base | [Sei procedure](guides/Guida_IT.md#obiettivi-recuperati-con-copie-modificate) | Per gli altri 23 ci sono metodi sperimentali, se lo slot contiene i dati necessari. |
 | 17 sfide Core di Ubisoft Connect | The Silver Claw e Mixologist | Per le altre 15 consulta i requisiti nel catalogo e verifica i progressi su Ubisoft Connect. |
 | 11 achievement di *Mask of Darkness* | Nessuno sblocco del DLC confermato con questi metodi | Per sette ci sono prove sperimentali su slot compatibili. Per gli altri quattro trovi solo indicazioni. |
+
+**Caricamento su Steam per Windows.** Il gioco ha caricato [una copia di prova per ciascuno dei 29 achievement del gioco base](docs/LOAD_TESTS.md#italiano) e Sargon ha risposto al comando di attacco in tutti i casi. Gli achievement erano già sbloccati su Steam, quindi queste prove non consentono di verificare nuovi sblocchi.
 
 ### Quale versione scegliere
 
@@ -236,7 +240,7 @@ The current `counter` implementation first requires a fully ended quest and a re
 
 The [catalog](web/src/objectives.json) lists the candidate records for each experimental method. [Observations](web/src/observations.ts) and [suggestions](web/src/recovery-suggestions.ts) help interpret a save. [`availableTrials` and `applyTrial`](web/src/trials.ts) check the actual quest GUID, step IDs, action names and sequence layout before offering or applying an edit. A missing or ambiguous match can leave no applicable method.
 
-For [**Time Served**](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test), a completed `!Jailer Death Manager` can support two tests. One reopens the award action (step 2). The other also resets the following action (step 3). Both preserve the Jailer’s recorded death. `Jailer Escape Management` is a different quest. I’ve verified the ZIP structure, but I still need an in-game result from a player with the missing achievement.
+For [**Time Served**](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test), a completed `!Jailer Death Manager` can support two tests. One reopens the award action (step 2). The other also resets the following action (step 3). Both preserve the Jailer’s recorded death. `Jailer Escape Management` is a different quest. The [`sequence` copy loaded in game](docs/LOAD_TESTS.md#results). For `replay`, I only checked the edited file. I still need a result from a player whose achievement is locked.
 
 ## Help investigate a missing award
 

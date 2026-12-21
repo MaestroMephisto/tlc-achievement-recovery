@@ -34,6 +34,8 @@ Use these procedures only for objectives whose requirements you already met. I t
 | The Silver Claw | Restore the defeated giant crab encounter, then win the fight again. |
 | Mixologist | Return all three previously purchased potion-efficiency upgrades to the shop and purchase them again. |
 
+**Loading test.** On Steam for Windows, [all 29 base-game test copies](../docs/LOAD_TESTS.md#english) loaded and Sargon responded to the attack command each time. Each copy tested one method for an achievement that was already unlocked. The methods for the 23 experimental objectives still need confirmation from players with missing achievements.
+
 **Scope.** I tested these procedures in one PC playthrough. Compatibility depends on the game version and save layout. If a repair is rejected, leave the original in place.
 
 The catalog lists all 17 Core challenges in the public index. Check each challenge in Ubisoft Connect. [Core scope and coverage](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)

@@ -5,7 +5,8 @@
 - The desktop app asks you to inspect the ZIP again if it has changed since inspection. **An Honorable End** now requires its own test copy and a separate confirmation in both interfaces. All five guides explain the rollback.
 - The browser parses each snapshot once during analysis. **Compare** separates the record path from the field name and makes changes between text, numbers and booleans visible in the table and JSON report.
 - Both engines share the base-game quest layouts for experimental trials. Added checks for invalid item amounts, missing boss actions and ambiguous repair targets.
-- On the Steam PC build, all eight established procedures and two experimental variants (Warrior Within and The Dead Die Twice) produced copies that loaded and responded to input. Mixologist also showed the expected 1,950 extra crystals. These checks did not verify any new platform unlocks.
+- On Steam for Windows, [one test copy for each of the 29 base-game achievements](docs/LOAD_TESTS.md#english) loaded and responded to the attack command. Seven came from the initial tests and 22 from follow-up tests. The desktop and browser engines produced identical JSON for 55 combinations of achievements and methods, including 26 checked only on files.
+- Separately, both Core challenge copies and one experimental DLC copy for **The Dead Die Twice** loaded and responded to input. **Mixologist** showed the expected 1,950 extra crystals. None of these loading tests verified a new unlock.
 
 ## v0.3.0
 

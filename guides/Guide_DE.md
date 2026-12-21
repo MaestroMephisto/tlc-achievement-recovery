@@ -32,7 +32,9 @@ Nutze diese Verfahren nur für Ziele, deren Voraussetzungen du bereits erfüllt 
 | The Silver Claw | Die Riesenkrabbe erneut erscheinen lassen und den Kampf gewinnen. |
 | Mixologist | Die drei bereits gekauften Verbesserungen der Trankwirkung zurückgeben und erneut kaufen. |
 
-Ich habe die Verfahren mit einem einzigen PC-Spielstand getestet. Die Kompatibilität hängt von der Spielversion und dem Aufbau des Spielstands ab. Falls das Programm eine Reparatur ablehnt, behalte das Original.
+**Ladetest.** In der Steam-Version für Windows ließen sich [alle 29 Testkopien für das Hauptspiel](../docs/LOAD_TESTS.md#results) laden. Sargon reagierte jedes Mal auf den Angriffsbefehl. Pro Erfolg wurde eine Methode getestet. Da alle Erfolge bereits freigeschaltet waren, bleibt die Wirkung der experimentellen Methoden für 23 Erfolge offen.
+
+Die Tests beruhen auf einem einzigen Spieldurchlauf am PC. Die Kompatibilität hängt von der Spielversion und dem Aufbau des Spielstands ab. Falls das Programm eine Reparatur ablehnt, behalte das Original.
 
 Der Katalog enthält die 17 öffentlich gelisteten Core-Herausforderungen. Prüfe ihren Fortschritt in Ubisoft Connect. [Core-Abdeckung auf Englisch](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 

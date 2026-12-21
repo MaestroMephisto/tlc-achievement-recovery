@@ -123,6 +123,8 @@ Use `npm run preview` to review the production build on localhost. Use `PYTHON` 
 
 The local real dataset contains 16 ZIPs and 18 snapshot records with an integrity manifest and historical outcomes from one PC playthrough. Maintainers who have the dataset can keep it under the ignored `tests/fixtures/real/` directory. The Python and web suites run the historical checks when its manifest is present. Public CI tests all eight repairs with generated synthetic saves and covers malformed framing, exact number retention, UTF-8, long pointers and unsupported ZIP entries. Playwright also uses synthetic fixtures. The macOS CI jobs skip the tests that open a Tk window because those tests require a desktop session. These are structural checks. Actual platform awards were checked during the original manual experiments.
 
+The [v0.3.1 loading tests](LOAD_TESTS.md#english) used two saves from one playthrough on Steam for Windows. Of 55 achievement and method combinations that passed file checks, 29 were also loaded in separate game sessions. All 29 achievements were already unlocked.
+
 ## GitHub Pages
 
 GitHub Pages hosts [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/). Pushes and pull requests run the tests only. The Pages upload and deployment steps require a manual run of the Tests workflow on `main` with `publish_pages` selected and Pages enabled. The site build uses the base path `/tlc-achievement-recovery/`. The standalone [offline file](../offline/TLC-Recovery.html) works independently of Pages. To refresh the checked-in copy after testing, run `node scripts/portable.mjs ../offline/TLC-Recovery.html` from `web/`. Private regression data and backups stay outside the repository and all downloads.

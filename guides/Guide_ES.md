@@ -32,6 +32,8 @@ Usa estos procedimientos solo si ya has cumplido los requisitos del objetivo. Pr
 | The Silver Claw | Hacer reaparecer el cangrejo gigante y derrotarlo de nuevo. |
 | Mixologist | Devolver las tres mejoras ya compradas para la eficacia de las pociones y volver a comprarlas. |
 
+**Prueba de carga.** En Steam para Windows se cargaron [las 29 copias de prueba del juego base](../docs/LOAD_TESTS.md#results) y Sargon respondió al comando de ataque en todas ellas. Se probó un método por logro. Los 29 logros ya estaban desbloqueados, así que esta prueba no confirma nuevos desbloqueos. Los métodos para 23 logros siguen siendo experimentales.
+
 Probé estos procedimientos en una sola partida de PC. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
 
 El catálogo incluye los 17 desafíos Core del índice público. Comprueba su progreso en Ubisoft Connect. [Cobertura Core en inglés](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)

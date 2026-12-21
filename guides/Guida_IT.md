@@ -36,6 +36,8 @@ Le due sfide Core che ho recuperato si controllano direttamente in Ubisoft Conne
 | The Silver Claw | Far ricomparire e sconfiggere il granchio gigante. |
 | Mixologist | Riacquistare tutti e tre i potenziamenti dell'efficacia delle pozioni. |
 
+**Prova di caricamento.** Su Steam per Windows si sono caricate [tutte e 29 le copie del gioco base](../docs/LOAD_TESTS.md#italiano) e Sargon ha risposto al comando di attacco. Ho provato un metodo per ogni achievement. Li avevo già sbloccati tutti, quindi per i 23 obiettivi sperimentali servono ancora riscontri da chi li ha bloccati.
+
 **Limiti.** Ho provato queste procedure su una sola partita PC. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se il programma rifiuta una riparazione, conserva lo slot originale.
 
 L’indice pubblico comprende 17 sfide Core. Per le altre 15 puoi consultare i requisiti nel catalogo. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)

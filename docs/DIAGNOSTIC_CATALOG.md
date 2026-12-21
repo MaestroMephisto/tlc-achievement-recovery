@@ -16,6 +16,8 @@ From a source checkout, `python tlc_objective_catalog.py` validates the shared c
 | Steam DLC | 0 | 8 | 3 |
 | Ubisoft Connect Core | 2 | 0 | 15 |
 
+[Loading tests on Steam for Windows](LOAD_TESTS.md#results) covered one copy for each of the 29 base achievements. All 29 were already unlocked. Loading a copy does not establish that it can recover a missing award, so the 23 experimental objectives retain that classification.
+
 Of the eight experimental DLC entries, seven offer test ZIPs on compatible saves. **Broken Mask** has candidate observations only. Together with the three unmapped achievements, that leaves four without a test ZIP.
 
 An experimental mapping identifies candidate records for investigation. The player verifies the award independently on the relevant platform. The Core group also covers Wak Wak Tisane, which requires the DLC.
