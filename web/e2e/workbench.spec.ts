@@ -1,10 +1,31 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, readdir } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { expect, test } from "@playwright/test";
 
 const python = process.env.PYTHON || "python";
 const syntheticSaves = fileURLToPath(new URL("./synthetic_saves.py", import.meta.url));
+
+test("the portable page makes a trial ZIP offline without a server", async ({ page, context }, testInfo) => {
+  const directory = testInfo.outputPath();
+  await mkdir(directory, { recursive: true });
+  execFileSync(python, ["-B", syntheticSaves, "create", directory]);
+  const portable = testInfo.outputPath("TLC-Recovery.html");
+  execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/portable.mjs", import.meta.url)), portable]);
+  await context.setOffline(true);
+  await page.goto(pathToFileURL(portable).href);
+  await page.locator("#source-zip").setInputFiles(testInfo.outputPath("synthetic-candidate.zip"));
+  const row = page.locator('[data-objective="time-served"]');
+  await row.getByRole("combobox").selectOption("locked");
+  await row.locator('[data-trial="replay"]').check();
+  await row.getByRole("button", { name: "Repair", exact: true }).click();
+  await page.locator(".trial-confirmation input").check();
+  await page.locator(".earned-confirmation input").check();
+  await page.getByRole("button", { name: "Preview repair" }).click();
+  const event = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download test ZIP" }).click();
+  expect((await event).suggestedFilename()).toBe("synthetic-candidate_time-served_replay_TEST.zip");
+});
 
 test("analyzes, compares and repairs synthetic saves without data requests", async ({ context, page, baseURL }, testInfo) => {
   const original = testInfo.outputPath("synthetic-base.zip");
@@ -35,9 +56,66 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
   const workerEvent = page.waitForEvent("worker");
   await page.getByLabel("Save ZIP", { exact: true }).setInputFiles(original);
   expect((await workerEvent).url()).toMatch(/^blob:/);
-  await page.getByRole("button", { name: "Analyze save", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Air Dancer", exact: true })).toBeVisible();
   await expect(page.locator(".objective-evidence").filter({ hasText: /37\s*\/\s*30/ })).toHaveCount(1);
+
+  const experimental = page.locator('[data-objective="time-served"]');
+  await expect(experimental).toBeVisible();
+  await expect(experimental).toContainText("Experimental");
+  await experimental.getByText("Technical details", { exact: true }).click();
+  await expect(experimental).toContainText("Quest record not found");
+  const amulets = page.locator('[data-objective="tools-of-a-prophet"]');
+  await expect(amulets).toContainText("Experimental");
+  await amulets.getByRole("combobox").selectOption("locked");
+  await expect(amulets.locator("[data-trial]")).toHaveCount(0);
+  const category = page.getByLabel("Show objectives", { exact: true });
+  await category.selectOption("steam-dlc");
+  await expect(page.getByRole("region", { name: "Mask of Darkness (Steam DLC)" }).locator("[data-objective]")).toHaveCount(11);
+  const memory = page.locator('[data-objective="total-recall"]');
+  await expect(memory).toContainText("memory fragment");
+  await memory.getByRole("combobox").selectOption("locked");
+  await expect(memory.getByRole("checkbox")).toHaveCount(0);
+
+  await category.selectOption("ubisoft-core");
+  const core = page.getByRole("region", { name: "Ubisoft Connect Core" });
+  await expect(core.locator("[data-objective]")).toHaveCount(17);
+  await expect(core.locator('[data-objective="wrathful-challenge"]')).toContainText("Win against seven Wraths.");
+  await expect(core.locator('[data-objective="wak-wak-tisane"]')).toContainText("Mask of Darkness");
+  await expect(core.locator('[data-objective="wak-wak-tisane"]')).toContainText("Unknown");
+  await expect(core.locator('[data-objective="wrathful-challenge"]').getByRole("checkbox")).toHaveCount(0);
+
+  await category.selectOption("steam-base");
+  const air = page.locator('[data-objective="air-dancer"]');
+  const selectAir = air.getByRole("checkbox");
+  await expect(air).toContainText("Recorded as complete");
+  await expect(selectAir).toBeDisabled();
+  await air.getByRole("combobox").selectOption("locked");
+  await selectAir.check();
+
+  const snapshot = page.getByLabel("Snapshot", { exact: true });
+  const analyzeButton = page.getByRole("button", { name: "Analyze save", exact: true });
+  await snapshot.selectOption("101");
+  await analyzeButton.click();
+  await expect(selectAir).toBeDisabled();
+  await expect(selectAir).not.toBeChecked();
+  await expect(page.getByText(/historical snapshot. Open the active/)).toBeVisible();
+  await snapshot.selectOption("");
+  await analyzeButton.click();
+  await selectAir.check();
+  await air.getByRole("combobox").selectOption("unlocked");
+  await expect(selectAir).not.toBeChecked();
+  await expect(selectAir).toBeDisabled();
+  await air.getByRole("combobox").selectOption("locked");
+  await selectAir.check();
+
+  const advanced = page.locator('[data-objective="honorable-end"]');
+  await advanced.getByRole("combobox").selectOption("locked");
+  await expect(advanced.getByRole("checkbox")).toBeDisabled();
+  await selectAir.uncheck();
+  await advanced.getByRole("checkbox").check();
+  await expect(selectAir).toBeDisabled();
+  await advanced.getByRole("checkbox").uncheck();
+  await selectAir.check();
 
   await page.getByRole("tab", { name: "Compare", exact: true }).click();
   const compare = page.getByRole("button", { name: "Compare snapshots", exact: true });
@@ -67,10 +145,14 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
   await expect(changedCount.locator(".change-after")).toHaveText(/^After\s*31$/);
 
   await page.getByRole("tab", { name: "Repair", exact: true }).click();
-  await page.getByRole("checkbox", { name: /Air Dancer/ }).check();
+  await expect(page.getByRole("checkbox", { name: /Time Served|Tools of a Prophet|Wrathful Challenge|Wak Wak Tisane/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Selected objectives" })).toBeVisible();
+  await expect(page.locator("#panel-Repair .repair-changes")).toContainText("Air Dancer");
   await page.getByRole("checkbox", { name: /I already earned the selected objectives/ }).check();
   await page.getByRole("button", { name: "Preview repair", exact: true }).click();
-  await expect(page.locator(".repair-changes")).toContainText("stat 871282877 -> 29");
+  await page.getByText("Technical details", { exact: true })
+    .and(page.locator("#panel-Repair .results summary")).click();
+  await expect(page.locator("#panel-Repair .results .repair-changes")).toContainText("stat 871282877 -> 29");
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download test ZIP", exact: true }).click();
   const download = await downloadEvent;
@@ -78,7 +160,73 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
   await download.saveAs(repaired);
   execFileSync(python, ["-B", syntheticSaves, "verify", original, repaired]);
 
+  await page.getByRole("tab", { name: "Analyze", exact: true }).click();
+  await air.getByRole("combobox").selectOption("unlocked");
+  await page.getByRole("tab", { name: "Repair", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Download test ZIP", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Preview repair", exact: true })).toHaveCount(0);
+
   expect(unexpectedRequests).toEqual([]);
+});
+
+test("suggests a recovery from one ZIP when the player marks an experimental objective as locked", async ({ page }, testInfo) => {
+  const directory = testInfo.outputPath();
+  await mkdir(directory, { recursive: true });
+  execFileSync(python, ["-B", syntheticSaves, "create", directory]);
+
+  await page.goto("./");
+  await page.getByLabel("Save ZIP", { exact: true }).setInputFiles(testInfo.outputPath("synthetic-candidate.zip"));
+  const objective = page.locator('[data-objective="time-served"]');
+  const proposal = objective.getByText("Experimental suggestion for this save", { exact: true });
+  await expect(objective).toContainText("Candidate conditions recorded as complete");
+  await expect(objective.getByRole("combobox")).toHaveValue("unknown");
+  await expect(proposal).toHaveCount(0);
+  await objective.getByRole("combobox").selectOption("locked");
+  await expect(proposal).toBeVisible();
+  await expect(objective.locator('[data-suggestion="boss"]')).toContainText("Action step 2");
+  await expect(objective).toContainText("preserving the defeat");
+  const review = page.getByRole("button", { name: /Review selected repairs/ });
+  await expect(objective.locator("[data-trial]")).toHaveCount(2);
+  await objective.locator('[data-trial="replay"]').check();
+  const air = page.locator('[data-objective="air-dancer"]');
+  await air.getByRole("combobox").selectOption("locked");
+  await expect(air.getByRole("checkbox")).toBeDisabled();
+  await objective.getByRole("button", { name: "Clear test" }).click();
+  await air.getByRole("checkbox").check();
+  await expect(objective.locator('[data-trial="sequence"]')).toBeDisabled();
+  await air.getByRole("checkbox").uncheck();
+  await objective.locator('[data-trial="replay"]').check();
+  await review.click();
+  const repair = page.locator("#panel-Repair");
+  const preview = repair.getByRole("button", { name: "Preview repair" });
+  await repair.locator(".earned-confirmation input").check();
+  await expect(preview).toBeDisabled();
+  await repair.locator(".trial-confirmation input").check();
+  await preview.click();
+  const download = repair.getByRole("button", { name: "Download test ZIP" });
+  await expect(download).toBeVisible();
+  await page.locator("#tab-Analyze").click();
+  await objective.locator('[data-trial="sequence"]').check();
+  await review.click();
+  await expect(download).toHaveCount(0);
+  await expect(preview).toBeDisabled();
+  await repair.locator(".trial-confirmation input").check();
+  await repair.locator(".earned-confirmation input").check();
+  await preview.click();
+  const event = page.waitForEvent("download");
+  await download.click();
+  expect((await event).suggestedFilename()).toBe("synthetic-candidate_time-served_sequence_TEST.zip");
+  await repair.locator("[data-outcome]").selectOption("locked");
+  const report = page.waitForEvent("download");
+  await repair.locator("[data-report]").click();
+  const data = JSON.parse(await readFile(await (await report).path(), "utf8"));
+  expect(data).toEqual({ objectiveId: "time-served", method: "sequence", outcome: "locked" });
+  await page.locator("#tab-Analyze").click();
+  await objective.getByRole("combobox").selectOption("unlocked");
+  await expect(proposal).toHaveCount(0);
+  await expect(review).toBeDisabled();
+  await page.locator("#tab-Repair").click();
+  await expect(download).toHaveCount(0);
 });
 
 test("rejects malformed input and keeps inspection and repair disabled", async ({ page }) => {
@@ -89,7 +237,7 @@ test("rejects malformed input and keeps inspection and repair disabled", async (
   await expect(page.getByRole("alert")).toBeVisible();
   await expect(page.getByRole("button", { name: "Analyze save", exact: true })).toBeDisabled();
   await page.getByRole("tab", { name: "Repair", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Analyze active save", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Choose objectives in Analyze", exact: true })).toBeDisabled();
 });
 
 test("the production policy blocks connections from a blob worker", async ({ page }) => {
@@ -110,4 +258,84 @@ test("the production policy blocks connections from a blob worker", async ({ pag
     }
   });
   expect(connectionBlocked).toBe(true);
+});
+
+test.describe("localized repair instructions", () => {
+  test.use({ locale: "it-IT" });
+
+  test("combines only selected remedies and follows the current save and language", async ({ page }, testInfo) => {
+    const directory = testInfo.outputPath();
+    await mkdir(directory, { recursive: true });
+    execFileSync(python, ["-B", syntheticSaves, "create", directory]);
+
+    await page.goto("./");
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await page.getByLabel("ZIP del salvataggio", { exact: true }).setInputFiles(testInfo.outputPath("synthetic-base.zip"));
+    await expect(page.getByText(/Onde di Athra non registrate.*Focus Synthetic/)).toBeVisible();
+
+    const choose = async (id: string) => {
+      const row = page.locator(`[data-objective="${id}"]`);
+      await row.getByRole("combobox").selectOption("locked");
+      await row.getByRole("checkbox").check();
+    };
+    await choose("crystals");
+    await choose("maneater");
+    const filtro = page.getByLabel("Mostra obiettivi", { exact: true });
+    await filtro.selectOption("ubisoft-core");
+    await choose("mixologist");
+    await page.getByRole("button", { name: /Rivedi le riparazioni selezionate/ }).click();
+    await page.getByText("Altri obiettivi bloccati", { exact: true }).click();
+    await expect(page.getByText(/Ripeti l’azione richiesta giocando normalmente/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Leggi la procedura di diagnosi" }))
+      .toHaveAttribute("href", /Guida_IT\.md#altri-obiettivi-bloccati$/);
+    const plan = page.getByRole("region", { name: "Cosa fare nel gioco" });
+    await expect(plan.getByRole("listitem")).toHaveCount(3);
+    await expect(plan).toContainText("Raccogli almeno un Cristallo del Tempo");
+    await expect(plan).toContainText("La Manticora risulta già sconfitta.");
+    await expect(plan).toContainText("ricompra tutti e tre i potenziamenti");
+    await expect(plan).not.toContainText("The Silver Claw");
+
+    await page.getByRole("button", { name: "Scegli gli obiettivi in Analizza" }).click();
+    await filtro.selectOption("steam-base");
+    await page.locator('[data-objective="maneater"]').getByRole("checkbox").uncheck();
+    await filtro.selectOption("ubisoft-core");
+    await choose("silver-claw");
+    await page.getByRole("button", { name: /Rivedi le riparazioni selezionate/ }).click();
+    await expect(plan).toContainText("Rompi la chela corazzata");
+    await expect(plan).not.toContainText("Manticora");
+
+    await page.getByRole("combobox", { name: "Lingua" }).selectOption("es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    const spanishPlan = page.getByRole("region", { name: "Qué hacer en el juego" });
+    await expect(spanishPlan).toContainText("viaje rápido de las Catacumbas");
+    await expect(spanishPlan).toContainText("Recoge al menos un cristal del tiempo");
+    await expect(page.locator("#panel-Repair .repair-changes")).toContainText("Mixologist");
+    await page.getByRole("checkbox", { name: /Ya he conseguido los objetivos/ }).check();
+    await page.getByRole("button", { name: "Ver vista previa" }).click();
+    const previewPlan = page.getByRole("region", { name: "Prueba en el juego y restaura la copia de seguridad" });
+    await expect(previewPlan).toContainText("restaura la ranura original");
+    await expect(previewPlan).toContainText("Recoge al menos un cristal del tiempo");
+
+    const previousZip = testInfo.outputPath("synthetic-base.zip");
+    const replacement = testInfo.outputPath("synthetic-incomplete.zip");
+    await page.getByLabel("ZIP de guardado", { exact: true }).setInputFiles({
+      name: "synthetic-base.zip", mimeType: "application/zip", buffer: await readFile(replacement),
+    });
+    await expect(previewPlan).toHaveCount(0);
+    const spanishFilter = page.getByLabel("Mostrar objetivos", { exact: true });
+    await spanishFilter.selectOption("steam-base");
+    const crystalRow = page.locator('[data-objective="crystals"]');
+    await expect(crystalRow.getByRole("combobox")).toHaveValue("unknown");
+    await crystalRow.getByRole("combobox").selectOption("locked");
+    await expect(crystalRow.getByRole("checkbox")).toBeDisabled();
+    await expect(crystalRow.getByRole("checkbox")).not.toBeChecked();
+    await expect(spanishPlan).toHaveCount(0);
+    await page.getByLabel("ZIP de guardado", { exact: true }).setInputFiles(previousZip);
+    await expect(crystalRow.getByRole("combobox")).toHaveValue("unknown");
+
+    await page.reload();
+    await expect(page.getByRole("combobox", { name: "Idioma" })).toHaveValue("es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.getByText("Ningún ZIP seleccionado")).toBeVisible();
+  });
 });

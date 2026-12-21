@@ -1,0 +1,176 @@
+{
+    "schemaVersion": 1,
+    "scope": {
+        "included": ["steam-base", "steam-dlc", "ubisoft-core"],
+        "excluded": [],
+        "note": "Steam achievements for the base game and Mask of Darkness, plus the Ubisoft Connect Core challenges in the public index. DLC profiles are provisional."
+    },
+    "objectives": [
+        { "id": "air-dancer", "title": "Air Dancer", "category": "steam-base", "coverage": "supported", "repairId": "air-dancer", "nextStep": "see-card" },
+        { "id": "shock-trooper", "title": "Shock Trooper", "category": "steam-base", "coverage": "supported", "repairId": "shock-trooper", "nextStep": "see-card" },
+        { "id": "crystals", "title": "All the Time in the World", "category": "steam-base", "coverage": "supported", "repairId": "crystals", "nextStep": "see-card" },
+        { "id": "maneater", "title": "The Maneater", "category": "steam-base", "coverage": "supported", "repairId": "maneater", "nextStep": "see-card" },
+        { "id": "parallel-universe", "title": "Parallel Universe", "category": "steam-base", "coverage": "supported", "repairId": "parallel-universe", "nextStep": "see-card" },
+        { "id": "honorable-end", "title": "An Honorable End", "category": "steam-base", "coverage": "supported", "repairId": "honorable-end", "nextStep": "see-card" },
+        {
+            "id": "warrior-within", "title": "Warrior Within", "category": "steam-base", "coverage": "supported", "nextStep": "see-card",
+            "profile": { "kind": "name-prefix", "quest": { "name": "!Silent Quest : Achievmeent WarriorWithin" }, "prefix": "Focus " }
+        },
+
+        { "id": "betrayal", "title": "Betrayal", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "8f7e04bb64ca07e49b5d9e262a940055"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "blessing-of-shamshir", "title": "Blessing of Shamshir", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "24a2c76d005af8f42be3130424e29874"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "charitable-soul", "title": "Charitable Soul", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "48ccf51e61495a646b4290db21f696c0"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 7, "role": "condition"}, {"id": 8, "role": "condition"}, {"id": 9, "role": "condition"}, {"id": 10, "role": "condition"}, {"id": 11, "role": "condition"}, {"id": 12, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "cyras-last-hope", "title": "Cyra's Last Hope", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+          "profile": { "kind": "steps", "quest": { "guid": "083f5fb037aebab4e8469744d939de96", "name": "!QUEST607_Silent_AchievementSecretPlaceFound" }, "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }] } },
+        {
+            "id": "deadly-trap", "title": "Deadly Trap", "category": "steam-base", "coverage": "experimental", "nextStep": "isolated-kill",
+            "profile": {
+                "kind": "steps",
+                "quest": { "guid": "919117a1495873a4c821797d8e1d7259" },
+                "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }, { "id": 4, "role": "action" }]
+            }
+        },
+        { "id": "elixir-of-gods", "title": "Elixir of Gods", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "0c64e1cb6f4077349978e7228e65b0da"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "the-end-of-time", "title": "The End of Time", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+          "profile": { "kind": "steps", "quest": { "guid": "616da21fedf61a9428688fe20227c943", "name": "!Vahram God Death" }, "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }] } },
+        { "id": "fists-and-arrows", "title": "Fists & Arrows", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "32f00e8d5446fe84c8be74a05a30e886"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "the-forest-trespasser", "title": "The Forest Trespasser", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "77c296470a128304eb495be401db0e07"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "glory-of-faravahar", "title": "Glory of Faravahar", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "30efd2875a73dba43a6cf328a94ff58b"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "king-of-kings", "title": "King of Kings", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "6aa394c9873259945963bcaf3b27f759"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "natural-resources", "title": "Natural Resources", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "0ab7214f733fff64eb8c2a70cc73bd59"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}, {"id": 4, "role": "action"}]} },
+        { "id": "snake-in-the-sand", "title": "Snake in the Sand", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "2f7b3b1eabb9e2848833d323d65ee9b1"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "spectre-of-the-seas", "title": "Spectre of the Seas", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+          "profile": { "kind": "steps", "quest": { "guid": "f09e2b656d2276b48ab98223a34034c4", "name": "!QUEST1001_Silent_Achievement_GhostShip" }, "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }] } },
+        { "id": "the-storm-master", "title": "The Storm Master", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "4f0d63e91ea41a64fa695efd43c87c13"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        {
+            "id": "time-served", "title": "Time Served", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+            "profile": {
+                "kind": "steps",
+                "quest": { "guid": "6fd719fd24ad6de47bc239da093262fe", "name": "!Jailer Death Manager" },
+                "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }]
+            },
+            "rejectedSignals": [{ "signal": "Jailer Escape Management", "reason": "A different quest. Its state says nothing about this objective." }]
+        },
+        {
+            "id": "tools-of-a-prophet", "title": "Tools of a Prophet", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+            "profile": { "kind": "steps", "quest": { "guid": "066318b542ee14347ba2d3ca927eb83f" }, "steps": [{ "id": 1, "role": "condition" }, { "id": 2, "role": "action" }] },
+            "rejectedSignals": [{ "signal": "MindBling", "reason": "A DLC record. It cannot establish a base-game objective." }]
+        },
+        { "id": "tree-of-life", "title": "Tree of Life", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "3b8fe91aae1a71a4a93405d65d92da78"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 7, "role": "condition"}, {"id": 8, "role": "condition"}, {"id": 9, "role": "condition"}, {"id": 10, "role": "condition"}, {"id": 11, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        {
+            "id": "the-true-moon", "title": "The True Moon", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+            "profile": {
+                "kind": "steps",
+                "quest": { "guid": "bbc662da8c3f10c48b3e790a7f883314" },
+                "steps": [{ "id": 27, "role": "conversation" }, { "id": 29, "role": "action" }]
+            }
+        },
+        { "id": "a-warriors-end", "title": "A Warrior's End", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+          "profile": { "kind": "steps", "quest": { "guid": "76cc870c18c33c74e861dc0cb0de6131" }, "steps": [{ "id": 15, "role": "condition" }, { "id": 8, "role": "action" }] } },
+        { "id": "the-white-lion", "title": "The White Lion", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game", "profile": {"kind": "steps", "quest": {"guid": "d620636f7bb3ec64f80de45cea914b2d"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "written-in-the-sand", "title": "Written in the Sand", "category": "steam-base", "coverage": "experimental", "nextStep": "verify-in-game",
+          "profile": { "kind": "steps", "quest": { "guid": "25ab3221851d1bb4a806a442a2a6a100" }, "steps": [{ "id": 25, "role": "condition" }, { "id": 30, "role": "action" }] } },
+
+        { "id": "the-dead-die-twice", "title": "The Dead Die Twice", "category": "steam-dlc", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "remember-me", "title": "Remember Me", "category": "steam-dlc", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "remember-you", "title": "Remember You", "category": "steam-dlc", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "remember-us", "title": "Remember Us", "category": "steam-dlc", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "broken-mask", "title": "Broken Mask", "category": "steam-dlc", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "total-recall", "title": "Total Recall", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-memory", "profile": {"kind": "steps", "quest": {"guid": "5a5755878765c154ba9d81b882f84e97"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 7, "role": "condition"}, {"id": 8, "role": "condition"}, {"id": 9, "role": "condition"}, {"id": 10, "role": "condition"}, {"id": 11, "role": "condition"}, {"id": 12, "role": "condition"}, {"id": 13, "role": "condition"}, {"id": 14, "role": "condition"}, {"id": 15, "role": "condition"}, {"id": 16, "role": "condition"}, {"id": 17, "role": "condition"}, {"id": 18, "role": "condition"}, {"id": 19, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "health-is-wealth", "title": "Health Is Wealth", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-observe", "profile": {"kind": "steps", "quest": {"guid": "dd90fd38dfa78c54ab21bfcddf5a4648"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 7, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "thoughtful-accessories", "title": "Thoughtful Accessories", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-observe", "profile": {"kind": "steps", "quest": {"guid": "0ef9c92f7ee2a6a498982ea00e1b3979"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "cut-the-power", "title": "Cut the Power", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-observe", "profile": {"kind": "steps", "quest": {"guid": "c4af773e2c3ce1f468b098d8458415b5"}, "steps": [{"id": 4, "role": "condition"}, {"id": 5, "role": "condition"}, {"id": 6, "role": "condition"}, {"id": 7, "role": "condition"}]} },
+        { "id": "two-birds-with-one-saw", "title": "Two Birds with One Saw", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-observe", "profile": {"kind": "steps", "quest": {"guid": "958d4690f9ffe194990ce06c71da8070"}, "steps": [{"id": 1, "role": "condition"}, {"id": 2, "role": "action"}]} },
+        { "id": "easy-come-easy-go", "title": "Easy Come, Easy Go", "category": "steam-dlc", "coverage": "experimental", "nextStep": "dlc-observe", "profile": {"kind": "steps", "quest": {"guid": "23995256ec0140043a2601b1e6848a0a"}, "steps": [{"id": 1, "role": "condition"}]} },
+
+        { "id": "mythical-warfare", "title": "Mythical Warfare", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "time-space-distortion", "title": "Time-Space Distortion", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "student-no-more", "title": "Student No More", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "archivist", "title": "Archivist", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "wak-wak-tisane", "title": "Wak Wak Tisane", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "memory-map", "title": "Memory Map", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "lord-of-wisdom", "title": "Lord of Wisdom", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "like-in-1989", "title": "Like in 1989", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "graduation", "title": "Graduation", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "no-strings-attached", "title": "No Strings Attached", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "mixologist", "title": "Mixologist", "category": "ubisoft-core", "coverage": "supported", "repairId": "mixologist", "nextStep": "see-card" },
+        { "id": "boost-for-good-measure", "title": "Boost for Good Measure", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "currency-of-kings", "title": "Currency of Kings", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "welcome-to-mount-qaf", "title": "Welcome to Mount Qaf", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "wrathful-challenge", "title": "Wrathful Challenge", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" },
+        { "id": "silver-claw", "title": "The Silver Claw", "category": "ubisoft-core", "coverage": "supported", "repairId": "silver-claw", "nextStep": "see-card" },
+        { "id": "black-market", "title": "Black Market", "category": "ubisoft-core", "coverage": "unknown", "nextStep": "no-mapping" }
+    ],
+    "evidenceDataset": {
+        "origin": "private-historical",
+        "level": "single-playthrough",
+        "independentReplication": false,
+        "note": "One historical playthrough and a separate structural ZIP check. Source evidence stays in private storage."
+    },
+    "evidence": [
+        {
+            "id": "warrior-within-in-game", "trialId": "athra-use", "objectiveId": "warrior-within", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "The player used the missing Athra Surge on the original save and received the achievement."
+        },
+        {
+            "id": "air-dancer-partial", "trialId": "air-partial", "objectiveId": "air-dancer", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "A first partial attempt changed the global counter and left the internal condition incomplete."
+        },
+        {
+            "id": "crystals-partial", "trialId": "crystals-partial", "objectiveId": "crystals", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "After a partial change, collecting crystals advanced the local condition. The global statistic stayed at 9,999 and the award stayed locked."
+        },
+        {
+            "id": "crystals-in-game", "trialId": "crystals-condition", "objectiveId": "crystals", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "The player collected crystals again after the internal condition and a follow-up action were rearmed."
+        },
+        {
+            "id": "air-dancer-in-game", "trialId": "combat-rearm", "objectiveId": "air-dancer", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "With both counters set to 29 in the test copy, the player performed qualifying aerial kills and received the achievement."
+        },
+        {
+            "id": "shock-trooper-in-game", "trialId": "combat-rearm", "objectiveId": "shock-trooper", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "With both counters set to 19 in the same combat test, a qualifying opportunity kill worked."
+        },
+        {
+            "id": "maneater-in-game", "trialId": "post-encounter-replay", "objectiveId": "maneater", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "Loading the test copy let the game replay saved actions after the existing Manticore defeat."
+        },
+        {
+            "id": "parallel-universe-in-game", "trialId": "post-encounter-replay", "objectiveId": "parallel-universe", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "The award appeared after loading the test copy with alternate Sargon already defeated."
+        },
+        {
+            "id": "silver-claw-post-death", "trialId": "post-encounter-replay", "objectiveId": "silver-claw", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "The post-death actions completed locally. The Core challenge stayed locked."
+        },
+        {
+            "id": "mixologist-last-purchase", "trialId": "post-encounter-replay", "objectiveId": "mixologist", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "Repeating the last purchase restored its local state and left the Core challenge incomplete."
+        },
+        {
+            "id": "honorable-end-post-death", "trialId": "post-encounter-replay", "objectiveId": "honorable-end", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "Replaying the managers’ actions left the first-warrior award locked."
+        },
+        {
+            "id": "silver-claw-replayed-fight", "trialId": "encounters-and-potions", "objectiveId": "silver-claw", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "The player defeated the giant crab again in the restored encounter and received the challenge."
+        },
+        {
+            "id": "mixologist-three-purchases", "trialId": "encounters-and-potions", "objectiveId": "mixologist", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "Repurchasing all three potion-efficiency upgrades succeeded."
+        },
+        {
+            "id": "honorable-end-respawn-duplicates", "trialId": "encounters-and-potions", "objectiveId": "honorable-end", "sourceType": "player-playthrough", "outcome": "failed",
+            "observation": "The restored fights yielded duplicate insignias. The first-warrior award stayed locked."
+        },
+        {
+            "id": "honorable-end-quest-rollback", "trialId": "lost-warriors-rollback", "objectiveId": "honorable-end", "sourceType": "player-playthrough", "outcome": "succeeded",
+            "observation": "The player reported success after the coordinated rollback and the Tower of Silence fight. A post-award snapshot is unavailable."
+        },
+        {
+            "id": "time-served-structure", "trialId": "time-served-probe", "objectiveId": "time-served", "sourceType": "structural-zip-check", "outcome": "not-tested-in-game",
+            "observation": "The ZIP passed verification and preserved the death condition. The platform outcome is unknown."
+        }
+    ]
+}

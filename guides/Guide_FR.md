@@ -8,7 +8,11 @@
 
 Tu as rempli un objectif dans The Lost Crown, mais le succès Steam ou le défi Ubisoft Connect reste verrouillé ? Vérifie d’abord si ta propre sauvegarde contient déjà la progression requise.
 
-Nous avons joué avec le même exemplaire Steam sur un PC et un appareil portable, avec transfert de la sauvegarde par le cloud intégré d’Ubisoft. Nous avons utilisé une copie temporaire pour permettre au jeu de déclencher les récompenses manquantes, puis restauré la sauvegarde d’origine. Nous avons ainsi récupéré **sept succès et deux défis Core d’Ubisoft Connect**. Le rôle des transferts par le cloud reste inconnu.
+Le projet est né lorsque j’ai demandé de l’aide à ChatGPT pour des succès qui restaient verrouillés dans ma partie. Avec son aide, j’ai étudié la sauvegarde, essayé les étapes dans le jeu et publié l’outil pour que d’autres joueurs puissent les utiliser avec leurs propres sauvegardes.
+
+Nous avons joué avec le même exemplaire Steam sur un PC et un appareil portable, avec transfert de la sauvegarde par le cloud intégré d’Ubisoft. Nous avons récupéré **sept succès et deux défis Core d’Ubisoft Connect**. Pour Warrior Within, il a suffi d’utiliser le pouvoir d’Athra manquant dans la sauvegarde d’origine. Pour les huit autres objectifs, nous avons relancé les événements sur une copie temporaire, puis restauré la sauvegarde d’origine. Le rôle des transferts par le cloud reste inconnu.
+
+J’ai pu reproduire et vérifier en jeu uniquement les cas présentés ici. Pour un autre succès ou défi Core, consultez les [étapes de diagnostic pour les autres objectifs](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) en anglais.
 
 | Succès | Méthode essayée en jeu |
 |---|---|
@@ -26,6 +30,8 @@ Nous avons joué avec le même exemplaire Steam sur un PC et un appareil portabl
 | Mixologist | Remettre en vente les trois améliorations d’efficacité des potions déjà achetées, puis les racheter. |
 
 Ces méthodes ont été essayées manuellement au cours d’une partie sur PC. La sortie du script Python d’origine a été comparée aux fichiers corrigés manuellement avec succès dans le jeu. Les tests automatisés utilisent des sauvegardes synthétiques. La compatibilité dépend de la version du jeu et du format de la sauvegarde. Si le programme refuse une réparation, conserve ta sauvegarde d’origine.
+
+Le catalogue en lecture seule reprend les 17 défis Core de l’index public. Consultez leur progression dans Ubisoft Connect. Les deux procédures ci-dessus ont été essayées en jeu. [Couverture Core en anglais](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Trouver la sauvegarde et en faire une copie
 
@@ -52,9 +58,19 @@ Sous Windows, utilise la compression ZIP de l’Explorateur de fichiers, PowerSh
 
 `lastSavedFolder.txt` désigne l’instantané que le jeu charge. La date de modification d’un fichier n’est pas suffisante pour le déterminer. Utilise un seul appareil pendant le test et évite d’envoyer la sauvegarde de test dans le cloud. Si OneDrive ou un autre service interfère, mets cette synchronisation en pause et garde une copie de secours indépendante. Laisse Steam et Ubisoft Connect connectés pour la vérification des récompenses.
 
-## 2. Examiner la sauvegarde
+## 2. Examiner la sauvegarde et préparer un essai hors ligne
 
-L’[application web](https://maestromephisto.github.io/tlc-achievement-recovery/) permet d’examiner une sauvegarde, de comparer des instantanés et de préparer un ZIP de test séparé. Les fichiers sont traités localement dans le navigateur.
+Le site est hors ligne. Ouvre [TLC-Recovery.html](../offline/TLC-Recovery.html) sur GitHub, clique sur **Download raw file** (↓) et ouvre le fichier téléchargé dans ton navigateur. Si tu as déjà extrait le dépôt, ouvre `offline/TLC-Recovery.html`. Le ZIP est traité sur ton appareil.
+
+1. Ouvre le ZIP d’un emplacement de sauvegarde. Dans **Analyser**, sélectionne le jeu de base sur Steam et cherche le succès. Vérifie son état dans Steam et choisis **Toujours verrouillé** si tu as déjà rempli l’objectif.
+2. Sélectionne une réparation éprouvée ou une seule méthode expérimentale. Dans **Réparer**, confirme la copie de sécurité et les risques indiqués. Clique sur **Afficher l’aperçu**, vérifie les changements puis choisis **Télécharger le ZIP de test**.
+3. Suis la section 4 pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repars du ZIP original à chaque essai.
+
+Le navigateur couvre les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné sur une partie. Les modifications pour les 23 autres restent expérimentales et sont réservées au navigateur. Pour Warrior Within, essaie d’abord le pouvoir d’Athra manquant.
+
+Pour **Time Served**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
+
+Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures de récupération après les avoir essayées en jeu. Le catalogue recense les succès du DLC pour les étudier en lecture seule.
 
 Dans l’[interface graphique](../README.md#graphical-interface), lance `tlc_recovery_gui.py`, choisis le ZIP source et clique sur **Inspect save**. Pour préparer une copie de test, sélectionne les réparations nécessaires, confirme que tu as déjà atteint ces objectifs et clique sur **Create test ZIP**. Les exemples ci-dessous utilisent la ligne de commande.
 
@@ -157,6 +173,8 @@ Faire réapparaître les guerriers nous a d’abord donné des insignes en doubl
 Restaure immédiatement l’original si le jeu ne charge pas la sauvegarde de test ou si le succès reste bloqué.
 
 ## 5. Détails techniques
+
+Le rapport explique le format de la sauvegarde et les essais qui ont conduit aux réparations. [Enquête technique en anglais](../docs/SAVE_INVESTIGATION.md)
 
 Dans le format essayé, le fichier actif `.AlkSave` contient un en-tête de 1 074 octets suivi d’un flux GZIP. Les données décompressées se composent de 21 octets suivis de JSON. Après modification, on actualise les longueurs little-endian aux positions 1 058 et 1 066 (64 bits), ainsi qu’à la position 17 dans les données décompressées (32 bits). La compression recalcule le CRC et la longueur finale du flux GZIP.
 

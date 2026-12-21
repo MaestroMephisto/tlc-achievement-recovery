@@ -8,9 +8,13 @@
 
 Have you completed an objective in The Lost Crown, but the corresponding Steam achievement or Ubisoft Connect objective is still locked or its counter is stuck at zero? Before starting the game again, check whether your *own* save file already records the required progress.
 
-In our case, the same Steam copy was played on a PC and a handheld PC, with progress transferred through Ubisoft's in-game cloud. Several awards were missing even though the game recorded the completed objectives. We recovered **seven achievements and two Ubisoft Core challenges** by using a temporary copy of the existing save, letting the game trigger the missing awards again, and then restoring the original.
+I started this project after asking ChatGPT for help with achievements that stayed locked in my playthrough. I investigated the save with its help, tested the recovery steps in-game and made the tool available so other players could try the procedures on their own saves.
+
+In our case, the same Steam copy was played on a PC and a handheld PC, with progress transferred through Ubisoft's in-game cloud. Several awards were missing even though the game recorded the completed objectives. We recovered **seven achievements and two Ubisoft Core challenges**. Using a missing Athra Surge on the original save recovered Warrior Within. For the other eight objectives, we used a temporary copy to trigger the events in-game and then restored the original.
 
 The role of cross-device cloud transfers remains unknown. This independent recovery method is for objectives you already earned.
+
+The cases listed here are the only ones I could reproduce and verify in-game. If another achievement or Core challenge stays locked, start with the [diagnostic steps for other objectives](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
 ### Confirmed recovered objectives
 
@@ -30,6 +34,8 @@ The role of cross-device cloud transfers remains unknown. This independent recov
 | Mixologist | Return all three previously purchased potion-efficiency upgrades to the shop and purchase them again. |
 
 **Scope.** The procedures were tested manually in one PC playthrough. The original Python helper's output was compared with the manually successful files. The release includes automated tests on synthetic saves. Compatibility depends on the game version and save layout. If a repair is rejected, leave the original in place.
+
+The read-only catalog includes the 17 Core challenges in the public index. Check each challenge’s progress in Ubisoft Connect. The two procedures above are the ones tested in-game. [Core scope and coverage](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Find your save and make a backup
 
@@ -55,9 +61,19 @@ The pointer `lastSavedFolder.txt` tells the game which snapshot to load. Do not 
 
 **Cloud precautions:** use only one device during recovery. Do not upload a test save to Ubisoft's in-game cloud or allow another device to replace your backup. If cloud or OneDrive synchronization interferes, temporarily stop that synchronization and keep a separate offline copy of the original. Steam/Ubisoft Connect still need to be online and signed in when you want to check awards.
 
-## 2. Diagnose before editing anything
+## 2. Inspect your slot and prepare an offline test
 
-Open the [browser interface](https://maestromephisto.github.io/tlc-achievement-recovery/). In **Analyze**, choose your slot ZIP and leave the active snapshot selected for a current assessment. **Compare** accepts two ZIPs or two snapshots. **Repair** uses the active snapshot, shows the proposed changes and downloads a separate test ZIP. The browser processes your files locally. The standard backup and restore steps still apply.
+The website is offline. Open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser. If you already extracted the repository, open `offline/TLC-Recovery.html`. The app processes your ZIP locally.
+
+1. Open one slot ZIP. In **Analyze**, select the Steam base game and find your achievement. Check Steam and choose **Still locked** if you earned it but the award is missing.
+2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
+3. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
+
+The browser covers all 29 base achievements when the required records are present. Six ZIP procedures worked in one playthrough. Edits for the other 23 are experimental and only available in the browser. For Warrior Within, try using the missing surge first.
+
+For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. After testing, select the outcome and click **Download result report** to share just the objective, method and outcome. Keep your save private.
+
+I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures after I can test them in-game. The catalog lists the DLC achievements for read-only investigation. For the first *Total Recall* observation, use two snapshots of the same slot from immediately before and after collecting one memory fragment.
 
 If you prefer the [desktop interface](../README.md#graphical-interface), open `tlc_recovery_gui.py`, choose your source ZIP and click **Inspect save**. To prepare a test ZIP, select only the repairs you need, confirm you already earned those objectives, and click **Create test ZIP**. The steps below use the command line.
 
@@ -183,6 +199,8 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 If the title does not load or the objective remains locked, restore your original immediately. Save edits are version-dependent, and there is no guarantee every account or progression state will behave like our case.
 
 ## 5. Technical details for anyone investigating the bug
+
+The investigation guide follows one example from the save data to the test result and explains how to add a diagnostic. [What we learned from the save files](../docs/SAVE_INVESTIGATION.md)
 
 The active `.AlkSave` in the tested format contains a 1,074-byte outer header followed by a gzip stream. Decompression yields a 21-byte prefix followed by JSON. The little-endian lengths at offsets 1,058/1,066 (64-bit) and 17 (32-bit inside the decompressed data) must be updated after editing. The gzip CRC/length trailer is recalculated by compression.
 

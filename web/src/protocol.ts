@@ -1,3 +1,5 @@
+import type { Observation } from "./observations";
+
 export type FixId =
     | "air-dancer" | "shock-trooper" | "crystals" | "maneater"
     | "parallel-universe" | "silver-claw" | "mixologist" | "honorable-end";
@@ -16,14 +18,19 @@ export interface SlotInfo {
     snapshots: string[];
 }
 
+export type Progress =
+    | { kind: "counter"; stat?: string; target: number; quest?: string; condition?: string; count?: string }
+    | { kind: "potion"; efficiency?: string }
+    | { kind: "quest"; state?: string }
+    | { kind: "athra"; pending: string[] };
+
 export interface Objective {
     id: FixId | "warrior-within";
     title: string;
     category: AwardCategory;
-    evidence: string;
+    progress?: Progress;
     eligible: boolean | null;
     reason?: string;
-    action: string;
 }
 
 export interface Analysis {
@@ -31,6 +38,13 @@ export interface Analysis {
     snapshot: string;
     active: string;
     objectives: Objective[];
+    observations: Observation[];
+    trials: Trial[];
+}
+
+export interface Trial {
+    objectiveId: string;
+    method: "replay" | "sequence" | "counter" | "condition" | "recheck" | "surge" | "visit" | "refresh";
 }
 
 export interface Change {
@@ -61,6 +75,8 @@ interface RepairInput {
     fixes: FixId[];
     confirmed: boolean;
     advancedConfirmed: boolean;
+    trial?: Trial;
+    trialConfirmed?: boolean;
 }
 
 export interface Preview {

@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
-from test_recovery import ACTIVE, blob, fixture, write_fixture
+from test_recovery import ACTIVE, blob, element, fixture, quest, write_fixture
 from tlc_achievement_recovery import COUNTERS, Save
 
 
@@ -24,6 +24,19 @@ def create(directory):
         ("SaveSlot1/Save_101/PopSaveGameSlot1Index0.AlkSave", blob(lower_count)),
     ])
     write_fixture(directory / "synthetic-other.zip", data=lower_count)
+
+    incomplete_stats = baseline["m_list"][0]["m_entities"][0]["m_frames"][1]["m_gameStatsSaves"]
+    _, _, crystal_stat, _ = COUNTERS["crystals"]
+    next(stat for stat in incomplete_stats if stat["m_hashCodeStatData"] == crystal_stat)["m_value"] = 9_999
+    write_fixture(directory / "synthetic-incomplete.zip", data=baseline)
+
+    candidate = fixture()
+    quests = candidate["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"]
+    quests.append(quest("Synthetic Jailer", [
+        element(0), element(4, "ContentSequenceOf_Synthetic Jailer"), element(1, "Jailer Death"),
+        element(2, "Achievement"), element(3, ""),
+    ], m_GUID="6fd719fd24ad6de47bc239da093262fe"))
+    write_fixture(directory / "synthetic-candidate.zip", data=candidate)
 
 
 def verify_repair(original, repaired):

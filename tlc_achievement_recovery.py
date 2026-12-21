@@ -266,6 +266,7 @@ class Save:
         return es
 
     def counter(self, label):
+        # The quest has its own count. Changing the global statistic alone failed in play.
         name, seq, h, threshold = COUNTERS[label]
         q = self.quest(name)
         es = self.complete_quest(q)
@@ -287,6 +288,7 @@ class Save:
         self.change(old, stat, f"stat {h} -> {threshold - 1}")
 
     def replay_actions(self, name, first_action=2):
+        # Keep the recorded defeat. Reopen the follow-up actions so the game can replay them.
         q = self.quest(name)
         es = self.complete_quest(q)
         require(q["m_isSilent"] and all(e["m_currentState"] == "Ended" for e in es),
@@ -365,6 +367,7 @@ class Save:
         self.change(old, e, f"respawn {scene}")
 
     def potion(self):
+        # Restore every purchase together so the player progression, inventory and shop agree.
         u = self.player["m_playerUpgradeProgressionData"]
         require(u["m_potionEffectUpgrades"] == 3, "Potion efficiency is not already maxed")
         inv = self.player["m_playerInventoryProgressionData"]
@@ -393,6 +396,8 @@ class Save:
         self.change(old, vendor, "restore three Mage stock items")
 
     def honorable(self):
+        # Respawning alone duplicated insignias. The tested copy coordinates the quest stage,
+        # the two encounters and the recorded insignias.
         q = self.quest(LW)
         es = self.complete_quest(q)
         byid = {e["m_saveID"]: e for e in es}

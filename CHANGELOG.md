@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Added English, Italian, French, German and Spanish to the web interface, with a language preference stored in the browser.
+- Added a context-specific in-game checklist in the web repair workflow, including installation and restoration steps after preview. The desktop report lists the matching steps after creating a test ZIP.
+- The Analyze view recommends normal gameplay first for Warrior Within and identifies Shahbaz' Spirit when the save records the corresponding pending condition.
+
+- Added a diagnostic catalog with 29 base-game Steam achievements and all 17 Ubisoft Connect Core challenges in the public index. Core requirements appear in all five browser languages. Historical successes and failures are recorded by objective. Analyze shows selected quest observations separately from platform outcomes. The source checkout includes a Python catalog validator and report.
+
+- Documented the tested save format and the recovery investigation in English and Italian, with a worked counter example, a timeline of successful and failed attempts, and a contributor workflow.
+
+- Open the active snapshot automatically and select individual verified repairs in Analyze after checking the corresponding platform award. Add a read-only research group for the 11 Mask of Darkness achievements.
+- Allow isolated, unverified test ZIPs for the 23 Steam base achievements outside the six established ZIP procedures. Show the planned changes, offer alternative methods when the records match, and export a minimal result report. DLC remains read-only.
+- Include the [portable browser app](offline/TLC-Recovery.html) in the repository. Players can use it offline. Site deployment now requires a separate manual action.
+
 ## v0.2.0
 
 - Added the React and TypeScript web app with read-only analysis and semantic comparison, plus repair preview and verified ZIP download. A Web Worker processes selected files locally.

@@ -8,7 +8,11 @@
 
 Du hast ein Ziel in The Lost Crown erreicht, aber der Steam-Erfolg oder die Ubisoft-Connect-Herausforderung bleibt gesperrt? Prüfe zuerst, ob dein eigener Spielstand den erforderlichen Fortschritt enthält.
 
-In unserem Durchlauf haben wir dieselbe Steam-Version auf einem PC und einem Handheld gespielt und den Spielstand über Ubisofts spielinterne Cloud übertragen. Mit einer vorübergehenden Kopie des Spielstands konnten wir das Spiel die fehlenden Auszeichnungen erneut auslösen lassen und anschließend das Original wiederherstellen. So haben wir **sieben Erfolge und zwei Core-Herausforderungen von Ubisoft Connect** erhalten. Welche Rolle die Cloud-Übertragung spielte, bleibt offen.
+Das Projekt entstand, als ich ChatGPT um Hilfe bei Erfolgen bat, die in meinem Spielstand gesperrt blieben. Mit seiner Hilfe untersuchte ich den Spielstand, erprobte die Schritte im Spiel und veröffentlichte das Werkzeug für andere Spieler.
+
+In unserem Durchlauf haben wir dieselbe Steam-Version auf einem PC und einem Handheld gespielt und den Spielstand über Ubisofts spielinterne Cloud übertragen. Wir konnten **sieben Erfolge und zwei Core-Herausforderungen von Ubisoft Connect** nachholen. Für Warrior Within setzten wir die fehlende Athra-Fähigkeit im ursprünglichen Spielstand ein. Für die anderen acht Ziele lösten wir die Ereignisse in einer vorübergehenden Kopie erneut aus und stellten danach das Original wieder her. Welche Rolle die Cloud-Übertragung spielte, bleibt offen.
+
+Im Spiel konnte ich nur die hier aufgeführten Fälle nachstellen und überprüfen. Bei einem anderen Erfolg oder einer anderen Core-Herausforderung helfen die [Diagnoseschritte für weitere Ziele](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) auf Englisch.
 
 | Erfolg | Im Spiel erprobtes Vorgehen |
 |---|---|
@@ -26,6 +30,8 @@ In unserem Durchlauf haben wir dieselbe Steam-Version auf einem PC und einem Han
 | Mixologist | Die drei bereits gekauften Verbesserungen der Trankwirkung zurückgeben und erneut kaufen. |
 
 Die Verfahren wurden in einem PC-Durchlauf manuell erprobt. Die Ausgabe des ursprünglichen Python-Skripts wurde mit den manuell bearbeiteten und im Spiel erfolgreichen Dateien verglichen. Die automatisierten Tests verwenden synthetische Spielstände. Die Kompatibilität hängt von der Spielversion und dem Aufbau des Spielstands ab. Brich ab, wenn das Programm eine Reparatur ablehnt.
+
+Der schreibgeschützte Katalog enthält die 17 öffentlich gelisteten Core-Herausforderungen. Prüfe ihren Fortschritt in Ubisoft Connect. Die beiden Verfahren oben wurden im Spiel erprobt. [Core-Abdeckung auf Englisch](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Spielstand finden und sichern
 
@@ -52,9 +58,19 @@ Nutze unter Windows die ZIP-Funktion des Explorers, PowerShell 7 oder 7-Zip. `Co
 
 `lastSavedFolder.txt` verweist auf den Snapshot, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus. Verwende für den Test nur ein Gerät und lade den Testspielstand nicht in die Cloud hoch. Bewahre das Backup separat auf, falls OneDrive oder eine andere Synchronisierung dazwischenfunkt. Für die spätere Prüfung der Auszeichnungen bleiben Steam und Ubisoft Connect angemeldet.
 
-## 2. Spielstand prüfen
+## 2. Spielstand prüfen und einen Offline-Test vorbereiten
 
-In der [Web-App](https://maestromephisto.github.io/tlc-achievement-recovery/) kannst du Spielstände prüfen, Snapshots vergleichen und ein separates Test-ZIP vorbereiten. Die Dateien werden lokal im Browser verarbeitet.
+Die Website ist offline. Öffne [TLC-Recovery.html](../offline/TLC-Recovery.html) auf GitHub, klicke auf **Download raw file** (↓) und öffne die heruntergeladene Datei im Browser. Hast du das Repository bereits entpackt, öffne `offline/TLC-Recovery.html`. Die ZIP-Datei wird lokal verarbeitet.
+
+1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle unter **Prüfen** das Steam-Hauptspiel und suche den Erfolg. Prüfe ihn in Steam und wähle **Noch gesperrt**, falls du das Ziel bereits erreicht hast.
+2. Wähle eine erprobte Reparatur oder einen einzelnen experimentellen Versuch. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen und wähle **Test-ZIP herunterladen**.
+3. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
+
+Bei passenden Daten deckt der Browser alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in einem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell und nur im Browser verfügbar. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
+
+Probiere bei **Time Served** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
+
+Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstellung folgen nach Tests im Spiel. Der Katalog führt die DLC-Erfolge für Untersuchungen in schreibgeschützter Form auf.
 
 In der [grafischen Oberfläche](../README.md#graphical-interface) öffnest du `tlc_recovery_gui.py`, wählst das ZIP und klickst auf **Inspect save**. Für ein Testarchiv wählst du die benötigten Reparaturen aus, bestätigst die bereits erreichten Ziele und klickst auf **Create test ZIP**. Die folgenden Beispiele verwenden die Kommandozeile.
 
@@ -157,6 +173,8 @@ Das bloße Wiederherstellen der Krieger brachte in unserem Versuch doppelte Abze
 Stelle das Original sofort wieder her, wenn das Spiel den Testslot nicht lädt oder die Auszeichnung ausbleibt.
 
 ## 5. Technische Details
+
+Der Bericht erklärt den Aufbau der Spielstände und die Versuche, auf denen die Reparaturen beruhen. [Untersuchung auf Englisch](../docs/SAVE_INVESTIGATION.md)
 
 Die aktive `.AlkSave`-Datei im erprobten Format besteht aus einem 1.074 Byte langen Header, gefolgt von einem GZIP-Datenstrom. Nach dem Entpacken stehen vor dem JSON 21 Byte. Die Little-Endian-Längen bei Offset 1.058 und 1.066 (je 64 Bit) sowie bei Offset 17 in den entpackten Daten (32 Bit) werden nach der Bearbeitung aktualisiert. GZIP berechnet CRC und Länge im Trailer neu.
 

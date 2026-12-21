@@ -1,0 +1,69 @@
+# Diagnostic catalog
+
+Open a slot ZIP to analyze its active snapshot. In **Analyze**, filter the catalog by Steam base game, *Mask of Darkness*, or Ubisoft Connect Core. The catalog lists 29 Steam base-game achievements, 11 DLC achievements, and 17 Core challenges. The view and labels are available in the five browser interface languages. Historical notes are shown in English. [Steam DLC catalogue](https://truesteamachievements.com/game/Prince-of-Persia-The-Lost-Crown/dlc)
+
+Each row separates save progress, diagnostic coverage and the platform status you choose. Check the award on its platform and mark it **Still locked** in the active snapshot. Choose an established repair or one experimental method and review it in **Repair**. Confirm that you earned the objective, have a backup and understand the risk before downloading the modified test ZIP. The app keeps platform declarations in memory for the current ZIP.
+
+From a source checkout, `python tlc_objective_catalog.py` validates the same catalog and lists its coverage. The adapter uses the Python standard library and reads just the local catalog. Save observations are available in the web interface.
+
+## Coverage
+
+| Category | Supported | Experimental | Unknown |
+| --- | --- | --- | --- |
+| Steam base game | 7, including normal play for Warrior Within | 22 | 0 |
+| Steam DLC | 0 | 6 | 5 |
+| Ubisoft Connect Core | 2 | 0 | 15 |
+
+An experimental mapping identifies candidate records for investigation. The player verifies the award independently on the relevant platform. The Core group also covers Wak Wak Tisane, which requires the DLC.
+
+### Test ZIPs from one save
+
+Six base achievements have an established ZIP procedure. The remaining 23 have **browser-only experimental edits**, including alternatives for **Warrior Within** if normal use of the missing surge fails. The following methods are available on matching completed records. Record matching does not prove that the game will replay an action. [Steam achievement requirements](https://steamcommunity.com/achievements/2751000)
+
+| Objectives | Independent experiments |
+|---|---|
+| Time Served, The Forest Trespasser, Snake in the Sand, The Storm Master, Fists & Arrows, The White Lion, King of Kings, The End of Time | Replay the award alone or include the subsequent actions in the boss sequence. Both preserve the recorded defeat. The broader variant can also repeat scripted changes to the level. |
+| A Warrior’s End, The True Moon, Written in the Sand | Replay the proposed award step alone or include the immediate follow-up steps. Preserve the general’s defeat, final conversation or fresco milestone and nested quest branches. |
+| Deadly Trap, Natural Resources | Reset the quest count to four and repeat a qualifying action. A separate variant also sets the proposed global statistic to four if unique and at least five. A third option replays the saved statistics action without requiring another pickup or kill. |
+| Betrayal, Blessing of Shamshir, Charitable Soul, Elixir of Gods, Glory of Faravahar, Tools of a Prophet, Tree of Life | Replay the statistics or achievement action, or reopen the conditions for the game to check. Inventory and purchases are preserved. Some conditions may require a new event that is no longer available. |
+| Cyra’s Last Hope, Spectre of the Seas | Replay the proposed action or reopen the visit and return to the location. The secret place quest is a particularly uncertain match for the herbalist’s camp. |
+| Warrior Within | Replay the statistics action or reopen only Shahbaz’ Spirit and use it in combat. The other nine uses stay recorded. |
+
+If the prerequisite is complete but the follow-up stalled, the app can retry the action alone. For a pending condition it can reload a waiting check while preserving its count. A missing, ambiguous or incompatible quest can prevent a trial. Always begin each variant from the same backed-up ZIP. The optional JSON result contains just `objectiveId`, `method` and `outcome`. Share it manually. Restore the original after every test.
+
+### Mask of Darkness
+
+The author has yet to play the DLC. The six exploratory profiles show steps from the candidate quests when present. Completion of a DLC objective stays undetermined pending observation in-game. Start with *Total Recall* and compare two snapshots of the same slot taken immediately before and after collecting one memory fragment. Record the platform outcome separately. DLC repair procedures will follow game testing of reproducible cases.
+
+### Ubisoft Connect Core
+
+Core challenges have independent objectives and progress in Ubisoft Connect. For example, Lord of Wisdom calls for twenty amulets, while the Steam achievement Tools of a Prophet is about collecting all the base-game amulets. Record their outcomes separately, even if they involve the same game action. Compare the public index with the **Core** tab for your copy and account. [Core challenge index on Exophase](https://www.exophase.com/game/prince-of-persia-the-lost-crown-uplay/challenges/) · [Ubisoft Connect challenge help](https://www.ubisoft.com/en-us/help/article/000071610) · [Steam achievement list](https://steamcommunity.com/achievements/2751000)
+
+The catalog displays the requirements in the five browser languages. The two verified repairs belong to **The Silver Claw** and **Mixologist**. Each of the remaining 15 is listed as **Unknown**, with its requirement and the read-only comparison workflow. Their presence records catalogue coverage. Successful recovery still needs evidence for the specific challenge.
+
+| Challenge | Useful next observation |
+| --- | --- |
+| Wrathful Challenge | Compare the save immediately before and after defeating one Wrath and record the Core counter at each point. |
+| No Strings Attached | Repeat the same observation around one Puppet Soldier defeat, using a separate report from Wrathful. |
+| Student No More | Compare a save immediately before and after a victory over the Master. Identify the specific encounter before proposing a mapping. |
+| Boost for Good Measure | Observe the save around the acquisition of a temporary boost. A field for permanent health progression answers a different question. |
+
+## Data contract
+
+- `web/src/objectives.json` defines scope, objectives and evidence using schema version 1. Its objective IDs are stable. A `repairId` points to one of the eight registered repairs. The loader validates this set against the registered repairs in Python and TypeScript.
+- `web/src/observations.ts` resolves candidate quest GUIDs exactly, identifies elements by save ID and looks up the two candidate statistics by signed ID. The Warrior Within profile uses the existing internal quest name and the prefix of its Athra conditions. Missing, ambiguous and unreadable records produce an unknown observation with a reason. `web/src/recovery-suggestions.ts` uses observations from the active snapshot to propose a method and list relevant steps. The proposal remains separate from the repair engine.
+- `web/src/trials.ts` resolves a base-game GUID, unique step IDs, expected sequence and action fields, then builds independent sets of edits. `web/src/worker-api.ts` returns the available methods on the active snapshot. Preview and download resolve the method again from the original ZIP and reject a trial combined with a standard repair. Technical details show each edited field. The eight established repairs keep their existing IDs and guards.
+- Each historical observation has an evidence ID, trial ID, objective ID, source type and outcome. The trial ID groups outcomes from the same combined attempt. A structural ZIP check uses the outcome `not-tested-in-game`. Historical successes and failures can coexist for the same objective.
+- The evidence summaries come from a single playthrough and a separate structural ZIP check. The source archives and derived private dataset stay outside distribution. The observed records describe the selected snapshot. Platform status is supplied by the player and starts as unknown.
+
+## Evidence still needed
+
+| Candidate | Next verification |
+| --- | --- |
+| Time Served | Reproduce the missing award and check the platform result after loading. The mapped quest is the death manager. Jailer Escape Management describes another event. |
+| Deadly Trap | Compare snapshots around one qualifying kill to verify the statistic mapping. |
+| The True Moon | Compare the state before and after the final conversation to verify which steps handle the award. |
+| Tools of a Prophet | Verify the Scholar collection check against the last base amulet. The similar MindBling record belongs to the DLC. |
+| The End of Time | Check the result of replaying the Vahram God Death award step on a player’s locked account. |
+
+The [investigation guide](INVESTIGATING_OTHER_OBJECTIVES.md) explains how to report another case.

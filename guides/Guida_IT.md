@@ -6,11 +6,15 @@
 
 ## Il problema e la soluzione
 
+Il progetto è nato quando ho chiesto aiuto a ChatGPT per gli achievement che restavano bloccati nella mia partita. Con il suo aiuto ho analizzato il salvataggio, poi ho provato i passaggi nel gioco e ho pubblicato lo strumento perché altri potessero usarli con i propri salvataggi.
+
 Avevamo completato numerosi obiettivi ma Steam e Ubisoft Connect li mostravano ancora bloccati, in alcuni casi con contatori a zero. La partita veniva trasferita fra PC e console portatile usando il cloud interno Ubisoft. Non abbiamo dimostrato che fosse questa la causa del bug.
 
-Analizzando il salvataggio abbiamo scoperto che il gioco aveva conservato quasi tutti i progressi. Ripristinando temporaneamente gli eventi corrispondenti e lasciando che fosse il gioco a comunicare nuovamente gli achievement, siamo riusciti a recuperare **sette achievement e due sfide Core di Ubisoft Connect**.
+Analizzando il salvataggio abbiamo scoperto che il gioco aveva conservato quasi tutti i progressi. Abbiamo recuperato **sette achievement e due sfide Core di Ubisoft Connect**. Per Spirito guerriero è bastato usare l’Onda di Athra mancante sul salvataggio originale. Per gli altri otto obiettivi abbiamo fatto ripartire gli eventi nel gioco da una copia temporanea, poi abbiamo ripristinato l’originale.
 
 Il metodo è destinato soltanto a obiettivi già conseguiti. Non richiede una nuova partita, ma alcune riparazioni prevedono di ripetere una singola azione o un combattimento.
+
+In gioco ho verificato solo gli obiettivi della tabella. La versione per browser include anche [prove sperimentali per il gioco base](#altri-obiettivi-bloccati).
 
 | Achievement | Metodo verificato |
 |---|---|
@@ -30,6 +34,8 @@ Le seguenti sono invece sfide Core di Ubisoft, non trofei Steam:
 | Mixologist | Riacquistare tutti e tre i potenziamenti dell'efficacia delle pozioni. |
 
 **Limiti.** Il metodo è stato provato manualmente in una partita su PC. L'output dello script originale è stato confrontato con i file modificati manualmente con successo. La release include test automatici su dati sintetici. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se lo script rifiuta una riparazione, tieni lo slot originale.
+
+Il catalogo in sola lettura include le 17 sfide Core dell’indice pubblico. Verifica gli esiti in Ubisoft Connect. Le due procedure sopra sono quelle provate in gioco. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Backup del salvataggio
 
@@ -55,9 +61,17 @@ Il file `lastSavedFolder.txt` identifica lo snapshot in uso. Non modificare la s
 
 Durante i test utilizza un solo dispositivo. Non sostituire il backup cloud con la copia sperimentale; lascia però Steam e Ubisoft Connect connessi per registrare i trofei.
 
-## 2. Diagnosi senza modificare nulla
+## 2. Analizzare lo slot e preparare una prova offline
 
-Apri l'[interfaccia web](https://maestromephisto.github.io/tlc-achievement-recovery/). Seleziona lo ZIP in **Analyze** e usa lo snapshot attivo per esaminare la partita corrente. Con **Compare** puoi confrontare due ZIP o due snapshot. **Repair** usa lo snapshot attivo, mostra un'anteprima e scarica uno ZIP di prova separato. Tutto il trattamento dei file avviene nel browser. Segui le istruzioni per il backup e il ripristino.
+Il sito è offline. Apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser. Se hai già estratto il repository, fai doppio clic su `offline/TLC-Recovery.html`. Il programma elabora lo ZIP sul tuo dispositivo.
+
+1. Apri lo ZIP di uno slot. In **Analizza**, scegli il gioco base Steam e cerca l’achievement. Controlla su Steam che sia ancora bloccato e seleziona **Ancora bloccato**.
+2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.
+3. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
+
+Sono coperti tutti i 29 achievement base, quando lo slot contiene i dati necessari. In una partita 6 procedure con ZIP hanno funzionato. Le varianti per gli altri 23 sono sperimentali e disponibili solo nel browser. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
+
+Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
 
 Se preferisci l'[interfaccia desktop](../README.md#graphical-interface), avvia `tlc_recovery_gui.py`, scegli lo ZIP sorgente e fai clic su **Inspect save**. Per preparare lo ZIP di prova, seleziona le riparazioni necessarie, conferma di aver già conseguito gli obiettivi e fai clic su **Create test ZIP**. I passaggi qui sotto usano la riga di comando.
 
@@ -144,7 +158,27 @@ Uccidere nuovamente due guerrieri sulla missione già conclusa non era bastato; 
 
 Gli obiettivi già registrati dagli account non dovrebbero essere revocati ripristinando un salvataggio più vecchio. Se non hai fatto progressi che vuoi conservare durante i test, la scelta più prudente è tornare proprio al backup iniziale, mai modificato.
 
+## Altri obiettivi bloccati
+
+**Basta lo ZIP di uno slot.** In **Analizza** segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
+
+- Per **Time Served**, prova prima a rieseguire solo il passaggio del premio. Se non basta, prova a rieseguire anche i passaggi successivi. La sconfitta del Carceriere resta registrata in entrambe le copie.
+- Per **Deadly Trap** puoi riportare a 4 la condizione e la possibile statistica globale, oppure solo la condizione. Lancia un nemico sugli spuntoni per ucciderlo. La terza variante prova a ripetere l’evento già registrato al caricamento.
+- Per **Tools of a Prophet** puoi rieseguire il passaggio della statistica o riaprire il controllo della collezione. Il collegamento con gli amuleti va verificato in partita.
+
+Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo il paragrafo 4. Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nella schermata dell’anteprima puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
+
+### Controlli utili
+
+1. **Controlla entrambe le piattaforme.** Se Ubisoft Connect mostra l’achievement come già sbloccato e Steam lo mostra ancora bloccato, riavvia il gioco online con gli account collegati che usi di solito. Le sfide Core si controllano nella scheda Core di Ubisoft Connect.
+2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Tieni la copia di prova fuori dal cloud e ripristina lo slot attuale dopo la verifica.
+3. **Confronta le istantanee.** Se puoi, usa Confronta con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
+
+Puoi aprire una segnalazione con il nome esatto dell’obiettivo, la piattaforma, la versione del gioco, l’azione eseguita e lo stato visto su ciascuna piattaforma. Tieni privati ZIP, salvataggi e identificativi account. [GitHub Issues](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues) · [Elenco dei casi segnalati, in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#cases-to-investigate)
+
 ## 5. Perché funziona (aspetti tecnici)
+
+Nella guida tecnica puoi seguire l’esempio dei cristalli dal salvataggio alla prova in gioco, vedere quali tentativi sono falliti e capire come aggiungere una diagnosi. [Cosa abbiamo scoperto nei salvataggi](../docs/INDAGINE_SALVATAGGI.md)
 
 Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058, 1.066 e 17 (quest'ultimo nei dati decompressi).
 

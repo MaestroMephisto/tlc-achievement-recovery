@@ -1,5 +1,7 @@
 # Technical documentation
 
+For the investigation that led to the current repairs, see the worked example and evidence timeline. [English](SAVE_INVESTIGATION.md) · [Italiano](INDAGINE_SALVATAGGI.md)
+
 ## Components
 
 The Python CLI is the reference for validated repairs. The desktop Tkinter application calls the same Python functions. The static React interface sends user-selected `File` objects and operation parameters to a dedicated TypeScript Web Worker. It receives limited evidence, comparison rows, or a separately generated ZIP `Blob`. The interface uses an in-memory object URL for local downloads and has no backend, account integration, persistent save storage or upload path.
@@ -8,9 +10,12 @@ The Vite build bundles React and the native-stream distribution of zip.js 2.27.0
 
 - `web/src/save-archive.ts` reads the container, validates paths and sizes, selects snapshots, and generates a new verified ZIP.
 - `web/src/save-json.ts` parses strict JSON with source ranges, preserves large integers and floating-point tokens, and rewrites only targeted records.
-- `web/src/recovery.ts` mirrors the Python repair rules. Unlike the CLI, the browser accepts An Honorable End only as the sole selected repair, with a separate confirmation. `web/src/catalog.ts` supplies user-facing names, effects and follow-up actions.
+- `web/src/recovery.ts` mirrors the Python repair rules. Unlike the CLI, the browser accepts An Honorable End only as the sole selected repair, with a separate confirmation. The UI identifies objectives by stable repair ID and renders the translated effects, prerequisites and follow-up steps from `web/src/locales/`. The save worker returns structured progress for Analyze. Technical errors and comparison record labels remain in English. The browser persists only the selected language in local storage.
 - `web/src/compare.ts` matches meaningful records by persistent identity and returns selected fields and warnings.
+- `web/src/objectives.json` is the versioned coverage catalog. `web/src/observations.ts` projects selected quest states and candidate statistics. The Python catalog adapter validates and reports the same data. `web/src/recovery-suggestions.ts` uses the observed records to identify candidate conditions and suggest a first trial from the active snapshot. `web/src/objective-selection.ts` combines active-snapshot results, the player's platform declaration and legacy eligibility to gate the verified repairs. The [catalog contract](DIAGNOSTIC_CATALOG.md) describes the profiles and evidence.
 - `web/src/worker-api.ts` connects the operations to the worker. React renders the results and handles file selection and download.
+- `web/src/trials.ts` builds experimental edits for 23 base achievements. Each method targets a single quest and optionally one candidate statistic. The active ZIP is read again for preview and download. The trial runs alone and requires its own confirmation. No experimental method is added to Python or to the tested repair registry.
+- `npm run portable` builds `dist/TLC-Recovery.html` at the repository root. The standalone file embeds the script, stylesheet and license notices and pins the inline script and style with CSP hashes. Local file origins can prevent a worker from reading selected files, so `portable-client.ts` runs the same jobs directly in the page. Large files can pause the interface. The hosted build keeps using the worker.
 
 ## Archive and save validation
 
@@ -50,4 +55,4 @@ The local real dataset contains 16 ZIPs and 18 snapshot records with an integrit
 
 ## GitHub Pages
 
-The Vite base path is `/tlc-achievement-recovery/`. [TLC Achievement Recovery on GitHub Pages](https://maestromephisto.github.io/tlc-achievement-recovery/) uses GitHub Actions as its publishing source. On a push to `main`, deployment waits for the Python matrix and the web job, including the browser tests. The uploaded Pages artifact is restricted to `web/dist` and checked against a static asset allowlist. Private regression data and backups stay outside the published repository and all downloads.
+The website is offline. Pushes and pull requests run the tests only. The Pages upload and deployment steps require a manual run of the Tests workflow on `main` with `publish_pages` selected and Pages enabled. The site build uses the base path `/tlc-achievement-recovery/`. The standalone [offline file](../offline/TLC-Recovery.html) works independently of Pages. To refresh the checked-in copy after testing, run `node scripts/portable.mjs ../offline/TLC-Recovery.html` from `web/`. Private regression data and backups stay outside the repository and all downloads.

@@ -31,7 +31,52 @@ REPAIR_LABELS = {
     "mixologist": "Mixologist (Ubisoft Core)",
     "honorable-end": "An Honorable End",
 }
+IN_GAME_STEPS = {
+    'air-dancer':
+        'Launch a weak enemy into the air and finish it with an aerial combo. Repeat with another enemy '
+        'if the achievement stays locked.',
+    'shock-trooper':
+        'Parry a yellow-flashing attack and make sure the follow-up opportunity attack kills the enemy.',
+    'crystals':
+        'Collect at least one Time Crystal. If the achievement stays locked, collect a few more to give '
+        'the game another chance to register it.',
+    'maneater':
+        'Let the test save finish loading, then check for the award. Loading was enough in the verified '
+        'test. The Manticore stays defeated.',
+    'parallel-universe':
+        'Let the test save finish loading, then check for the award. Loading was enough in the verified '
+        'test. Alternate Sargon stays defeated.',
+    'silver-claw':
+        'Use the Catacombs fast travel point in the Depths. Head right, then up into the short corridor '
+        'to the giant crab. Break its armored claw with an Athra Surge and defeat it. Check the Core '
+        'challenge in Ubisoft Connect.',
+    'mixologist':
+        'Visit the Mage in the Haven and buy all three potion-efficiency upgrades again. Look for '
+        'efficiency in the shop menu. Check the Core challenge in Ubisoft Connect.',
+    'honorable-end':
+        'Check the award after loading. If it stays locked, defeat one restored warrior in the Tower of '
+        'Silence or the Depths. The Tower of Silence was used in the successful test. Restore your '
+        'original immediately after the check.',
+}
 ZIP_TYPES = [("ZIP archive", "*.zip"), ("All files", "*")]
+
+
+def format_test_instructions(fixes):
+    steps = [
+        "What to do in the game",
+        "",
+        "1. Close the game. Extract the test ZIP separately. Move the current slot somewhere safe "
+        "and put the complete test slot folder in Saves. Keep the test copy out of cloud saves.",
+        "2. Start the game, load the test slot and follow the steps below.",
+    ]
+    for fix in fixes:
+        steps.extend(("", REPAIR_LABELS[fix], IN_GAME_STEPS[fix]))
+    steps.extend((
+        "",
+        "3. Check Steam or Ubisoft Connect. Close the game and restore the original backed-up "
+        "slot, even if the award is still locked.",
+    ))
+    return "\n".join(steps)
 
 
 class RecoveryApp:
@@ -59,7 +104,8 @@ class RecoveryApp:
 
         ttk.Label(
             form,
-            text="Use a ZIP of one backed-up save slot. Restore your original slot after the in-game check.",
+            text=("Use a ZIP of one backed-up save slot. Repairs cover the objectives listed below. "
+                  "Restore your original slot after the in-game check."),
             wraplength=670,
         ).grid(row=0, column=0, sticky="w", pady=(0, 12))
 
@@ -157,27 +203,31 @@ class RecoveryApp:
 
     def start_inspect(self):
         task = partial(recovery.inspect_archive, Path(self.source.get()))
-        self.start(task, "Inspecting save…", "Inspection complete.")
+        self.start(
+            task, "Inspecting save…", "Inspection complete.",
+            "Warrior Within: use the original save. If Focus Anti Air is still open, equip Shahbaz' Spirit "
+            "at a Wak-Wak tree and use it in the game. If the missing surge is unclear, try all ten base-game surges.",
+        )
 
     def start_repair(self):
         fixes = [fix for fix, selected in self.fixes.items() if selected.get()]
         task = partial(recovery.repair_archive, Path(self.source.get()), Path(self.destination.get()),
                        fixes, confirm_earned=self.confirmed.get())
-        self.start(task, "Verifying test ZIP…", "Test ZIP ready.")
+        self.start(task, "Verifying test ZIP…", "Test ZIP ready.", format_test_instructions(fixes))
 
-    def start(self, operation, progress, success):
+    def start(self, operation, progress, success, instructions):
         if self.task is not None:
             return
         self.status.set(progress)
         self.show_report("")
         for widget in self.inputs:
             widget.state(["disabled"])
-        self.task = self.executor.submit(self.collect_report, operation)
+        self.task = self.executor.submit(self.collect_report, operation, instructions)
         self.refresh()
         self.window.after(50, self.finish, success)
 
     @staticmethod
-    def collect_report(operation):
+    def collect_report(operation, instructions=""):
         lines = []
         failure = None
         try:
@@ -189,6 +239,8 @@ class RecoveryApp:
             traceback.print_exc()
             lines.append("The operation ended unexpectedly. Check the source and destination before retrying.")
             failure = "Unexpected error."
+        if not failure and instructions:
+            lines = [instructions, "", "Technical report", "", *lines]
         return "\n".join(lines), failure
 
     def finish(self, success):
@@ -207,6 +259,7 @@ class RecoveryApp:
         self.report.configure(state="normal")
         self.report.delete("1.0", "end")
         self.report.insert("1.0", text)
+        self.report.see("1.0")
         self.report.configure(state="disabled")
 
     def close(self):

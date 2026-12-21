@@ -1,5 +1,5 @@
 import { REPAIRS } from "./catalog";
-import type { FixId, Objective } from "./protocol";
+import type { FixId, Objective, Progress } from "./protocol";
 import { addInteger, array, check, isRecord, numeric, record, records, SaveDocument, SaveFloat } from "./save-json";
 import type { SaveObject, SaveValue } from "./save-json";
 
@@ -36,7 +36,7 @@ function one(items: SaveObject[], matches: (item: SaveObject) => boolean, label:
     return found[0];
 }
 
-function setState(element: SaveObject, state: string, wait = false, log = "NotStarted", count = 0) {
+export function setState(element: SaveObject, state: string, wait = false, log = "NotStarted", count = 0) {
     const fields = {
         m_currentState: state, m_waitForCondition: wait, m_logInfoState: log, m_currentCount: count,
     };
@@ -44,7 +44,7 @@ function setState(element: SaveObject, state: string, wait = false, log = "NotSt
     Object.assign(element, fields);
 }
 
-function elementMap(quest: SaveObject) {
+export function elementMap(quest: SaveObject) {
     const byId = new Map<number, SaveObject>();
     for (const element of records(quest.m_questElementsFlatList, "quest elements")) {
         const id = element.m_saveID;
@@ -79,8 +79,8 @@ function deathSequence(elements: SaveObject[]) {
 export class RecoveryModel {
     readonly document: SaveDocument;
     private readonly levels: SaveObject[];
-    private readonly quests: SaveObject[];
-    private readonly statistics: SaveObject[];
+    readonly quests: SaveObject[];
+    readonly statistics: SaveObject[];
     private readonly player: SaveObject;
 
     constructor(text: string) {
@@ -111,6 +111,7 @@ export class RecoveryModel {
     }
 
     private counter(fix: keyof typeof COUNTERS) {
+        // Both counters need to resume one step below the completed threshold.
         const [name, seq, hash, threshold] = COUNTERS[fix];
         const quest = this.quest(name);
         const elements = completeQuest(quest);
@@ -129,6 +130,7 @@ export class RecoveryModel {
     }
 
     private replayActions(name: string, firstAction = 2) {
+        // Preserve the earned defeat and re-expose the first follow-up action to the game.
         const quest = this.quest(name);
         const elements = completeQuest(quest);
         check(endedSilent(quest, elements), "Expected completed silent quest");
@@ -202,6 +204,7 @@ export class RecoveryModel {
     }
 
     private potion() {
+        // The last upgrade alone failed. Keep the three purchases and shop stock consistent.
         const upgrades = this.upgrades();
         check(numeric(upgrades.m_potionEffectUpgrades) === 3, "Potion efficiency is not already maxed");
         const inventory = this.inventory();
@@ -232,6 +235,7 @@ export class RecoveryModel {
     }
 
     private honorable() {
+        // The tested rollback coordinates quest states, restored encounters and insignias.
         const lost = this.quest(LW);
         completeQuest(lost);
         const byId = elementMap(lost);
@@ -280,20 +284,21 @@ export class RecoveryModel {
         }
     }
 
-    evidence(fix: FixId) {
+    progress(fix: FixId): Progress {
         if (fix === "air-dancer" || fix === "shock-trooper" || fix === "crystals") {
             const [name, , hash, threshold] = COUNTERS[fix];
             const elements = elementMap(this.quest(name));
             const root = elements.get(0);
             const condition = elements.get(1);
-            return "Stat " + format(this.stat(hash).m_value) + "/" + threshold
-                + ", quest " + format(root?.m_currentState)
-                + ", condition " + format(condition?.m_currentState)
-                + ", condition count " + format(condition?.m_currentCount);
+            return {
+                kind: "counter", stat: format(this.stat(hash).m_value), target: threshold,
+                quest: format(root?.m_currentState), condition: format(condition?.m_currentState),
+                count: format(condition?.m_currentCount),
+            };
         }
-        if (fix === "mixologist") return "Potion efficiency " + format(this.upgrades().m_potionEffectUpgrades) + "/3";
+        if (fix === "mixologist") return { kind: "potion", efficiency: format(this.upgrades().m_potionEffectUpgrades) };
         const name = fix === "honorable-end" ? LW : fix === "silver-claw" ? CRAB : BOSSES[fix];
-        return "Quest " + format(elementMap(this.quest(name)).get(0)?.m_currentState);
+        return { kind: "quest", state: format(elementMap(this.quest(name)).get(0)?.m_currentState) };
     }
 
     athra() {
@@ -305,7 +310,7 @@ export class RecoveryModel {
 }
 
 function format(value: SaveValue | undefined) {
-    if (value === undefined || value === null) return "not recorded";
+    if (value === undefined || value === null) return undefined;
     if (typeof value === "object") return String(numeric(value));
     return String(value);
 }
@@ -313,26 +318,23 @@ function format(value: SaveValue | undefined) {
 export function diagnostic(text: string): Objective[] {
     const model = new RecoveryModel(text);
     const objectives: Objective[] = REPAIRS.map(option => {
-        let evidence = "Record unavailable";
+        let progress: Progress | undefined;
         try {
-            evidence = model.evidence(option.id);
+            progress = model.progress(option.id);
         } catch { /* The repair guard supplies the reason when the record is unavailable. */ }
         try {
             new RecoveryModel(text).repair(option.id);
-            return { ...option, evidence, eligible: true };
+            return { ...option, progress, eligible: true };
         } catch (error) {
-            return { ...option, evidence, eligible: false, reason: errorMessage(error) };
+            return { ...option, progress, eligible: false, reason: errorMessage(error) };
         }
     });
     const warrior: Objective = {
         id: "warrior-within", title: "Warrior Within", category: "Achievement",
-        evidence: "Athra conditions unavailable", eligible: null,
-        action: "Use the Athra Surges that are still open. Focus Anti Air corresponds to Shahbaz' Spirit.",
+        eligible: null,
     };
     try {
-        const missing = model.athra();
-        warrior.evidence = missing.length ? "Open Athra conditions: " + missing.join(", ")
-            : "No open Athra conditions found";
+        warrior.progress = { kind: "athra", pending: model.athra() };
     } catch (error) {
         warrior.reason = errorMessage(error);
     }

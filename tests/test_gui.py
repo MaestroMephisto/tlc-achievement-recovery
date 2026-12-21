@@ -57,7 +57,9 @@ class RecoveryAppTests(unittest.TestCase):
 
         self.app.inspect_button.invoke()
         self.assertTrue(self.app.inspect_button.instate(["disabled"]))
-        self.assertIn("Focus Synthetic", self.wait_for_report())
+        report = self.wait_for_report()
+        self.assertIn("Focus Synthetic", report)
+        self.assertIn("Shahbaz' Spirit", report)
         self.assertFalse(destination.exists())
 
         self.app.fixes["air-dancer"].set(True)
@@ -68,7 +70,12 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertTrue(self.app.repair_button.instate(["disabled"]))
         self.app.confirmed.set(True)
         self.app.repair_button.invoke()
-        self.assertIn("Verified disposable test archive", self.wait_for_report())
+        report = self.wait_for_report()
+        self.assertIn("Verified disposable test archive", report)
+        self.assertIn("aerial combo", report)
+        self.assertIn("yellow-flashing attack", report)
+        self.assertIn("restore the original backed-up slot", report)
+        self.assertNotIn("Visit the Mage", report)
         self.assertEqual(Save(destination).elements("!AirDancer_KillNMEInTheAir")[1]["m_currentCount"], 29)
         self.assertEqual(self.source.read_bytes(), original)
 
@@ -79,7 +86,9 @@ class RecoveryAppTests(unittest.TestCase):
         self.app.confirmed.set(True)
         original = self.source.read_bytes()
         self.app.repair_button.invoke()
-        self.assertIn("refusing to overwrite", self.wait_for_report())
+        report = self.wait_for_report()
+        self.assertIn("refusing to overwrite", report)
+        self.assertNotIn("What to do in the game", report)
         self.assertEqual(self.source.read_bytes(), original)
 
         destination = self.source.with_name("retry.zip")

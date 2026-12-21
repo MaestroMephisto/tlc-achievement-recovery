@@ -4,32 +4,41 @@ Experimental save recovery for already-earned achievements and Ubisoft Connect C
 
 [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
-[GitHub Releases](../../releases) · [Changelog](CHANGELOG.md) · [Technical documentation](docs/TECHNICAL.md)
+**[Get the offline app](offline/TLC-Recovery.html)** · [GitHub Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md) · [Technical documentation](docs/TECHNICAL.md) · [Objective catalog](docs/DIAGNOSTIC_CATALOG.md)
+
+The website is offline. On the [HTML file page](offline/TLC-Recovery.html), click **Download raw file** (↓), then open the downloaded file in your browser. You can also [download the repository ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it and open `offline/TLC-Recovery.html`. Neither option requires installing software.
+
+I started the project after asking ChatGPT for help with achievements that stayed locked in my game. I investigated the save with its help, tested the steps in-game and published the tool so other players could try them with their own saves.
 
 In the original playthrough, manual recovery restored **seven achievements and two Ubisoft Connect Core challenges**. Warrior Within was recovered by using the missing Athra Surge in-game. The other eight procedures are available as repairs. The original Python script's output was compared with the manually successful files. This release's automated tests use synthetic data.
 
 The original playthrough involved cross-device cloud transfers. Their role in the missing awards remains unknown.
+
+The browser version in this checkout can generate test ZIPs for **all 29 base-game Steam achievements** when the active save contains the relevant records. Six have a previously successful ZIP procedure. The other 23 have experimental edits, including an alternative for Warrior Within if normal play fails. The 11 *Mask of Darkness* achievements remain read-only. Of the 17 Ubisoft Connect Core challenges, The Silver Claw and Mixologist have tested repairs. [Methods and limitations](docs/DIAGNOSTIC_CATALOG.md)
+
+The investigation guides explain what the save records, why some attempts failed, and how to add a diagnostic. [Technical investigation in English](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
 
 ## Choose an interface
 
 | Interface | What you can do | What you need |
 |---|---|---|
 | [Download the desktop GUI](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
-| [Open the browser GUI](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect active or historical snapshots, compare saves, and preview repairs before downloading a test ZIP. | A current browser |
+| [Offline browser app](offline/TLC-Recovery.html) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
 
 Both interfaces process the selected save locally. The [command line](#command-line) is also available.
 
 ## Web application
 
-Open [the browser app on GitHub Pages](https://maestromephisto.github.io/tlc-achievement-recovery/).
+Open `offline/TLC-Recovery.html` in a current browser. You can give another player just this file. The language menu offers English, Italian, French, German and Spanish. The experimental methods are available in the browser app. The desktop and command-line versions keep the eight established procedures.
 
 1. Quit the game, back up your entire `Saves` folder, and make a ZIP of one complete slot.
-2. Open **Analyze** to inspect the active or a historical snapshot. Internal progress and platform awards are separate.
-3. Use **Compare** to view progression changes between two snapshots or two ZIPs.
-4. In **Repair**, choose only objectives you already earned, review the changes, and download a separate test ZIP.
-5. Follow the [recovery guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) to load the test slot, verify the award in-game, and restore the original.
+2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Use the group filter to browse Steam base, DLC and Ubisoft Core.
+3. Check each award on its platform and mark it **Still locked** in Analyze. Select an established repair or choose one experimental method. If an event remains open, try completing it normally first. Missing or ambiguous records can prevent an edit.
+4. Review the selected objectives in **Repair**. The app shows the next in-game action for each repair.
+5. Preview the changes, download a separate test ZIP, then follow the on-screen steps to load the test slot, verify the award and restore the original. The [full guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) has more details.
+6. If needed, choose another method from the **original ZIP**. An experiment may repeat other quest events or fail to load. After a trial you can download a small JSON result and [report what happened](docs/INVESTIGATING_OTHER_OBJECTIVES.md). Keep your saves private.
 
-The browser reads your selections locally and a Web Worker processes them in memory. The app does not upload files, log in to any account, or write to the game's save directory. A current browser must support the native GZIP and raw DEFLATE streams. The production preview was tested on Windows in Edge, Playwright Firefox and Playwright WebKit. The same verified PC save layout is supported by Python and TypeScript.
+The browser processes the files locally in memory. The app does not upload files, log in to any account, or write to the game's save directory. A current browser must support the native GZIP and raw DEFLATE streams. The offline app was tested on Windows in Edge, Playwright Firefox and Playwright WebKit. To build it from source, run `npm ci` and `npm run portable` in `web/` with Node.js 24. The output is `dist/TLC-Recovery.html` in the repository root.
 
 ## Graphical interface
 
@@ -41,7 +50,7 @@ py -3 tlc_recovery_gui.py
 
 On Linux or macOS, run `python3 tlc_recovery_gui.py`. To check for Tkinter, use `py -3 -m tkinter` on Windows or `python3 -m tkinter` on Linux or macOS. Some Python distributions package Tkinter separately.
 
-Select your **Source ZIP** and click **Inspect save**. To prepare a test archive, choose the repairs for objectives you already earned, check the confirmation, and click **Create test ZIP**. Read the matching recovery guide for the in-game steps and how to restore the original.
+Select your **Source ZIP** and click **Inspect save**. To prepare a test archive, choose the repairs for objectives you already earned, check the confirmation, and click **Create test ZIP**. The report lists the in-game steps for the selected repairs and explains how to restore the original.
 
 ## Command line
 
@@ -73,6 +82,8 @@ On Linux or macOS, use `python3` in place of `py -3`. See the guides for game sa
 ## Italiano
 
 Strumento sperimentale per recuperare achievement già conseguiti e sfide Core di Ubisoft Connect. Lo script lavora offline su uno ZIP dello slot e produce uno ZIP separato per la prova. Conserva una copia integra di `Saves`, segui la [guida italiana](guides/Guida_IT.md) e ripristina lo slot originale dopo la verifica in gioco. Le modifiche manuali sono state provate in una partita su PC. Il ruolo della sincronizzazione cloud resta da accertare.
+
+Il sito è offline. Apri [TLC-Recovery.html](offline/TLC-Recovery.html) su GitHub e premi **Download raw file** (↓). Apri il file scaricato nel browser, scegli lo ZIP del tuo slot e segna l’obiettivo come **Ancora bloccato**. Se il salvataggio contiene i dati necessari, puoi provare tutti e 29 gli achievement Steam base. Per 6 obiettivi c’è una procedura già riuscita con lo ZIP. Per gli altri 23 ci sono modifiche sperimentali, comprese due alternative per Spirito guerriero se l’uso normale dell’Onda non basta. [Come provare e riferire l’esito](guides/Guida_IT.md#altri-obiettivi-bloccati)
 
 Puoi scegliere la [GUI desktop con Python e Tkinter](#graphical-interface) oppure la [GUI web con confronto degli snapshot](#web-application).
 

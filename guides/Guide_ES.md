@@ -8,7 +8,11 @@
 
 ¿Has cumplido un objetivo en The Lost Crown pero el logro de Steam o el desafío de Ubisoft Connect sigue bloqueado? Comprueba primero si tu propia partida ya contiene el progreso requerido.
 
-En nuestro caso jugamos con la misma copia de Steam en un PC y un dispositivo portátil y transferimos la partida con la nube integrada de Ubisoft. Usamos una copia temporal de la partida, dejamos que el juego volviera a activar las recompensas y después restauramos el original. Recuperamos **siete logros y dos desafíos Core de Ubisoft Connect**. Se desconoce qué papel tuvieron las transferencias por la nube.
+El proyecto nació cuando pedí ayuda a ChatGPT con unos logros que seguían bloqueados en mi partida. Con su ayuda analicé el guardado, probé los pasos en el juego y publiqué la herramienta para que otros jugadores pudieran usarlos con sus propias partidas.
+
+En nuestro caso jugamos con la misma copia de Steam en un PC y un dispositivo portátil y transferimos la partida con la nube integrada de Ubisoft. Recuperamos **siete logros y dos desafíos Core de Ubisoft Connect**. Para Warrior Within, bastó con usar el poder de Athra que faltaba en la partida original. Para los otros ocho objetivos, hicimos que el juego repitiera los eventos en una copia temporal y después restauramos el original. Se desconoce qué papel tuvieron las transferencias por la nube.
+
+Solo pude reproducir y verificar en el juego los casos que aparecen en esta guía. Para cualquier otro logro o desafío Core, consulta los [pasos de diagnóstico para otros objetivos](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) en inglés.
 
 | Logro | Método probado en el juego |
 |---|---|
@@ -26,6 +30,8 @@ En nuestro caso jugamos con la misma copia de Steam en un PC y un dispositivo po
 | Mixologist | Devolver las tres mejoras ya compradas para la eficacia de las pociones y volver a comprarlas. |
 
 Los procedimientos se probaron manualmente en una partida de PC. El resultado del script Python original se comparó con los archivos modificados manualmente que funcionaron en el juego. Las pruebas automatizadas usan partidas sintéticas. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
+
+El catálogo de solo lectura incluye los 17 desafíos Core del índice público. Comprueba su progreso en Ubisoft Connect. Los dos procedimientos anteriores se probaron en el juego. [Cobertura Core en inglés](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
 ## 1. Localiza la partida y haz una copia de seguridad
 
@@ -52,9 +58,19 @@ En Windows, usa la opción de compresión ZIP del Explorador de archivos, PowerS
 
 `lastSavedFolder.txt` indica qué copia carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
 
-## 2. Examina la partida
+## 2. Examina tu partida y prepara una prueba sin conexión
 
-En la [aplicación web](https://maestromephisto.github.io/tlc-achievement-recovery/) puedes examinar partidas, comparar copias y preparar un ZIP de prueba separado. Los archivos se procesan localmente en el navegador.
+El sitio está fuera de línea. Abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador. Si ya has descomprimido el repositorio, abre `offline/TLC-Recovery.html`. El ZIP se procesa en tu dispositivo.
+
+1. Abre el ZIP de una ranura. En **Analizar**, selecciona el juego base de Steam y busca el logro. Comprueba su estado en Steam y elige **Sigue bloqueado** si ya cumpliste el objetivo.
+2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
+3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
+
+El navegador cubre los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en una partida. Los cambios para los otros 23 son experimentales y solo están disponibles en el navegador. Para Warrior Within, prueba primero el poder de Athra que falta.
+
+Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. Indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
+
+Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo incluye los logros del DLC para investigarlos en modo de solo lectura.
 
 En la [interfaz gráfica](../README.md#graphical-interface), ejecuta `tlc_recovery_gui.py`, elige el ZIP de origen y pulsa **Inspect save**. Para preparar un ZIP de prueba, elige las reparaciones necesarias, confirma que ya cumpliste esos objetivos y pulsa **Create test ZIP**. Los ejemplos siguientes usan la línea de comandos.
 
@@ -157,6 +173,8 @@ Hacer reaparecer a los guerreros sin más nos dio insignias duplicadas. El logro
 Restaura el original de inmediato si el juego no carga la copia de prueba o el logro sigue bloqueado.
 
 ## 5. Detalles técnicos
+
+El informe describe el formato del guardado y las pruebas en que se basan las reparaciones. [Investigación en inglés](../docs/SAVE_INVESTIGATION.md)
 
 El archivo `.AlkSave` activo del formato probado contiene una cabecera externa de 1.074 bytes seguida de un flujo GZIP. Al descomprimirlo aparecen 21 bytes antes del JSON. Tras editar el archivo se actualizan las longitudes little-endian en las posiciones 1.058 y 1.066 (64 bits) y en la posición 17 de los datos descomprimidos (32 bits). La compresión recalcula el CRC y la longitud del bloque final de GZIP.
 
