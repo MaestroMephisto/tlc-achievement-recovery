@@ -106,6 +106,8 @@ En todas mis partidas ya había derrotado a Uvishka y terminado la misión. No t
 
 ### Con la aplicación de escritorio
 
+En Windows de 64 bits, elige el **EXE** portátil o el instalador **MSI** de la [última versión](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Ambos incluyen Python. Si usas macOS o Linux o prefieres tu propia instalación de Python, sigue las instrucciones para el ZIP.
+
 Descarga [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) y extrae el contenido conservando la estructura de carpetas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
 
 La aplicación de escritorio usa el idioma del sistema si está disponible. Si Ubisoft Connect muestra los logros en inglés, puedes mantener la interfaz en español. En **Nombres de logros**, elige **Español**, **Inglés** o **Ambos**. En la aplicación de escritorio está debajo de **Idioma**. En el navegador aparece junto al filtro de objetivos al abrir el ZIP. Los desafíos Core conservan sus nombres en inglés.

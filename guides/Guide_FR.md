@@ -106,6 +106,8 @@ Dans toutes mes sauvegardes, j’avais déjà vaincu Uvishka et terminé la quê
 
 ### Avec l’application de bureau
 
+Sous Windows 64 bits, choisissez le fichier **EXE** portable ou le programme d’installation **MSI** dans la [dernière version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Les deux incluent Python. Sous macOS ou Linux, ou si vous préférez utiliser votre propre installation de Python, suivez les instructions pour le ZIP.
+
 Téléchargez [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) et décompressez l’archive en conservant l’arborescence des dossiers. [Lancer l’application de bureau](../README.md#graphical-interface)
 
 L’application de bureau utilise la langue du système si elle est disponible. Si Ubisoft Connect affiche les succès en anglais, vous pouvez garder l’interface en français. Dans **Noms des succès**, choisissez **Français**, **Anglais** ou **Les deux**. Sur ordinateur, le menu se trouve sous **Langue**. Dans le navigateur, il apparaît à côté du filtre des objectifs après l’ouverture du ZIP. Les noms des défis Core restent en anglais.

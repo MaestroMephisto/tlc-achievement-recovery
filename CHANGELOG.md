@@ -2,7 +2,8 @@
 
 ## v0.3.0
 
-- Published two downloads. Open `TLC-Recovery.html` in a browser to work offline, or extract `TLC-Recovery-Desktop.zip` and run the Python app with Tkinter. Both work locally.
+- Added a versioned portable EXE and per-user MSI for Windows x64. Both include Python and Tkinter.
+- Open `TLC-Recovery.html` in a browser to work offline, or extract `TLC-Recovery-Desktop.zip` and run the Python app with Tkinter. Both work locally.
 - Added the game artwork and responsive header to both interfaces. The bilingual README and all five player guides now show sample saves in the app.
 
 - Clarified slot backups, cloud syncing and restoration in the guides and both apps. Updated terminology across the five languages.

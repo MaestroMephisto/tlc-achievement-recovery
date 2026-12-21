@@ -4,7 +4,9 @@ See the [crystal counter example](SAVE_INVESTIGATION.md#crystals) and the [timel
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [desktop ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/` and `web/src/`. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
+On Windows x64, the [portable EXE and per-user MSI](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) include Python and Tkinter. The installer places the same executable under `%LOCALAPPDATA%\TLC Achievement Recovery` and creates a Start menu shortcut. Both formats use the same language preferences.
+
+The [Python edition](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [desktop ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/` and `web/src/`. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|
@@ -80,6 +82,20 @@ Both implementations require a boolean `true` for `m_IsWaveCleared`, numeric val
 ## Semantic comparison
 
 The browser’s **Compare** view aligns known progression data by scene identity, entity ID, component type, quest GUID, element save ID, signed statistic hash and item type. It represents absent values and warns if a repeated identifier or fallback name makes pairing ambiguous. It ignores fields outside the allowlist, including cameras, coordinates, screenshots and clocks. The view and local export cap the number of comparable changes and omit the original save payload and snapshot timestamps.
+
+## Building the Windows packages
+
+The [Windows packages workflow](../.github/workflows/windows.yml) runs manually on Windows x64. It builds the app from the checked-out source and reads its version from `web/package.json`. The output names include the version and architecture. The workflow tests installation and removal on a temporary runner and produces an artifact for review. Publishing to Releases is a separate step.
+
+To build locally, use 64-bit Python 3.12 with Tkinter. Extract the [WiX 3.14.1 binaries](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) into `build/wix` for the MSI. From the project root in PowerShell, run
+
+```powershell
+py -3.12 -m venv .venv
+./.venv/Scripts/python.exe -m pip install --only-binary=:all: -r packaging/windows/requirements.txt
+./.venv/Scripts/python.exe packaging/windows/build.py --wix build/wix
+```
+
+Omit `--wix build/wix` for just the portable EXE. The builder checks the packaged Tk window, languages, artwork and experimental previews against a synthetic save. The MSI installs the same EXE. The workflow checks the installed file against the portable build, resolves the shortcut, repeats the test and checks that uninstall removes both files. The packages are unsigned.
 
 ## Build and verification
 

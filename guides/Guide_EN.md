@@ -110,6 +110,8 @@ All my saves already record Uvishka’s defeat and the end of **A Snake in the G
 
 ### Using the desktop app
 
+On Windows x64, choose the portable **EXE** or the **MSI** installer from the [latest release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Both include Python. If you prefer Python or use macOS or Linux, follow the ZIP instructions below.
+
 Download [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and extract it with its folder structure intact. [Desktop setup](../README.md#graphical-interface)
 
 The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.

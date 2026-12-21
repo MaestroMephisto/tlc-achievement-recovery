@@ -60,7 +60,16 @@ If Ubisoft Connect shows English names, you can keep a different interface langu
 
 ### Graphical interface
 
-[Download TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip), extract it with its folder structure intact and open `tlc_recovery_gui.py` with **Python 3.11–3.14 and Tkinter**. [Desktop setup](docs/TECHNICAL.md#desktop-setup)
+**Windows x64** · [Choose a download under Assets](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Both packages include Python and Tkinter.
+
+| Download | How to use it |
+|---|---|
+| **…-Portable.exe** | Save the file wherever you like and double-click it. No installation needed. |
+| **…-Setup.msi** | Run the installer for your Windows account and open **TLC Achievement Recovery** from Start. Remove it in Windows Settings under Apps. |
+
+The file names include the version. The Windows packages are unsigned, so Windows may show an unknown publisher warning.
+
+**macOS, Linux or Python users on Windows** · Extract [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) with all folders intact and open `tlc_recovery_gui.py` with Python 3.11–3.14 and Tkinter. [Desktop setup](docs/TECHNICAL.md#desktop-setup)
 
 1. Choose **Source ZIP**, click **Inspect save** and compare the report with Steam or Ubisoft Connect.
 2. Choose **Repairs to replay** for the six achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**. For the DLC, open **DLC · Mask of Darkness**. In either experimental tab, choose an **Achievement** and one available **Method**, click **Preview** and check **Report**.
@@ -133,7 +142,16 @@ Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in
 
 ### App desktop
 
-[Scarica TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip), estrailo mantenendo la struttura delle cartelle e apri `tlc_recovery_gui.py` con **Python 3.11–3.14 e Tkinter**.
+**Windows a 64 bit** · [Scegli il formato nella sezione Assets](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Entrambi i pacchetti includono Python e Tkinter.
+
+| Download | Come si usa |
+|---|---|
+| **…-Portable.exe** | Salva il file dove preferisci e aprilo con un doppio clic. Non serve installarlo. |
+| **…-Setup.msi** | Installa l’app per il tuo account Windows e apri **TLC Achievement Recovery** dal menu Start. Puoi disinstallarla da **Impostazioni → App**. |
+
+I nomi dei file includono la versione. I pacchetti Windows non hanno una firma digitale, quindi Windows potrebbe mostrare un avviso di autore sconosciuto.
+
+**macOS, Linux o Windows con Python** · Estrai [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) mantenendo la struttura delle cartelle e apri `tlc_recovery_gui.py` con Python 3.11–3.14 e Tkinter.
 
 1. Scegli il file in **ZIP originale**, premi **Analizza salvataggio** e confronta il resoconto con Steam o Ubisoft Connect.
 2. Per i sei achievement e le due sfide Core che ho recuperato, apri **Procedure verificate**. Per gli altri 23 achievement del gioco base apri **Prove sperimentali**. Per il DLC apri **DLC · Mask of Darkness**. In entrambe le schede sperimentali scegli un obiettivo in **Achievement** e una sola opzione in **Metodo**, premi **Anteprima** e controlla le modifiche in **Resoconto**.
