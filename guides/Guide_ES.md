@@ -80,7 +80,7 @@ El número de `lastSavedFolder.txt` coincide con el que aparece después de `Sav
 
 Abre [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) en el navegador. La aplicación procesa el ZIP de forma local y tu partida permanece en tu dispositivo.
 
-Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador.
+Para trabajar sin conexión, descarga **TLC-Recovery.html** en **Assets** en la [página de la última versión](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) y abre el archivo en el navegador.
 
 1. Abre el ZIP de una ranura. En **Analizar**, abre **Mostrar objetivos** y elige **Juego base de Steam**, **Mask of Darkness (DLC de Steam)** o **Ubisoft Connect Core**. Comprueba el estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
 2. Para los procedimientos de las tablas, marca **Seleccionar para reparar** y pulsa **Revisar las reparaciones seleccionadas**. Si la casilla está desactivada, comprueba los requisitos de la ficha y desmarca las opciones incompatibles. Para una prueba experimental, elige un solo método en la ficha y pulsa **Reparar**.
@@ -106,7 +106,7 @@ En todas mis partidas ya había derrotado a Uvishka y terminado la misión. No t
 
 ### Con la aplicación de escritorio
 
-Descarga el [ZIP del proyecto completo](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) y extráelo conservando la estructura de carpetas. El paquete anterior v0.2.0 solo incluye los ocho procedimientos de las tablas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
+Descarga [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) y extrae el contenido conservando la estructura de carpetas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
 
 La aplicación de escritorio usa el idioma del sistema si está disponible. Si Ubisoft Connect muestra los logros en inglés, puedes mantener la interfaz en español. En **Nombres de logros**, elige **Español**, **Inglés** o **Ambos**. En la aplicación de escritorio está debajo de **Idioma**. En el navegador aparece junto al filtro de objetivos al abrir el ZIP. Los desafíos Core conservan sus nombres en inglés.
 

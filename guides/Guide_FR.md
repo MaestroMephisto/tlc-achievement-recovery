@@ -80,7 +80,7 @@ Le nombre dans `lastSavedFolder.txt` correspond à celui qui suit `Save_` dans l
 
 Ouvrez [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) dans votre navigateur. L’application traite le ZIP en local et votre sauvegarde reste sur votre appareil.
 
-Si vous préférez travailler hors ligne, ouvrez [TLC-Recovery.html](../offline/TLC-Recovery.html) sur GitHub, cliquez sur **Download raw file** (↓) et ouvrez le fichier téléchargé dans votre navigateur.
+Pour travailler hors ligne, téléchargez **TLC-Recovery.html** dans la rubrique **Assets** de la [dernière version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) et ouvrez le fichier dans votre navigateur.
 
 1. Ouvrez le ZIP d’un emplacement. Dans **Analyser**, ouvrez **Afficher les objectifs** et choisissez **Jeu de base Steam**, **Mask of Darkness (DLC Steam)** ou **Ubisoft Connect Core**. Vérifiez le statut sur la plateforme concernée. Choisissez **Toujours verrouillé** si vous avez rempli les conditions et que la récompense manque.
 2. Pour une procédure des tableaux, cochez **Sélectionner pour la réparation**, puis cliquez sur **Examiner les réparations sélectionnées**. Si la case reste grisée, vérifiez les conditions de la fiche et désélectionnez les options incompatibles. Pour un essai expérimental, choisissez une seule méthode sur la fiche et cliquez sur **Réparer**.
@@ -106,7 +106,7 @@ Dans toutes mes sauvegardes, j’avais déjà vaincu Uvishka et terminé la quê
 
 ### Avec l’application de bureau
 
-Téléchargez [le projet complet au format ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) et décompressez-le en conservant l’arborescence des dossiers. L’ancienne version v0.2.0 ne propose que les huit procédures des tableaux ci-dessus. [Lancer l’application de bureau](../README.md#graphical-interface)
+Téléchargez [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) et décompressez l’archive en conservant l’arborescence des dossiers. [Lancer l’application de bureau](../README.md#graphical-interface)
 
 L’application de bureau utilise la langue du système si elle est disponible. Si Ubisoft Connect affiche les succès en anglais, vous pouvez garder l’interface en français. Dans **Noms des succès**, choisissez **Français**, **Anglais** ou **Les deux**. Sur ordinateur, le menu se trouve sous **Langue**. Dans le navigateur, il apparaît à côté du filtre des objectifs après l’ouverture du ZIP. Les noms des défis Core restent en anglais.
 

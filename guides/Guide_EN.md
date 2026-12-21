@@ -84,7 +84,7 @@ One slot can contain several `Save_…` folders. The number in `lastSavedFolder.
 
 Open [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) in your browser. The app processes the ZIP locally and your save stays on your device.
 
-To work offline, open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser.
+To work offline, download **TLC-Recovery.html** from **Assets** on the [latest release page](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) and open the file in your browser.
 
 1. Open a single-slot ZIP. In **Analyze**, use **Show objectives** to choose **Steam base game**, **Mask of Darkness (Steam DLC)** or **Ubisoft Connect Core**. Check the award on its platform. Choose **Still locked** on the card only if you met the requirements and the award is missing.
 2. For a procedure in the tables, tick **Select for repair** and click **Review selected repairs**. If the box is disabled, check the card’s requirements and clear conflicting selections. For an experimental test, choose one method on the card and click **Repair**.
@@ -110,7 +110,7 @@ All my saves already record Uvishka’s defeat and the end of **A Snake in the G
 
 ### Using the desktop app
 
-Download the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it with its folder structure intact. The older v0.2.0 package only includes the eight procedures in the tables above. [Desktop setup](../README.md#graphical-interface)
+Download [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and extract it with its folder structure intact. [Desktop setup](../README.md#graphical-interface)
 
 The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.
 

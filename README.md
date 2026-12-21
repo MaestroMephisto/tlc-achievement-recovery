@@ -52,7 +52,7 @@ If Ubisoft Connect shows English names, you can keep a different interface langu
 
 ### Web application
 
-[Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) in a current browser. For offline use, open [TLC-Recovery.html](offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser. The HTML file works on its own.
+[Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) in a current browser. For offline use, download **TLC-Recovery.html** under **Assets** on the [latest release page](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) and open the file in your browser. The HTML file works on its own.
 
 1. Open the slot ZIP. In **Analyze**, use **Show objectives** to choose the base game, DLC or Ubisoft Connect Core. If you can still complete an action normally, try that first.
 2. Check the platform and mark an earned objective **Still locked**. For an established procedure, tick **Select for repair** and click **Review selected repairs**. For an experiment, choose one method on the card and click **Repair**. Missing or ambiguous records can leave you without a compatible method.
@@ -60,7 +60,7 @@ If Ubisoft Connect shows English names, you can keep a different interface langu
 
 ### Graphical interface
 
-[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it with its folder structure intact and open `tlc_recovery_gui.py` with **Python 3.11–3.14 and Tkinter**. The older v0.2.0 release has only the eight established procedures. [Desktop setup](docs/TECHNICAL.md#desktop-setup)
+[Download TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip), extract it with its folder structure intact and open `tlc_recovery_gui.py` with **Python 3.11–3.14 and Tkinter**. [Desktop setup](docs/TECHNICAL.md#desktop-setup)
 
 1. Choose **Source ZIP**, click **Inspect save** and compare the report with Steam or Ubisoft Connect.
 2. Choose **Repairs to replay** for the six achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**. For the DLC, open **DLC · Mask of Darkness**. In either experimental tab, choose an **Achievement** and one available **Method**, click **Preview** and check **Report**.
@@ -125,7 +125,7 @@ Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in
 
 ### Nel browser
 
-[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) con un browser aggiornato. Per usarlo offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser. Basta il file HTML.
+[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) con un browser aggiornato. Per usarlo offline, scarica **TLC-Recovery.html** dalla sezione **Assets** dell’[ultima release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) e aprilo nel browser. Basta il file HTML.
 
 1. Apri lo ZIP dello slot. In **Analizza**, usa **Mostra obiettivi** per scegliere il gioco base, il DLC o Ubisoft Connect Core. Se puoi ancora completare l’azione normalmente, prova prima nella partita originale.
 2. Controlla la piattaforma. Se hai soddisfatto i requisiti e l’obiettivo manca, scegli **Ancora bloccato**. Per una procedura verificata spunta **Seleziona per riparare** e premi **Rivedi le riparazioni selezionate**. Per una prova sperimentale scegli un solo metodo sulla scheda e premi **Ripara**. Se i dati mancano o sono ambigui, potresti non avere metodi disponibili.
@@ -133,7 +133,7 @@ Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in
 
 ### App desktop
 
-[Scarica lo ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), estrailo mantenendo la struttura delle cartelle e apri `tlc_recovery_gui.py` con **Python 3.11–3.14 e Tkinter**. La vecchia versione v0.2.0 comprende solo le otto procedure verificate.
+[Scarica TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip), estrailo mantenendo la struttura delle cartelle e apri `tlc_recovery_gui.py` con **Python 3.11–3.14 e Tkinter**.
 
 1. Scegli il file in **ZIP originale**, premi **Analizza salvataggio** e confronta il resoconto con Steam o Ubisoft Connect.
 2. Per i sei achievement e le due sfide Core che ho recuperato, apri **Procedure verificate**. Per gli altri 23 achievement del gioco base apri **Prove sperimentali**. Per il DLC apri **DLC · Mask of Darkness**. In entrambe le schede sperimentali scegli un obiettivo in **Achievement** e una sola opzione in **Metodo**, premi **Anteprima** e controlla le modifiche in **Resoconto**.

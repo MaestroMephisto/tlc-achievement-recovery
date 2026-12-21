@@ -80,7 +80,7 @@ Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des 
 
 Öffne [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) im Browser. Die ZIP-Datei wird lokal verarbeitet und dein Spielstand bleibt auf deinem Gerät.
 
-Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Recovery.html) auf GitHub, klicke auf **Download raw file** (↓) und öffne die heruntergeladene Datei im Browser.
+Für die Offline-Nutzung lade **TLC-Recovery.html** unter **Assets** auf der [Seite der neuesten Version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) herunter und öffne die Datei im Browser.
 
 1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle in **Prüfen** unter **Ziele anzeigen** die Kategorie **Steam-Hauptspiel**, **Mask of Darkness (Steam-DLC)** oder **Ubisoft Connect Core**. Prüfe den Status auf der jeweiligen Plattform. Wähle **Noch gesperrt**, falls du die Anforderungen erfüllt hast und die Auszeichnung fehlt.
 2. Für ein Verfahren aus den Tabellen aktiviere **Für Reparatur auswählen** und klicke auf **Ausgewählte Reparaturen prüfen**. Ist das Kästchen ausgegraut, prüfe die Voraussetzungen auf der Karte und entferne unvereinbare Auswahlen. Für einen Versuch wähle eine einzelne experimentelle Methode auf der Karte und klicke auf **Reparieren**.
@@ -106,7 +106,7 @@ In allen meinen Spielständen war Uvishka bereits besiegt und die Quest abgeschl
 
 ### Mit der Desktop-Anwendung
 
-Lade das [gesamte Projekt als ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. Das ältere Paket v0.2.0 enthält nur die acht Verfahren aus den Tabellen oben. [Desktop-Anwendung starten](../README.md#graphical-interface)
+Lade [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. [Desktop-Anwendung starten](../README.md#graphical-interface)
 
 Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wenn Ubisoft Connect englische Namen zeigt, kannst du die Oberfläche auf Deutsch lassen. Wähle unter **Erfolgsnamen** zwischen **Deutsch**, **Englisch** und **Beide**. Auf dem Desktop steht die Auswahl unter **Sprache**, im Browser nach dem Öffnen einer ZIP neben dem Kategoriefilter. Die Namen der Core-Herausforderungen bleiben auf Englisch.
 

@@ -4,7 +4,7 @@ See the [crystal counter example](SAVE_INVESTIGATION.md#crystals) and the [timel
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/` and `web/src/`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [desktop ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/` and `web/src/`. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|

@@ -84,7 +84,7 @@ Durante le prove usa un solo dispositivo. Non caricare la copia di prova nel clo
 
 Apri [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) nel browser. Lo ZIP viene elaborato sul tuo dispositivo e resta sul tuo computer.
 
-Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser.
+Per lavorare offline, scarica **TLC-Recovery.html** dalla sezione **Assets** dell’[ultima release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) e aprilo nel browser.
 
 1. Apri lo ZIP di uno slot. In **Analizza**, apri **Mostra obiettivi** e scegli **Gioco base Steam**, **Mask of Darkness (DLC Steam)** o **Ubisoft Connect Core**. Controlla lo stato sulla piattaforma. Se hai soddisfatto i requisiti e l’obiettivo manca, scegli **Ancora bloccato** sulla scheda.
 2. Per una procedura delle tabelle, spunta **Seleziona per riparare** e premi **Rivedi le riparazioni selezionate**. Se la casella è disattivata, controlla i requisiti sulla scheda e deseleziona eventuali prove incompatibili. Per un tentativo sperimentale, scegli un solo metodo sulla scheda e premi **Ripara**.
@@ -108,7 +108,7 @@ In tutti i miei salvataggi avevo già sconfitto Uvishka e completato **Una serpe
 
 ### Se preferisci l’interfaccia desktop
 
-Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#app-desktop)
+Scarica [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) ed estrailo mantenendo la struttura delle cartelle. [Come avviare l’app desktop](../README.md#app-desktop)
 
 L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Connect ti mostra gli achievement in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser apri lo ZIP e cerca il menu accanto al filtro degli obiettivi in **Analizza**. I nomi delle sfide Core restano in inglese.
 
