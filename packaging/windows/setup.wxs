@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="TLC Achievement Recovery" Language="1033"
+           Version="$(var.Version)" Manufacturer="MaestroMephisto"
+           UpgradeCode="F37542DB-79DB-4BE8-998E-D625D7C446DE">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
+             InstallPrivileges="limited" Description="TLC Achievement Recovery for Windows x64"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of TLC Achievement Recovery is already installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="TLC.ico" SourceFile="$(var.Icon)"/>
+    <Property Id="ARPPRODUCTICON" Value="TLC.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/MaestroMephisto/tlc-achievement-recovery"/>
+    <Property Id="ARPHELPLINK" Value="https://github.com/MaestroMephisto/tlc-achievement-recovery/issues"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="TLC Achievement Recovery">
+          <Component Id="Application" Guid="468640BA-84A3-4DFE-8741-8036EE97AB78" Win64="yes">
+            <File Id="TLCExe" Name="TLC-Recovery.exe" Source="$(var.AppFile)"/>
+            <RegistryValue Root="HKCU" Key="Software\MaestroMephisto\TLC Achievement Recovery"
+                           Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+            <Shortcut Id="LaunchApp" Directory="ProgramMenuFolder" Name="TLC Achievement Recovery"
+                      Target="[#TLCExe]" WorkingDirectory="INSTALLFOLDER" Icon="TLC.ico"/>
+            <RemoveFolder Id="RemoveAppDir" Directory="INSTALLFOLDER" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Main" Title="TLC Achievement Recovery" Level="1">
+      <ComponentRef Id="Application"/>
+    </Feature>
+    <UIRef Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.License)"/>
+  </Product>
+</Wix>

@@ -1,0 +1,71 @@
+name: Windows packages
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Prepare isolated build tools
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          ./.venv/Scripts/python.exe -m pip install --only-binary=:all: -r packaging/windows/requirements.txt
+          if ($LASTEXITCODE) { throw 'PyInstaller setup failed' }
+          Invoke-WebRequest 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip' -OutFile wix.zip
+          if ((Get-FileHash wix.zip).Hash -ne '6AC824E1642D6F7277D0ED7EA09411A508F6116BA6FAE0AA5F2C7DAA2FF43D31') {
+            throw 'Unexpected WiX archive'
+          }
+          Expand-Archive wix.zip -DestinationPath build\wix
+      - name: Build both packages and check the portable app
+        run: ./.venv/Scripts/python.exe packaging/windows/build.py --wix build/wix
+      - name: Install, check the Start menu and run the installed application, then uninstall
+        shell: pwsh
+        run: |
+          $msi = (Get-Item dist/release-*/*-Setup.msi).FullName
+          $exe = (Get-Item dist/release-*/*-Portable.exe).FullName
+          $program = Join-Path $env:LOCALAPPDATA 'TLC Achievement Recovery\TLC-Recovery.exe'
+          $link = Join-Path ([Environment]::GetFolderPath('Programs')) 'TLC Achievement Recovery.lnk'
+          if ((Test-Path $program) -or (Test-Path $link)) { throw 'Expected an empty runner' }
+          $sample = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\sample slot"
+          python web/e2e/synthetic_saves.py create $sample.FullName
+          if ($LASTEXITCODE) { throw 'Failed to generate sample' }
+          function Invoke-PackageTest([string]$action) {
+            $log = "$env:RUNNER_TEMP\$action.log"
+            $process = Start-Process msiexec.exe -ArgumentList "/$action `"$msi`" /qn /norestart /l*v `"$log`"" -Wait -PassThru -WindowStyle Hidden
+            if ($process.ExitCode) {
+              Select-String -Path $log -Pattern 'Return value 3' -Context 12,1
+              throw "Windows Installer /$action returned $($process.ExitCode)"
+            }
+          }
+          Invoke-PackageTest i
+          try {
+            if ((Get-FileHash $program).Hash -ne (Get-FileHash $exe).Hash) { throw 'Different installed executable' }
+            if (!(Test-Path $link)) { throw 'Missing shortcut' }
+            $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+            if ($shortcut.TargetPath -ne $program) { throw "Shortcut points to $($shortcut.TargetPath)" }
+            $check = Start-Process $program -ArgumentList "--check-bundle `"$($sample.FullName)\synthetic-dlc.zip`"" -WorkingDirectory $sample.FullName -Wait -PassThru -WindowStyle Hidden
+            if ($check.ExitCode) { throw "Installed app failed check $($check.ExitCode)" }
+          } finally {
+            Invoke-PackageTest x
+          }
+          if ((Test-Path $program) -or (Test-Path $link)) { throw 'Uninstall left files behind' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: |
+            dist/release-*/*-Portable.exe
+            dist/release-*/*-Setup.msi
+          if-no-files-found: error
+          retention-days: 7
