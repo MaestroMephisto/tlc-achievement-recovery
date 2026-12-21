@@ -30,7 +30,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 
 | Interface | What you can do | What you need |
 |---|---|---|
-| [Download the desktop GUI](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
+| [Desktop GUI in the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
 | [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
 
 Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
@@ -48,7 +48,7 @@ Both interfaces work locally. The game and the platform clients handle the award
 
 ## Graphical interface
 
-[Download the desktop ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) and extract it. With Python 3.11–3.14 and Tkinter installed, open `tlc_recovery_gui.py` with Python. Keep `tlc_achievement_recovery.py` beside it. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
+[Download the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open the extracted `tlc-achievement-recovery-main` folder. With Python 3.11–3.14 and Tkinter installed, open `tlc_recovery_gui.py` with Python. Keep `tlc_achievement_recovery.py` beside it. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
 
 1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
 2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.

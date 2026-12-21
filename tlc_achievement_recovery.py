@@ -482,6 +482,7 @@ class Save:
             pending = [e["m_elementName"] for e in es.values()
                        if e["m_elementName"].startswith("Focus ") and e["m_currentState"] != "Ended"]
             emit("Warrior Within: non-ended Athra conditions: " + (", ".join(pending) or "none"))
+            return tuple(pending)
         except (RecoveryError, KeyError) as err:
             emit(f"Warrior Within unavailable: {describe_save_error(err)}")
 
@@ -542,7 +543,7 @@ class Save:
         emit("Keep the original. Verify the platform award(s), then restore the original.")
 
 def inspect_archive(source, *, emit=print):
-    Save(source).inspect(emit=emit)
+    return Save(source).inspect(emit=emit)
 
 def repair_archive(source, output, fixes, *, confirm_earned, emit=print):
     require(confirm_earned, "Pass --confirm-earned only for objectives you already earned")

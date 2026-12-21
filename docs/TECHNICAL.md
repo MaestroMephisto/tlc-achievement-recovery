@@ -4,7 +4,7 @@ For the investigation that led to the current repairs, see the worked example an
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the desktop ZIP before opening the app. Keep `tlc_recovery_gui.py` and `tlc_achievement_recovery.py` in the same folder. If double-clicking opens an editor, open a terminal in that folder and run the command for your system.
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the project ZIP before opening the app. Keep `tlc_recovery_gui.py` and `tlc_achievement_recovery.py` in the same folder. If double-clicking opens an editor, open a terminal in that folder and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|

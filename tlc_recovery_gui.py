@@ -3,6 +3,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
+import os
 from pathlib import Path
 import sys
 import traceback
@@ -79,6 +80,17 @@ def format_test_instructions(fixes):
     return "\n".join(steps)
 
 
+def athra_hint(pending):
+    if not pending:
+        return ""
+    hint = "Warrior Within: use the original save. "
+    if "Focus Anti Air" in pending:
+        hint += "Equip Shahbaz' Spirit at a Wak-Wak tree and use it in the game. "
+    if set(pending) - {"Focus Anti Air"}:
+        hint += "Try the pending Athra Surges listed below. If unsure, try all ten base-game surges in turn."
+    return hint.strip()
+
+
 class RecoveryApp:
     def __init__(self, window):
         self.window = window
@@ -153,7 +165,7 @@ class RecoveryApp:
         self.report.configure(yscrollcommand=scrollbar.set)
 
         self.source.trace_add("write", self.source_changed)
-        self.destination.trace_add("write", self.refresh)
+        self.destination.trace_add("write", self.destination_changed)
         self.confirmed.trace_add("write", self.refresh)
         self.refresh()
         self.source_entry.focus_set()
@@ -171,13 +183,26 @@ class RecoveryApp:
         self.confirmed.set(False)
 
     def source_changed(self, *_):
-        path = Path(self.source.get())
-        if self.destination.get() in ("", self.suggested_destination):
-            self.suggested_destination = (
-                str(path.with_name(f"{path.stem}_TEST.zip")) if path.name else ""
-            )
-            self.destination.set(self.suggested_destination)
+        self.suggest_output()
         self.reset_confirmation()
+
+    def destination_changed(self, *_):
+        self.suggested_destination = ""
+        self.refresh()
+
+    def suggest_output(self):
+        if self.destination.get() not in ("", self.suggested_destination):
+            return
+        path = Path(self.source.get())
+        name = ""
+        if path.name:
+            name = str(path.with_name(f"{path.stem}_TEST.zip"))
+            number = 2
+            while os.path.lexists(name):
+                name = str(path.with_name(f"{path.stem}_TEST_{number}.zip"))
+                number += 1
+        self.destination.set(name)
+        self.suggested_destination = name
 
     def choose_source(self):
         path = filedialog.askopenfilename(parent=self.window, title="Open a save ZIP", filetypes=ZIP_TYPES)
@@ -203,13 +228,10 @@ class RecoveryApp:
 
     def start_inspect(self):
         task = partial(recovery.inspect_archive, Path(self.source.get()))
-        self.start(
-            task, "Inspecting save…", "Inspection complete.",
-            "Warrior Within: use the original save. If Focus Anti Air is still open, equip Shahbaz' Spirit "
-            "at a Wak-Wak tree and use it in the game. If the missing surge is unclear, try all ten base-game surges.",
-        )
+        self.start(task, "Inspecting save…", "Inspection complete.", athra_hint)
 
     def start_repair(self):
+        self.suggest_output()
         fixes = [fix for fix, selected in self.fixes.items() if selected.get()]
         task = partial(recovery.repair_archive, Path(self.source.get()), Path(self.destination.get()),
                        fixes, confirm_earned=self.confirmed.get())
@@ -231,7 +253,9 @@ class RecoveryApp:
         lines = []
         failure = None
         try:
-            operation(emit=lines.append)
+            result = operation(emit=lines.append)
+            if callable(instructions):
+                instructions = instructions(result)
         except recovery.SAVE_ERRORS as exc:
             lines.append(f"Stopped: {recovery.describe_save_error(exc)}")
             failure = "Could not complete the operation."

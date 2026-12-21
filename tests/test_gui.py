@@ -5,8 +5,8 @@ import tempfile
 import time
 import unittest
 
-from test_recovery import write_fixture
-from tlc_achievement_recovery import Save
+from test_recovery import fixture, write_fixture
+from tlc_achievement_recovery import ATHRA, Save
 from tlc_recovery_gui import RecoveryApp, tk
 
 
@@ -59,7 +59,8 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertTrue(self.app.inspect_button.instate(["disabled"]))
         report = self.wait_for_report()
         self.assertIn("Focus Synthetic", report)
-        self.assertIn("Shahbaz' Spirit", report)
+        self.assertNotIn("Shahbaz' Spirit", report)
+        self.assertIn("original save", report)
         self.assertFalse(destination.exists())
 
         self.app.fixes["air-dancer"].set(True)
@@ -78,6 +79,34 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertNotIn("Visit the Mage", report)
         self.assertEqual(Save(destination).elements("!AirDancer_KillNMEInTheAir")[1]["m_currentCount"], 29)
         self.assertEqual(self.source.read_bytes(), original)
+
+    def test_specific_athra_hint_only_for_pending_condition(self):
+        data = fixture()
+        quests = next(frame["m_Data"] for scene in data["m_list"] for entity in scene["m_entities"]
+                      for frame in entity.get("m_frames", []) if frame.get("@type", "").endswith("QuestSaveDataFrame"))
+        step = next(q for q in quests if q["m_elementName"] == ATHRA)["m_questElementsFlatList"][1]
+        step["m_elementName"] = "Focus Anti Air"
+        self.app.source.set(str(self.source))
+        for state in ("Started", "Ended"):
+            step["m_currentState"] = state
+            write_fixture(self.source, data=data)
+            self.app.inspect_button.invoke()
+            report = self.wait_for_report()
+            self.assertEqual("Shahbaz' Spirit" in report, state == "Started")
+            self.assertEqual("original save" in report, state == "Started")
+
+    def test_auto_name_skips_existing_files_and_supports_retry(self):
+        first = self.source.with_name("synthetic save_TEST.zip")
+        first.write_bytes(b"keep")
+        self.app.source.set(str(self.source))
+        self.assertEqual(Path(self.app.destination.get()), first.with_stem("synthetic save_TEST_2"))
+        self.app.fixes["crystals"].set(True)
+        self.app.confirmed.set(True)
+        for number in (2, 3):
+            self.app.repair_button.invoke()
+            self.assertIn("Verified disposable test archive", self.wait_for_report())
+            self.assertTrue(first.with_stem(f"synthetic save_TEST_{number}").is_file())
+        self.assertEqual(first.read_bytes(), b"keep")
 
     def test_existing_destination_reports_error_and_allows_retry(self):
         self.app.source.set(str(self.source))
