@@ -1,8 +1,8 @@
-# Prince of Persia: The Lost Crown — Recuperar logros pendientes sin empezar de nuevo
+# Herramienta de recuperación de logros para Steam y Ubisoft Connect (PC)
 
 [English](Guide_EN.md) · [Italiano](Guida_IT.md) · [Deutsch](Guide_DE.md) · **Español** · [Français](Guide_FR.md)
 
-**PC / Steam y Ubisoft Connect · Probado en una partida, diciembre de 2026**
+*Prince of Persia: The Lost Crown* · Métodos probados en una sola partida · Diciembre de 2026
 
 ## Cómo surgió esta guía
 

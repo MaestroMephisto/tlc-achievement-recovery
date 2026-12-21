@@ -1,8 +1,8 @@
-# Prince of Persia: The Lost Crown — Fehlende Erfolge wiederherstellen, ohne neu anzufangen
+# Tool zur Wiederherstellung von Erfolgen auf Steam und Ubisoft Connect (PC)
 
 [English](Guide_EN.md) · [Italiano](Guida_IT.md) · **Deutsch** · [Español](Guide_ES.md) · [Français](Guide_FR.md)
 
-**PC / Steam und Ubisoft Connect · In einem Spieldurchlauf erprobt, Dezember 2026**
+*Prince of Persia: The Lost Crown* · In einem Spieldurchlauf erprobt · Dezember 2026
 
 ## Wie diese Anleitung entstand
 

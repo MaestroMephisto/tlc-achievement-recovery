@@ -1,8 +1,8 @@
-# Prince of Persia: The Lost Crown — come recuperare gli achievement bloccati senza ricominciare
+# Achievement Recovery Tool per Steam e Ubisoft Connect (PC)
 
 [English](Guide_EN.md) · **Italiano** · [Deutsch](Guide_DE.md) · [Español](Guide_ES.md) · [Français](Guide_FR.md)
 
-**PC / Steam e Ubisoft Connect · Metodo sperimentato nel dicembre 2026**
+*Prince of Persia: The Lost Crown* · Procedure provate in una sola partita · Dicembre 2026
 
 ## Perché ho creato questo strumento
 

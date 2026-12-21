@@ -1,8 +1,8 @@
-# Prince of Persia: The Lost Crown — Recover missing achievements without starting over
+# Achievement Recovery Tool for Steam and Ubisoft Connect (PC)
 
 **English** · [Italiano](Guida_IT.md) · [Deutsch](Guide_DE.md) · [Español](Guide_ES.md) · [Français](Guide_FR.md)
 
-**PC / Steam + Ubisoft Connect | Recovery tested in one playthrough | December 2026**
+*Prince of Persia: The Lost Crown* · Recovery tested in one playthrough · December 2026
 
 ## How this started
 

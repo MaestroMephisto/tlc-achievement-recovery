@@ -4,7 +4,9 @@
 
 *Prince of Persia: The Lost Crown* · PC · Steam & Ubisoft Connect · Created by / Creato da [MaestroMephisto](https://github.com/MaestroMephisto)
 
-**Player guides / Guide per i giocatori** · [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
+**GitHub guides / Guide su GitHub** · [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
+
+**Steam guides / Guide su Steam** · [English](https://steamcommunity.com/sharedfiles/filedetails/?id=3860466576) · [Italiano](https://steamcommunity.com/sharedfiles/filedetails/?id=3860487025)
 
 <table>
   <tr><th>Web app</th><th>Desktop app</th></tr>
@@ -20,7 +22,9 @@
 
 **[Open the web app](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Offline version](#web-application) · [Desktop app](#graphical-interface) · [Full guide](guides/Guide_EN.md) · [How the code works](#how-the-code-works)
 
-Already beat a boss but the achievement is still locked? TLC Achievement Recovery reads your PC save and prepares a **separate test copy** so the game can replay an event or let you repeat the final action. Use it only for objectives you’ve already earned. Your files stay on your device. Check Steam or Ubisoft Connect to see whether the award unlocked.
+TLC Achievement Recovery is an open-source tool for investigating and recovering missing achievements in *Prince of Persia: The Lost Crown* on PC.
+
+You can inspect the progress recorded in your save without changing it. For supported achievements, the tool can prepare a **separate test copy** so you can replay an event or repeat the final action. Only use this option if you’ve already met the requirements. All processing happens on your device. Check Steam or Ubisoft Connect to confirm whether the achievement unlocked.
 
 ### Why I built this
 
@@ -91,7 +95,9 @@ A test may repeat other quest events or fail to load. Keep the test copy out of 
 
 **[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Versione offline](#nel-browser) · [App desktop](#app-desktop) · [Guida completa in italiano](guides/Guida_IT.md) · [English](#english)
 
-Hai già sconfitto un boss e l’achievement è ancora bloccato? TLC Achievement Recovery legge il tuo salvataggio PC e prepara una **copia di prova separata**. Il gioco può così ripetere un evento o darti la possibilità di rifare l’ultima azione. Usa lo strumento solo per obiettivi di cui hai già soddisfatto i requisiti. I file restano sul tuo dispositivo. Per sapere se l’achievement si è sbloccato, controlla Steam o Ubisoft Connect.
+TLC Achievement Recovery è uno strumento open source per analizzare e recuperare gli achievement bloccati in *Prince of Persia: The Lost Crown* su PC.
+
+Puoi verificare i progressi registrati nel salvataggio senza modificarlo. Per gli achievement supportati, lo strumento può preparare una **copia di prova separata** su cui ripetere un evento o l’ultima azione. Usa questa opzione solo se hai già soddisfatto i requisiti. L’elaborazione avviene sul tuo dispositivo. Per sapere se l’achievement si è sbloccato, controlla Steam o Ubisoft Connect.
 
 <details>
 <summary>Guarda il sito e l’app desktop con lo stesso salvataggio di esempio</summary>
