@@ -100,7 +100,7 @@ I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures af
 
 Download the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it with its folder structure intact. The older v0.2.0 package only includes the eight procedures in the tables above. [Desktop setup](../README.md#graphical-interface)
 
-The desktop app starts in your system language if supported. Use **Language** to match Steam. Both apps show Steam achievement names in the selected language. Ubisoft Connect Core names stay in English.
+The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.
 
 1. Choose your original slot archive under **Source ZIP** and click **Inspect save**. Check the award on its platform.
 2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**.

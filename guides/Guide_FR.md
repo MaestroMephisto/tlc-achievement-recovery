@@ -96,7 +96,7 @@ Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures 
 
 Télécharge [le projet complet au format ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) et décompresse-le en conservant l’arborescence des dossiers. L’ancienne version v0.2.0 ne propose que les huit procédures des tableaux ci-dessus. [Lancer l’application de bureau](../README.md#graphical-interface)
 
-L’application de bureau utilise la langue du système si elle est disponible. Dans **Langue**, choisis la même langue que sur Steam. Les deux applications affichent les noms des succès Steam dans cette langue. Les noms des défis Core d’Ubisoft Connect restent en anglais.
+L’application de bureau utilise la langue du système si elle est disponible. Si Ubisoft Connect affiche les succès en anglais, tu peux garder l’interface en français. Dans **Noms des succès**, choisis **Français**, **Anglais** ou **Les deux**. Sur ordinateur, le menu se trouve sous **Langue**. Dans le navigateur, il apparaît à côté du filtre des objectifs après l’ouverture du ZIP. Les noms des défis Core restent en anglais.
 
 1. Choisis le ZIP d’origine de ton emplacement dans **ZIP d’origine** et clique sur **Analyser la sauvegarde**. Vérifie sur la plateforme concernée si l’objectif est toujours verrouillé.
 2. Pour les six succès et les deux défis Core des tableaux, choisis ton objectif dans **Procédures testées**.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { initialLanguage, LANGUAGES, localeFor, storeLanguage } from "./i18n";
+import { initialLanguage, initialNameMode, LANGUAGES, localeFor, storeLanguage, storeNameMode } from "./i18n";
 import type { Dictionary, Language, Text, TextKey } from "./i18n";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import { REPAIRS } from "./catalog";
@@ -208,7 +208,8 @@ function ComparisonResults({ compared, t }: { compared: Compared; t: Text }) {
 export function App() {
     const request = useSaveWorker();
     const [language, setLanguage] = useState(initialLanguage);
-    const dictionary = localeFor(language);
+    const [nameMode, setNameMode] = useState(initialNameMode);
+    const dictionary = localeFor(language, nameMode);
     const { text: t, repairs } = dictionary;
     useEffect(() => {
         document.documentElement.lang = language;
@@ -456,7 +457,8 @@ export function App() {
                                 }} />
                                 <button className="button primary" disabled={!archive || !!busy} onClick={() => analyze(analyzeSnapshot)}>{t.analyzeButton}</button>
                             </div>
-                            {analysis && <ObjectiveCatalog analysis={analysis} dictionary={dictionary} awards={awards}
+                            {analysis && <ObjectiveCatalog analysis={analysis} dictionary={dictionary}
+                                nameMode={nameMode} onNameMode={mode => { setNameMode(mode); storeNameMode(mode); }} awards={awards}
                                 fixes={fixes} trial={trial} onTrial={chooseTrial} busy={!!busy} onAward={declareAward} onFix={toggleFix}
                                 onReview={() => showTab("Repair")} />}
                         </section>

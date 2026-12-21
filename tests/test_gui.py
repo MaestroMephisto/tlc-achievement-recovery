@@ -6,7 +6,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from tlc_language import LANGUAGES, Translation, initial_language, remember_language
+from tlc_language import LANGUAGES, Translation, initial_language, initial_name_mode, remember_language, remember_name_mode
 from tlc_objective_catalog import load_catalog
 
 from test_recovery import element, fixture, quest, write_fixture
@@ -47,6 +47,9 @@ class ReportTests(unittest.TestCase):
             with patch("tlc_language.preference_file", return_value=path):
                 system.return_value = "it-IT"
                 self.assertEqual(initial_language(), "it")
+                self.assertEqual(initial_name_mode(), "local")
+                remember_name_mode("both")
+                self.assertEqual(initial_name_mode(), "both")
                 remember_language("fr")
                 self.assertEqual(initial_language(), "fr")
                 path.write_text("invalid")
@@ -66,7 +69,7 @@ class RecoveryAppTests(unittest.TestCase):
         except tk.TclError as exc:
             self.skipTest(f"Tk display is unavailable: {exc}")
         self.window.withdraw()
-        self.app = RecoveryApp(self.window, language='en')
+        self.app = RecoveryApp(self.window, language='en', name_mode='local')
         self.addCleanup(self.app.close)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -149,6 +152,27 @@ class RecoveryAppTests(unittest.TestCase):
         app.confirmed.set(True)
         app.repair_button.invoke()
         self.assertIn("non sovrascrive", self.wait_for_report())
+
+    @patch("tlc_recovery_gui.remember_language")
+    @patch("tlc_recovery_gui.remember_name_mode")
+    def test_names_independent_from_interface(self, remember, _):
+        self.select_jailer()
+        app = self.app
+        app.preview_button.invoke()
+        self.wait_for_report()
+        before = (app.preview, app.destination.get(), app.trial_selection())
+        app.language_box.set("Italiano")
+        app.language_box.event_generate("<<ComboboxSelected>>")
+        for index, title in [(1, "Time Served"), (2, "Ora d'aria (Time Served)"), (0, "Ora d'aria")]:
+            app.name_box.current(index)
+            app.name_box.event_generate("<<ComboboxSelected>>")
+            self.window.update()
+            self.assertEqual(app.objective_box.get(), title)
+            self.assertEqual(before, (app.preview, app.destination.get(), app.trial_selection()))
+            self.assertTrue(app.report.get("1.0", "end").startswith(title))
+            self.assertEqual(app.preview_button.cget("text"), "Anteprima")
+            self.assertEqual(app.fix_buttons["mixologist"].cget("text"), "Mixologist (Ubisoft Core)")
+        remember.assert_called_with("local")
 
     def test_isolated_trial_with_preview_and_confirmation(self):
         self.select_jailer()

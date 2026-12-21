@@ -28,7 +28,11 @@
     "athraMissing": "Onde di Athra non registrate",
     "athraNone": "Il salvataggio non mostra condizioni di Athra in sospeso.",
     "athraUnavailable": "Impossibile leggere i progressi delle Onde di Athra.",
-    "coverageExperimental": "Sperimentale"
+    "coverageExperimental": "Sperimentale",
+    "achievementNames": "Nomi achievement",
+    "englishNames": "Inglese",
+    "bothNames": "Entrambi",
+    "namesHelp": "Se Ubisoft Connect mostra gli achievement in inglese, scegli Inglese o Entrambi. I nomi delle sfide Core restano in inglese."
   },
   "trialActions": {
     "deadly-trap": "Elimina un nemico lanciandolo sugli spuntoni.",

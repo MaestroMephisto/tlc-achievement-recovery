@@ -14,7 +14,8 @@ const locales = { en, it, fr, de, es } satisfies Record<string, Locale>;
 export type Language = keyof typeof locales;
 export type Text = Locale["text"];
 export type TextKey = keyof Text;
-export type Dictionary = Locale & { titleFor: (id: string, fallback?: string) => string };
+export type NameMode = "local" | "en" | "both";
+export type Dictionary = Locale & { language: Language; titleFor: (id: string, fallback?: string) => string };
 export type ObjectiveId = keyof Locale["repairs"];
 
 export const LANGUAGES = {
@@ -31,11 +32,32 @@ function supported(value: string): value is Language {
     return Object.hasOwn(locales, value);
 }
 
-export function localeFor(language: Language): Dictionary {
+const NAMES_KEY = "tlc-recovery-title-mode";
+
+export function initialNameMode(): NameMode {
+    try {
+        const mode = localStorage.getItem(NAMES_KEY);
+        if (mode === "en" || mode === "both") return mode;
+    } catch { /* Continue without storage. */ }
+    return "local";
+}
+
+export function storeNameMode(mode: NameMode) {
+    try { localStorage.setItem(NAMES_KEY, mode); } catch { /* Continue without storage. */ }
+}
+
+export function localeFor(language: Language, mode: NameMode = "local"): Dictionary {
     const steam: Record<string, Record<Language, string>> = titles;
     return {
         ...locales[language],
-        titleFor: (id, fallback = id) => Object.hasOwn(steam, id) ? steam[id][language] : fallback,
+        language,
+        titleFor(id, fallback = id) {
+            if (!Object.hasOwn(steam, id)) return fallback;
+            const local = steam[id][language];
+            const english = steam[id].en;
+            if (mode === "en") return english;
+            return mode === "both" && local !== english ? local + " (" + english + ")" : local;
+        },
     };
 }
 

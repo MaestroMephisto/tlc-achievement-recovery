@@ -65,6 +65,12 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
   await expect(experimental.getByRole("heading")).toHaveText("Ora d'aria");
   await expect(page.locator('[data-objective="air-dancer"] h5')).toHaveText("Danza in aria");
   await expect(experimental.getByRole("combobox")).toHaveAccessibleName(/Ora d'aria/);
+  const names = page.getByLabel("Nomi achievement", { exact: true });
+  await names.selectOption("en");
+  await expect(experimental.getByRole("heading")).toHaveText("Time Served");
+  await expect(experimental.getByRole("combobox")).toHaveAccessibleName(/Premio sulla piattaforma · Time Served/);
+  await names.selectOption("both");
+  await expect(experimental.getByRole("heading")).toHaveText("Ora d'aria (Time Served)");
   await page.locator(".language-select").selectOption("en");
   await expect(experimental).toContainText("Experimental");
   await experimental.getByText("Technical details", { exact: true }).click();

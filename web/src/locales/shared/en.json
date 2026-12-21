@@ -28,7 +28,11 @@
     "athraMissing": "Unrecorded Athra Surges",
     "athraNone": "The save shows no pending Athra conditions.",
     "athraUnavailable": "Athra progress could not be read.",
-    "coverageExperimental": "Experimental"
+    "coverageExperimental": "Experimental",
+    "achievementNames": "Achievement names",
+    "englishNames": "English",
+    "bothNames": "Both",
+    "namesHelp": "Ubisoft Connect Core challenge names are shown in English."
   },
   "trialActions": {
     "deadly-trap": "Throw an enemy into spikes and kill it.",

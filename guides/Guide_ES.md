@@ -96,7 +96,7 @@ Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recupera
 
 Descarga el [ZIP del proyecto completo](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) y extráelo conservando la estructura de carpetas. El paquete anterior v0.2.0 solo incluye los ocho procedimientos de las tablas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
 
-La aplicación de escritorio usa el idioma del sistema si está disponible. En **Idioma**, elige el que usas en Steam. Ambas aplicaciones muestran los nombres de los logros de Steam en ese idioma. Los desafíos Core de Ubisoft Connect conservan sus nombres en inglés.
+La aplicación de escritorio usa el idioma del sistema si está disponible. Si Ubisoft Connect muestra los logros en inglés, puedes mantener la interfaz en español. En **Nombres de logros**, elige **Español**, **Inglés** o **Ambos**. En la aplicación de escritorio está debajo de **Idioma**. En el navegador aparece junto al filtro de objetivos al abrir el ZIP. Los desafíos Core conservan sus nombres en inglés.
 
 1. Elige el ZIP original de tu ranura en **ZIP original** y pulsa **Analizar partida**. Comprueba en la plataforma correspondiente si el objetivo sigue bloqueado.
 2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Métodos probados**.

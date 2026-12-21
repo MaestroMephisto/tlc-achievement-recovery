@@ -96,7 +96,7 @@ Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstel
 
 Lade das [gesamte Projekt als ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. Das ältere Paket v0.2.0 enthält nur die acht Verfahren aus den Tabellen oben. [Desktop-Anwendung starten](../README.md#graphical-interface)
 
-Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wähle unter **Sprache** die Sprache, die du in Steam verwendest. Beide Apps zeigen die Steam-Erfolge in dieser Sprache an. Die Namen der Core-Herausforderungen von Ubisoft Connect bleiben auf Englisch.
+Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wenn Ubisoft Connect englische Namen zeigt, kannst du die Oberfläche auf Deutsch lassen. Wähle unter **Erfolgsnamen** zwischen **Deutsch**, **Englisch** und **Beide**. Auf dem Desktop steht die Auswahl unter **Sprache**, im Browser nach dem Öffnen einer ZIP neben dem Kategoriefilter. Die Namen der Core-Herausforderungen bleiben auf Englisch.
 
 1. Wähle unter **Original-ZIP** das Originalarchiv deines Spielstands und klicke auf **Spielstand prüfen**. Prüfe auf der jeweiligen Plattform, ob die Auszeichnung noch gesperrt ist.
 2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Erprobte Verfahren** aus.

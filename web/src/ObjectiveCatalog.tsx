@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { REPAIRS } from "./catalog";
-import type { Dictionary, Text, TextKey } from "./i18n";
+import { LANGUAGES } from "./i18n";
+import type { Dictionary, NameMode, Text, TextKey } from "./i18n";
 import { athraName, stateText } from "./labels";
 import { CATALOG, combinedResult, OBJECTIVE_CATEGORIES } from "./objectives";
 import type { CatalogObjective, Coverage, EvidenceOutcome, NextStep, ObjectiveCategory } from "./objectives";
@@ -215,7 +216,9 @@ function Entry({ objective, dictionary, selection }: {
     );
 }
 
-export function ObjectiveCatalog({ dictionary, ...selection }: Selection & {
+export function ObjectiveCatalog({ dictionary, nameMode, onNameMode, ...selection }: Selection & {
+    nameMode: NameMode;
+    onNameMode: (mode: NameMode) => void;
     dictionary: Dictionary;
 }) {
     const { text: t } = dictionary;
@@ -249,10 +252,21 @@ export function ObjectiveCatalog({ dictionary, ...selection }: Selection & {
                         <option value="all">{t.catalogAll}</option>
                     </select>
                 </div>
+                {dictionary.language !== "en" && filter !== "ubisoft-core" && <div>
+                    <label htmlFor="achievement-names" className="field-label">{t.achievementNames}</label>
+                    <select id="achievement-names" value={nameMode} aria-describedby="names-help"
+                        onChange={event => onNameMode(event.target.value as NameMode)}>
+                        <option value="local">{LANGUAGES[dictionary.language].name}</option>
+                        <option value="en">{t.englishNames}</option>
+                        <option value="both">{t.bothNames}</option>
+                    </select>
+                </div>}
                 <button className="button primary" disabled={!active || !count || busy} onClick={selection.onReview}>
                     {t.catalogContinue} ({count})
                 </button>
             </div>
+            {dictionary.language !== "en" && filter !== "ubisoft-core" &&
+                <p id="names-help" className="muted">{t.namesHelp}</p>}
             {trial && <p className="catalog-selection">
                 <strong>{dictionary.titleFor(trial.objectiveId)}</strong> · {dictionary.methods[trial.method]}
                 {" "}<button className="button" disabled={busy} onClick={() => selection.onTrial()}>{t.clearTrial}</button>

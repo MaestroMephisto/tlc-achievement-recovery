@@ -9,7 +9,10 @@ from pathlib import Path
 import sys
 import traceback
 
-from tlc_language import LANGUAGES, Translation, initial_language, remember_language, sort_key
+from tlc_language import (
+    LANGUAGES, NAME_MODES, Translation, initial_language, initial_name_mode,
+    remember_language, remember_name_mode, sort_key,
+)
 
 try:
     import tkinter as tk
@@ -58,8 +61,8 @@ def prepare_trial(source, selection, source_hash, *, emit, output=None, preview=
 
 
 class RecoveryApp:
-    def __init__(self, window, language=None):
-        self.tr = Translation(language or initial_language())
+    def __init__(self, window, language=None, name_mode=None):
+        self.tr = Translation(language or initial_language(), name_mode or initial_name_mode())
         self.labels = {}
         self.last_report = None
         self.status_key = "ready"
@@ -95,13 +98,19 @@ class RecoveryApp:
         header.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         header.columnconfigure(0, weight=1)
         self.intro = self.label(header, "intro", wraplength=480)
-        self.intro.grid(row=0, column=0, sticky="w", padx=(0, 10))
-        header.bind("<Configure>", lambda e: self.intro.configure(wraplength=max(350, e.width - 225)))
-        self.label(header, "language").grid(row=0, column=1, padx=(0, 6))
+        self.intro.grid(row=0, column=0, rowspan=2, sticky="w", padx=(0, 10))
+        header.bind("<Configure>", lambda e: self.intro.configure(wraplength=max(320, e.width - 260)))
+        self.label(header, "language").grid(row=0, column=1, sticky="e", padx=(0, 6))
         self.language_box = ttk.Combobox(header, state="readonly", width=11, values=list(LANGUAGES.values()))
         self.language_box.set(LANGUAGES[self.tr.code])
         self.language_box.grid(row=0, column=2)
         self.language_box.bind("<<ComboboxSelected>>", self.change_language)
+
+        self.label(header, "achievementNames").grid(row=1, column=1, sticky="e", padx=(0, 6), pady=(4, 0))
+        self.name_box = ttk.Combobox(header, state="readonly", width=11)
+        self.name_box.grid(row=1, column=2, pady=(4, 0))
+        self.name_box.bind("<<ComboboxSelected>>", self.change_language)
+        self.update_name_box()
 
         paths = ttk.Frame(form)
         paths.grid(row=1, column=0, sticky="ew")
@@ -179,19 +188,32 @@ class RecoveryApp:
         self.labels[control] = key
         return control
 
+    def update_name_box(self):
+        tr = self.tr
+        self.name_box.configure(values=(LANGUAGES[tr.code], tr["englishNames"], tr["bothNames"])
+                                if tr.code != "en" else ("English",))
+        self.name_box.current(NAME_MODES.index(tr.name_mode) if tr.code != "en" else 0)
+
     def change_language(self, *_):
         if self.task is not None:
             return
         lang = next(code for code, name in LANGUAGES.items() if name == self.language_box.get())
-        if lang == self.tr.code:
+        mode = NAME_MODES[self.name_box.current()] if self.tr.code != "en" else self.tr.name_mode
+        previous = self.tr
+        if lang == previous.code and mode == previous.name_mode:
             return
         try:
-            self.tr = Translation(lang)
+            self.tr = Translation(lang, mode)
         except (OSError, ValueError, KeyError):
             self.language_box.set(LANGUAGES[self.tr.code])
+            self.update_name_box()
             self.status.set(self.tr["missing"])
             return
-        remember_language(lang)
+        if lang != previous.code:
+            remember_language(lang)
+        if mode != previous.name_mode:
+            remember_name_mode(mode)
+        self.update_name_box()
         for widget, key in self.labels.items():
             widget.configure(text=self.tr[key])
         self.tabs.tab(0, text=self.tr["repairs"])
@@ -336,6 +358,7 @@ class RecoveryApp:
 
     def refresh(self, *_):
         self.language_box.configure(state="readonly" if self.task is None else "disabled")
+        self.name_box.configure(state="readonly" if self.task is None and self.tr.code != "en" else "disabled")
         can_inspect = self.task is None and bool(self.source.get())
         selection = self.trial_selection()
         reviewed = self.preview is not None and self.preview[:2] == (selection, self.source_hash)

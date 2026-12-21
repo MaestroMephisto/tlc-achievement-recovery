@@ -28,7 +28,11 @@
     "athraMissing": "Éruptions d’Athra non enregistrées",
     "athraNone": "La sauvegarde n’indique aucune condition d’Athra en attente.",
     "athraUnavailable": "Impossible de lire la progression des éruptions d’Athra.",
-    "coverageExperimental": "Expérimental"
+    "coverageExperimental": "Expérimental",
+    "achievementNames": "Noms des succès",
+    "englishNames": "Anglais",
+    "bothNames": "Les deux",
+    "namesHelp": "Si Ubisoft Connect affiche les succès en anglais, choisis Anglais ou Les deux. Les noms des défis Core restent en anglais."
   },
   "trialActions": {
     "deadly-trap": "Tuez un ennemi en le projetant sur des piques.",

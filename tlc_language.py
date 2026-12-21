@@ -8,6 +8,7 @@ import unicodedata
 from zipfile import BadZipFile
 
 LANGUAGES = {"en": "English", "it": "Italiano", "fr": "Français", "de": "Deutsch", "es": "Español"}
+NAME_MODES = ("local", "en", "both")
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web" / "src"
 CORE = {"silver-claw": "The Silver Claw (Ubisoft Core)", "mixologist": "Mixologist (Ubisoft Core)"}
@@ -30,6 +31,16 @@ def preference_file():
     return (Path(directory) if directory else Path.home() / ".config") / "TLC-Recovery" / "language.txt"
 
 
+def initial_name_mode():
+    try:
+        mode = preference_file().with_name("titles.txt").read_text(encoding="utf-8").strip()
+        if mode in NAME_MODES:
+            return mode
+    except (OSError, UnicodeError, RuntimeError):
+        pass
+    return "local"
+
+
 def initial_language():
     try:
         saved = preference_file().read_text(encoding="utf-8").strip()
@@ -41,11 +52,19 @@ def initial_language():
     return language if language in LANGUAGES else "en"
 
 
+def remember_name_mode(mode):
+    if mode in NAME_MODES:
+        _store(mode, "titles.txt")
+
+
 def remember_language(code):
-    if code not in LANGUAGES:
-        return
+    if code in LANGUAGES:
+        _store(code, "language.txt")
+
+
+def _store(code, filename):
     try:
-        path = preference_file()
+        path = preference_file().with_name(filename)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(code, encoding="utf-8")
     except (OSError, RuntimeError):
@@ -58,7 +77,8 @@ def sort_key(title):
 
 
 class Translation:
-    def __init__(self, code):
+    def __init__(self, code, name_mode="local"):
+        self.name_mode = name_mode if name_mode in NAME_MODES else "local"
         self.code = code if code in LANGUAGES else "en"
         filename = self.code + ".json"
 
@@ -70,9 +90,17 @@ class Translation:
         self.steps = shared["steps"]
         self.actions = shared["trialActions"]
         titles = read(WEB / "steam-titles.json")
-        self.names = {key: row[self.code] for key, row in titles.items()}
-        self.steam_names = {row["en"]: row[self.code] for row in titles.values()}
+        self.names = {key: self._title(row) for key, row in titles.items()}
+        self.steam_names = {row["en"]: self.names[key] for key, row in titles.items()}
         self.names.update(CORE)
+
+    def _title(self, row):
+        local = row[self.code]
+        if self.name_mode == "en":
+            return row["en"]
+        if self.name_mode == "both" and local != row["en"]:
+            return f"{local} ({row['en']})"
+        return local
 
     def __getitem__(self, key):
         return self.text[key]

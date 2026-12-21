@@ -269,3 +269,12 @@ test("all Steam titles have unique local names and Core challenges keep their ow
     }
     assert.equal(localeFor("it").titleFor("time-served"), "Ora d'aria");
 });
+
+test("English titles are independent of UI text and never duplicated or applied to Core", () => {
+    const it = localeFor("it", "en");
+    assert.equal(it.titleFor("time-served"), "Time Served");
+    assert.equal(it.text.language, "Lingua");
+    assert.equal(localeFor("it", "both").titleFor("time-served"), "Ora d'aria (Time Served)");
+    assert.equal(localeFor("en", "both").titleFor("time-served"), "Time Served");
+    assert.equal(localeFor("it", "both").titleFor("mixologist", "Mixologist"), "Mixologist");
+});

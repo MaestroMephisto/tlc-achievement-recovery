@@ -28,7 +28,11 @@
     "athraMissing": "Nicht erfasste Athra-Wogen",
     "athraNone": "Der Spielstand enthält keine offenen Athra-Bedingungen.",
     "athraUnavailable": "Der Athra-Fortschritt konnte nicht gelesen werden.",
-    "coverageExperimental": "Experimentell"
+    "coverageExperimental": "Experimentell",
+    "achievementNames": "Erfolgsnamen",
+    "englishNames": "Englisch",
+    "bothNames": "Beide",
+    "namesHelp": "Zeigt Ubisoft Connect die Erfolge auf Englisch an, wähle Englisch oder Beide. Die Namen der Core-Herausforderungen bleiben auf Englisch."
   },
   "trialActions": {
     "deadly-trap": "Töte einen Gegner, indem du ihn in Stacheln wirfst.",

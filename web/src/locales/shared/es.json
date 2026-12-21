@@ -28,7 +28,11 @@
     "athraMissing": "Ondas de Athra sin registrar",
     "athraNone": "El guardado no muestra condiciones de Athra pendientes.",
     "athraUnavailable": "No se ha podido leer el progreso de las Ondas de Athra.",
-    "coverageExperimental": "Experimental"
+    "coverageExperimental": "Experimental",
+    "achievementNames": "Nombres de logros",
+    "englishNames": "Inglés",
+    "bothNames": "Ambos",
+    "namesHelp": "Si Ubisoft Connect muestra los logros en inglés, elige Inglés o Ambos. Los nombres de los desafíos Core se mantienen en inglés."
   },
   "trialActions": {
     "deadly-trap": "Elimina a un enemigo lanzándolo contra unos pinchos.",

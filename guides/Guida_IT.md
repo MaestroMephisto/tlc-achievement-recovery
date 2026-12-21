@@ -98,7 +98,7 @@ Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per
 
 Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#graphical-interface)
 
-L’app desktop parte nella lingua del sistema, se disponibile. Usa **Lingua** per scegliere la stessa lingua di Steam. Entrambe le app mostrano i nomi degli achievement di Steam nella lingua selezionata. I nomi delle sfide Core di Ubisoft Connect restano in inglese.
+L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Connect ti mostra gli achievement in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser apri lo ZIP e cerca il menu accanto al filtro degli obiettivi in **Analizza**. I nomi delle sfide Core restano in inglese.
 
 1. Scegli lo ZIP originale dello slot in **ZIP originale** e premi **Analizza salvataggio**. Controlla sulla piattaforma se l’obiettivo è ancora bloccato.
 2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Procedure verificate**.
