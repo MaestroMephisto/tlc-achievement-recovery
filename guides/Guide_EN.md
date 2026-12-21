@@ -78,7 +78,7 @@ On Windows, use File Explorer’s ZIP compression, PowerShell 7 or 7-Zip. `Compr
 
 One slot can contain several `Save_…` folders. The number in `lastSavedFolder.txt` matches the part after `Save_` in the folder the game loads. Modification dates alone can be misleading.
 
-**Cloud precautions:** use only one device during recovery. Do not upload a test save to Ubisoft's in-game cloud or allow another device to replace your backup. If cloud or OneDrive synchronization interferes, temporarily stop that synchronization and keep a separate offline copy of the original. Steam/Ubisoft Connect still need to be online and signed in when you want to check awards.
+Use one device during the test. Keep Steam and Ubisoft Connect signed in to check the award. Do not upload the test slot to Ubisoft’s in-game cloud.
 
 ## 2. Inspect your slot and prepare a test
 
@@ -110,7 +110,9 @@ All my saves already record Uvishka’s defeat and the end of **A Snake in the G
 
 ### Using the desktop app
 
-On Windows x64, choose the portable **EXE** or the **MSI** installer from the [latest release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Both include Python. If you prefer Python or use macOS or Linux, follow the ZIP instructions below.
+On Windows x64, choose the portable **EXE** or the **MSI** installer from the [latest release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Both include Python and Tkinter. Neither package is digitally signed, so Windows may show an unknown publisher warning.
+
+If you prefer Python or use macOS or Linux, follow the ZIP instructions below.
 
 Download [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) and extract it with its folder structure intact. [Desktop setup](../README.md#graphical-interface)
 
@@ -181,7 +183,7 @@ Go to the Mage in the Haven and purchase the three efficiency upgrades again. My
 1. Load it and see whether the missing award is triggered.
 2. If not, defeat **one** of the restored warriors: the one in the Depths or the one in the Tower of Silence.
 3. I unlocked the achievement by defeating the warrior in the **Tower of Silence**.
-4. Once the achievement unlocks, restore your original save.
+4. Restore your original save after checking the result, even if the achievement stays locked.
 
 When I first respawned and defeated both warriors, I received duplicate insignias and the achievement stayed locked. Rolling back the quest to before its first-warrior checks and clearing the accumulated insignias finally worked. I still don’t know which change was decisive. On desktop, select this procedure under **Repairs to replay**.
 
@@ -191,11 +193,11 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 
 1. With the game fully closed, extract the generated ZIP to a temporary directory.
 2. Move your current slot folder out of `Saves` to a safe place outside OneDrive. Copy the complete test `SaveSlotN` folder into the correct `Saves` directory. Do not create a nested `SaveSlot1/SaveSlot1` folder.
-3. Start the game with Steam and Ubisoft Connect signed in. Load the slot, and perform the action specified for that repair.
+3. Start the game and load the test slot. If it fails to load, go straight to step 5. Otherwise, follow the instructions for that objective, including any suggested retries.
 4. Check the actual platform achievement or Core challenge. For a Steam achievement, verify it in both Steam and Ubisoft Connect if you use both. Core challenges are Ubisoft-specific.
-5. Exit the game completely. Move the test slot out of `Saves` before putting the original folder back. **Never merge the two folders.** Check that `lastSavedFolder.txt` matches your backup and that the original slot loads before resuming normal play or cloud transfers.
+5. Whatever the result, quit the game completely. Move the test slot folder out of `Saves` before putting the original folder back. **Never merge the two folders.** Check that `lastSavedFolder.txt` matches your backup and that the original slot loads before resuming normal play or cloud transfers.
 
-If the title does not load or the objective remains locked, restore your original immediately. Save edits are version-dependent, and there is no guarantee every account or progression state will behave as mine did.
+Progress made on the test copy will be lost when you restore the original. Achievements already registered by the platform should stay unlocked. Results may vary with the game version and your progress.
 
 ## 5. Technical details for anyone investigating the bug
 

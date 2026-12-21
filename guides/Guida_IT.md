@@ -78,7 +78,7 @@ Su Windows usa la compressione ZIP di Esplora file, PowerShell 7 o 7-Zip. Il com
 
 All’interno di uno slot puoi trovare più cartelle `Save_…`. Il numero in `lastSavedFolder.txt` corrisponde alla parte dopo `Save_` nel nome della cartella che il gioco carica. La sola data di modifica può trarre in inganno.
 
-Durante le prove usa un solo dispositivo. Non caricare la copia di prova nel cloud interno di Ubisoft. Se OneDrive sincronizza Documenti, sospendi la sincronizzazione prima di installare la copia e riprendila dopo aver verificato il ripristino dell’originale. Lascia Steam e Ubisoft Connect connessi per registrare gli achievement.
+Durante la prova usa un solo dispositivo. Lascia Steam e Ubisoft Connect connessi per verificare lo sblocco. Non caricare lo slot di prova nel cloud interno di Ubisoft.
 
 ## 2. Analizzare lo slot e preparare una prova
 
@@ -108,7 +108,9 @@ In tutti i miei salvataggi avevo già sconfitto Uvishka e completato **Una serpe
 
 ### Se preferisci l’interfaccia desktop
 
-Su Windows a 64 bit puoi scegliere tra **EXE** portatile e installer **MSI** nell’[ultima release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Entrambi includono Python. Se preferisci usare la tua installazione di Python o usi macOS o Linux, segui le istruzioni per lo ZIP.
+Su Windows a 64 bit puoi scegliere tra **EXE** portatile e installer **MSI** nell’[ultima release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Entrambi includono Python e Tkinter. I due pacchetti sono privi di firma digitale, quindi Windows potrebbe mostrare un avviso di autore sconosciuto.
+
+Se preferisci usare la tua installazione di Python o usi macOS o Linux, segui le istruzioni per lo ZIP.
 
 Scarica [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) ed estrailo mantenendo la struttura delle cartelle. [Come avviare l’app desktop](../README.md#app-desktop)
 
@@ -183,11 +185,11 @@ Quando ho sconfitto di nuovo due guerrieri a missione già conclusa, ho ottenuto
 1. Chiudi completamente il gioco.
 2. Estrai lo ZIP di test in una cartella temporanea.
 3. Sposta la cartella dello slot attuale fuori da `Saves`, in un posto sicuro fuori da OneDrive, quindi copia lo slot di test nella cartella `Saves` corretta. Evita cartelle annidate del tipo `SaveSlot1/SaveSlot1`.
-4. Avvia il gioco, carica la partita, esegui l'azione richiesta e controlla la lista achievement sulle piattaforme. Le sfide Core sono esclusive di Ubisoft.
-5. Chiudi il gioco e sposta lo slot di prova fuori da `Saves` prima di rimettere al suo posto la cartella originale. **Non unire le due cartelle.**
-6. Controlla che `lastSavedFolder.txt` coincida con quello del backup e che lo slot originale si carichi prima di continuare a giocare o riattivare la sincronizzazione.
+4. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 5. Altrimenti segui le istruzioni per l’obiettivo, ripeti l’azione se indicato e verifica il risultato sulla piattaforma. Per le sfide Core controlla Ubisoft Connect.
+5. Qualunque sia l’esito, chiudi il gioco e sposta lo slot di prova fuori da `Saves` prima di rimettere al suo posto la cartella originale. **Non unire le due cartelle.**
+6. Controlla che `lastSavedFolder.txt` coincida con quello del backup e che lo slot originale si carichi prima di continuare a giocare.
 
-Gli achievement già registrati sulla piattaforma dovrebbero restare sbloccati quando ripristini l’originale. Torna sempre al backup iniziale, anche se la prova non ha funzionato. I progressi fatti sulla copia di prova andranno persi.
+I progressi fatti sulla copia di prova andranno persi. Gli achievement già registrati sulla piattaforma dovrebbero restare sbloccati quando ripristini l’originale.
 
 ## Altri obiettivi bloccati
 
@@ -202,7 +204,7 @@ Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristin
 ### Controlli utili
 
 1. **Controlla entrambe le piattaforme.** Se Ubisoft Connect mostra l’achievement come già sbloccato e Steam lo mostra ancora bloccato, riavvia il gioco online con gli account collegati che usi di solito. Le sfide Core si controllano nella scheda Core di Ubisoft Connect.
-2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Tieni la copia di prova fuori dal cloud e ripristina lo slot attuale dopo la verifica.
+2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Non caricare la copia di prova nel cloud interno di Ubisoft. Ripristina lo slot attuale dopo la verifica.
 3. **Confronta le istantanee.** Nel browser usa **Confronta** con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
 
 Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco, metodo scelto e azione eseguita. Dimmi se lo slot si è caricato e cosa vedevi su ciascuna piattaforma prima e dopo. Tieni privati ZIP, confronti completi e identificativi account. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) · [Modello di segnalazione in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report)
@@ -211,7 +213,9 @@ Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco,
 
 Nell’[indagine tecnica in inglese](../docs/SAVE_INVESTIGATION.md) trovi i due contatori dei cristalli, i tentativi falliti e il metodo per indagare su un altro achievement.
 
-Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058, 1.066 e 17 (quest'ultimo nei dati decompressi).
+Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058 e 1.066 (64 bit ciascuna) e all’offset 17 nei dati decompressi (32 bit).
+
+Lo stato esterno della missione (`m_currentState`) può essere `DataNotLoaded` anche a missione completata. Per verificarne i progressi, controlla l’elemento radice (ID 0) e i singoli passaggi in `m_questElementsFlatList`.
 
 Entrambe le versioni rileggono il JSON modificato e verificano che nell’archivio sia cambiato solo il contenuto del file `.AlkSave` attivo. La versione desktop controlla anche che l’hash SHA-256 dello ZIP originale sia rimasto identico. Solo la prova in gioco può confermare lo sblocco sulla piattaforma.
 

@@ -74,7 +74,9 @@ Sous Linux ou sur Steam Deck, le chemin Windows se trouve dans le préfixe Proto
 
 Sous Windows, utilisez la compression ZIP de l’Explorateur de fichiers, PowerShell 7 ou 7-Zip. La commande `Compress-Archive` de Windows PowerShell 5.1 peut mettre des barres obliques inverses dans les chemins de l’archive, que l’outil refuse.
 
-Le nombre dans `lastSavedFolder.txt` correspond à celui qui suit `Save_` dans le nom du dossier que le jeu charge. La date de modification d’un fichier n’est pas suffisante pour le déterminer. Utilisez un seul appareil pendant le test et évitez d’envoyer la sauvegarde de test dans le cloud. Si OneDrive ou un autre service interfère, mettez cette synchronisation en pause et gardez une copie de secours indépendante. Laissez Steam et Ubisoft Connect connectés pour la vérification des récompenses.
+Le nombre dans `lastSavedFolder.txt` correspond à celui qui suit `Save_` dans le nom du dossier que le jeu charge. La date de modification d’un fichier n’est pas suffisante pour le déterminer.
+
+Utilisez un seul appareil pendant le test. Restez connecté à Steam et à Ubisoft Connect pour vérifier les récompenses. N’envoyez pas la copie de test dans le cloud d’Ubisoft depuis le jeu.
 
 ## 2. Examiner la sauvegarde et préparer un essai
 
@@ -106,7 +108,9 @@ Dans toutes mes sauvegardes, j’avais déjà vaincu Uvishka et terminé la quê
 
 ### Avec l’application de bureau
 
-Sous Windows 64 bits, choisissez le fichier **EXE** portable ou le programme d’installation **MSI** dans la [dernière version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Les deux incluent Python. Sous macOS ou Linux, ou si vous préférez utiliser votre propre installation de Python, suivez les instructions pour le ZIP.
+Sous Windows 64 bits, choisissez le fichier **EXE** portable ou le programme d’installation **MSI** dans la [dernière version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Les deux incluent Python et Tkinter. Comme aucun des deux fichiers ne porte de signature numérique, Windows peut signaler que l’éditeur est inconnu.
+
+Sous macOS ou Linux, ou si vous préférez utiliser votre propre installation de Python, suivez les instructions pour le ZIP.
 
 Téléchargez [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) et décompressez l’archive en conservant l’arborescence des dossiers. [Lancer l’application de bureau](../README.md#graphical-interface)
 
@@ -176,11 +180,11 @@ En faisant réapparaître les guerriers, j’ai d’abord obtenu des insignes en
 
 1. Fermez le jeu et extrayez le ZIP de test dans un dossier temporaire.
 2. Déplacez le dossier actuel en lieu sûr, hors de `Saves` et de OneDrive. Copiez le dossier de test `SaveSlotN` entier dans `Saves`. Évitez une arborescence comme `SaveSlot1/SaveSlot1`.
-3. Lancez le jeu avec Steam et Ubisoft Connect connectés. Chargez l’emplacement et effectuez l’action qui correspond à la réparation.
+3. Lancez le jeu et chargez la sauvegarde de test. Si le chargement échoue, passez directement à l’étape 5. Sinon, suivez les instructions de l’objectif et répétez l’action si la procédure le prévoit.
 4. Vérifiez la récompense sur la plateforme concernée. Les défis Core se trouvent dans Ubisoft Connect.
-5. Quittez complètement le jeu. Déplacez le dossier de test hors de `Saves` avant de remettre le dossier d’origine. **Ne fusionnez jamais les deux dossiers.** Comparez `lastSavedFolder.txt` avec celui de la copie de secours. Vérifiez que le jeu charge la sauvegarde d’origine avant de reprendre votre partie ou les transferts par le cloud.
+5. Quel que soit le résultat, fermez le jeu. Déplacez le dossier de test hors de `Saves` avant de remettre le dossier d’origine. **Ne fusionnez jamais les deux dossiers.** Comparez `lastSavedFolder.txt` avec celui de la copie de secours. Vérifiez que le jeu charge la sauvegarde d’origine avant de reprendre votre partie ou les transferts par le cloud.
 
-Restaurez immédiatement l’original si le jeu ne charge pas la sauvegarde de test ou si le succès reste bloqué.
+En restaurant la sauvegarde d’origine, vous perdrez les progrès réalisés sur la copie de test. Les succès déjà enregistrés par la plateforme devraient rester débloqués.
 
 ## 5. Détails techniques
 
@@ -197,7 +201,7 @@ Dans le format essayé, le fichier actif `.AlkSave` contient un en-tête de 1 07
 | La Mangeuse d'hommes | `!MANTICORE MANAGEMENT` | — |
 | Univers parallèle | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
-Les statistiques se trouvent dans le bloc GameStats de GameManager. Les éléments de quête figurent dans `m_questElementsFlatList`. Pour les réparations à compteur, l’élément d’identifiant 1 utilise `m_currentCount`. L’état extérieur `DataNotLoaded` de la quête est généralement conservé.
+Les statistiques se trouvent dans le bloc GameStats de GameManager. Les éléments de quête figurent dans `m_questElementsFlatList`. Pour les réparations à compteur, l’élément d’identifiant 1 utilise `m_currentCount`. Même si la quête est terminée, son champ `m_currentState` peut afficher `DataNotLoaded`. Vérifiez l’élément racine (ID 0) et chacune des étapes.
 
 Pour les boss, la condition de défaite enregistrée est conservée. La séquence principale est rouverte, l’action suivante repasse en attente avec `DataNotLoaded` et les actions ultérieures restent indisponibles jusqu’à son exécution. Pour le crabe, il faut aussi restaurer l’état d’apparition. Pour Mixologist, le stock de la Mage doit correspondre à l’inventaire et aux améliorations du joueur.
 

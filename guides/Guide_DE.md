@@ -74,7 +74,9 @@ Unter Linux oder auf dem Steam Deck findest du den Windows-Pfad im Proton-Präfi
 
 Nutze unter Windows die ZIP-Funktion des Explorers, PowerShell 7 oder 7-Zip. `Compress-Archive` unter Windows PowerShell 5.1 kann umgekehrte Schrägstriche in Archivpfade schreiben, die das Programm ablehnt.
 
-Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des Ordners, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus. Verwende für den Test nur ein Gerät und lade den Testspielstand nicht in die Cloud hoch. Bewahre das Backup separat auf, falls OneDrive oder eine andere Synchronisierung dazwischenfunkt. Für die spätere Prüfung der Auszeichnungen bleiben Steam und Ubisoft Connect angemeldet.
+Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des Ordners, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus.
+
+Verwende für den Test nur ein Gerät. Bleibe bei Steam und Ubisoft Connect angemeldet, um die Freischaltung zu prüfen. Lade den Testspielstand nicht über die Cloud-Funktion von Ubisoft im Spiel hoch.
 
 ## 2. Spielstand prüfen und einen Test vorbereiten
 
@@ -106,7 +108,9 @@ In allen meinen Spielständen war Uvishka bereits besiegt und die Quest abgeschl
 
 ### Mit der Desktop-Anwendung
 
-Unter Windows x64 kannst du in der [neuesten Version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) die portable **EXE** oder das **MSI**-Installationspaket wählen. Beide enthalten Python. Unter macOS oder Linux oder wenn du dein eigenes Python verwenden möchtest, folge der Anleitung für die ZIP-Datei.
+Unter Windows x64 kannst du in der [neuesten Version](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) die portable **EXE** oder das **MSI**-Installationspaket wählen. Beide enthalten Python und Tkinter. Da beide Pakete ohne digitale Signatur ausgeliefert werden, zeigt Windows möglicherweise eine Warnung wegen eines unbekannten Herausgebers an.
+
+Unter macOS oder Linux oder wenn du dein eigenes Python verwenden möchtest, folge der Anleitung für die ZIP-Datei.
 
 Lade [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. [Desktop-Anwendung starten](../README.md#graphical-interface)
 
@@ -176,11 +180,11 @@ Das bloße Wiederherstellen der Krieger brachte bei meinem Versuch doppelte Abze
 
 1. Beende das Spiel und entpacke das erzeugte ZIP in einen temporären Ordner.
 2. Verschiebe den aktuellen Slot aus `Saves` an einen sicheren Ort außerhalb von OneDrive. Kopiere den vollständigen Testordner `SaveSlotN` in `Saves`. Vermeide eine Verschachtelung wie `SaveSlot1/SaveSlot1`.
-3. Starte das Spiel mit angemeldetem Steam und Ubisoft Connect. Lade den Slot und führe die zur Reparatur passende Aktion aus.
+3. Starte das Spiel und lade den Testspielstand. Falls er sich nicht laden lässt, gehe direkt zu Schritt 5. Folge andernfalls der Anleitung für dein Ziel und wiederhole die Aktion, falls angegeben.
 4. Überprüfe den tatsächlichen Erfolg bzw. die Core-Herausforderung auf der jeweiligen Plattform. Core-Herausforderungen findest du bei Ubisoft Connect.
-5. Beende das Spiel vollständig. Verschiebe den Testslot aus `Saves`, bevor du den Originalordner zurückkopierst. **Führe die Ordner nie zusammen.** Vergleiche `lastSavedFolder.txt` mit der Sicherung. Prüfe, ob dieser geladen werden kann, bevor du regulär weiterspielst oder Cloud-Übertragungen fortsetzt.
+5. Beende das Spiel unabhängig vom Ergebnis. Verschiebe den Testordner aus `Saves`, bevor du den Originalordner zurückkopierst. **Führe die Ordner nie zusammen.** Vergleiche `lastSavedFolder.txt` mit der Sicherung. Prüfe, ob sich der ursprüngliche Spielstand laden lässt, bevor du weiterspielst oder wieder Spielstände über die Cloud überträgst.
 
-Stelle das Original sofort wieder her, wenn das Spiel den Testslot nicht lädt oder die Auszeichnung ausbleibt.
+Beim Wiederherstellen des Originals gehen die Fortschritte aus der Testkopie verloren. Erfolge, die auf der Plattform bereits registriert sind, sollten freigeschaltet bleiben.
 
 ## 5. Technische Details
 
@@ -197,7 +201,7 @@ Die aktive `.AlkSave`-Datei im erprobten Format besteht aus einem 1.074 Byte lan
 | Der Menschenfresser | `!MANTICORE MANAGEMENT` | — |
 | Paralleluniversum | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
-Die Statistiken liegen im GameStats-Frame des GameManager. Quest-Elemente stehen in `m_questElementsFlatList`. Bei Zählerreparaturen verwendet Element 1 `m_currentCount`. Der äußere Queststatus `DataNotLoaded` bleibt dabei üblicherweise erhalten.
+Die Statistiken liegen im GameStats-Frame des GameManager. Quest-Elemente stehen in `m_questElementsFlatList`. Bei Zählerreparaturen verwendet Element 1 `m_currentCount`. Auch bei einer abgeschlossenen Quest kann das Feld `m_currentState` der Quest selbst den Wert `DataNotLoaded` haben. Prüfe das Wurzelelement (ID 0) und die einzelnen Schritte.
 
 Bei Bossen bleibt die abgeschlossene Todesbedingung erhalten. Die Elternsequenz wird wieder geöffnet; die nächste Aktion wird mit `DataNotLoaded` ausstehend und spätere Aktionen bleiben bis zur Ausführung gesperrt. Bei der Krabbe muss auch der gespeicherte Spawn-Zustand zurückgesetzt werden. Bei Mixologist müssen Inventarfortschritt und Händlerbestand übereinstimmen.
 

@@ -81,11 +81,11 @@ The file names include the version. The Windows packages are unsigned, so Window
 
 ### Test and restore
 
-A test may repeat other quest events or fail to load. Keep the test copy out of Ubisoft’s cloud. If OneDrive syncs your saves, pause it during the test. Keep Steam and Ubisoft Connect online.
+A test may repeat other quest events or fail to load. Use one device and keep Steam and Ubisoft Connect online. Do not upload the test slot to Ubisoft’s in-game cloud.
 
-1. With the game closed, extract the test ZIP separately. Move your original slot somewhere safe outside `Saves` and OneDrive, then put the test slot in its place.
-2. Load the copy, perform the suggested action and check the platform.
-3. Quit the game, move the test slot out and **restore the original without merging folders**, even if the award stayed locked. Check that the original loads before resuming sync. Start each new test from the original ZIP.
+1. With the game closed, extract the test ZIP into a temporary folder. Move your original slot somewhere safe outside `Saves` and OneDrive, then put the test slot in its place.
+2. Start the game and load the test slot. If it fails to load, go straight to step 3. Otherwise, follow the instructions for that objective, including any suggested retries, and check the result on the platform.
+3. Quit the game, move the test slot out of `Saves` and **restore the original without merging folders**, even if the award stayed locked. Check that the original loads before continuing. Progress made on the test copy will be lost. Start each new test from the original ZIP.
 
 [Full restoration instructions](guides/Guide_EN.md#4-install-the-test-verify-then-restore) · [Report a result](#help-investigate-a-missing-award) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
 
@@ -165,11 +165,11 @@ I nomi dei file includono la versione. I pacchetti Windows non hanno una firma d
 
 ### Prova e ripristino
 
-La copia potrebbe far ripartire altri eventi o non caricarsi. Tienila fuori dal cloud di Ubisoft. Se OneDrive sincronizza i salvataggi, sospendilo durante la prova. Lascia Steam e Ubisoft Connect connessi.
+La copia potrebbe far ripartire altri eventi o non caricarsi. Usa un solo dispositivo e lascia Steam e Ubisoft Connect connessi. Non caricare lo slot di prova nel cloud interno di Ubisoft.
 
 1. A gioco chiuso, estrai lo ZIP di prova in una cartella temporanea. Sposta lo slot originale in un posto sicuro fuori da `Saves` e da OneDrive, poi metti al suo posto lo slot di prova.
-2. Carica la copia, esegui l’azione indicata e controlla il risultato sulla piattaforma.
-3. Chiudi il gioco, sposta lo slot di prova fuori da `Saves` e **rimetti al suo posto l’originale senza unire le cartelle**, anche se l’achievement è rimasto bloccato. Verifica che la partita originale si carichi prima di riattivare la sincronizzazione. Per ogni nuovo tentativo riparti dallo ZIP originale.
+2. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 3. Altrimenti segui le istruzioni per l’obiettivo, ripeti l’azione se indicato e controlla il risultato sulla piattaforma.
+3. Chiudi il gioco, sposta lo slot di prova fuori da `Saves` e **rimetti al suo posto l’originale senza unire le cartelle**, anche se l’achievement è rimasto bloccato. Verifica che la partita originale si carichi prima di continuare. I progressi fatti sulla copia di prova andranno persi. Per ogni nuova prova riparti dallo ZIP originale.
 
 [Procedura completa di ripristino](guides/Guida_IT.md#4-caricare-il-file-modificato-e-ripristinare-quello-originale) · [Esempi di prove alternative](guides/Guida_IT.md#altri-obiettivi-bloccati)
 

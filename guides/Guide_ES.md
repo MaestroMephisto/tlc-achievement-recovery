@@ -74,7 +74,9 @@ En Linux o Steam Deck, la ruta de Windows se encuentra en el prefijo de Proton d
 
 En Windows, usa la opción de compresión ZIP del Explorador de archivos, PowerShell 7 o 7-Zip. `Compress-Archive` en Windows PowerShell 5.1 puede escribir barras invertidas en las rutas del ZIP, que el programa rechaza.
 
-El número de `lastSavedFolder.txt` coincide con el que aparece después de `Save_` en el nombre de la carpeta que carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
+El número de `lastSavedFolder.txt` coincide con el que aparece después de `Save_` en el nombre de la carpeta que carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla.
+
+Usa un solo dispositivo durante la prueba. Mantén iniciadas las sesiones de Steam y Ubisoft Connect para comprobar las recompensas. No subas la copia de prueba a la nube de Ubisoft desde el juego.
 
 ## 2. Examina tu partida y prepara una prueba
 
@@ -106,7 +108,9 @@ En todas mis partidas ya había derrotado a Uvishka y terminado la misión. No t
 
 ### Con la aplicación de escritorio
 
-En Windows de 64 bits, elige el **EXE** portátil o el instalador **MSI** de la [última versión](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Ambos incluyen Python. Si usas macOS o Linux o prefieres tu propia instalación de Python, sigue las instrucciones para el ZIP.
+En Windows de 64 bits, elige el **EXE** portátil o el instalador **MSI** de la [última versión](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest). Ambos incluyen Python y Tkinter. Los dos paquetes carecen de firma digital, por lo que Windows puede advertirte de que el editor es desconocido.
+
+Si usas macOS o Linux o prefieres tu propia instalación de Python, sigue las instrucciones para el ZIP.
 
 Descarga [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest/download/TLC-Recovery-Desktop.zip) y extrae el contenido conservando la estructura de carpetas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
 
@@ -176,11 +180,11 @@ Cuando hice reaparecer a los guerreros y los derroté de nuevo, solo obtuve insi
 
 1. Con el juego cerrado, extrae el ZIP de prueba en una carpeta temporal.
 2. Mueve la carpeta de la ranura actual a un lugar seguro fuera de `Saves` y de OneDrive. Copia la carpeta completa de prueba `SaveSlotN` en `Saves`. Evita una carpeta anidada como `SaveSlot1/SaveSlot1`.
-3. Inicia el juego con Steam y Ubisoft Connect conectados. Carga la ranura y realiza la acción que corresponda a la reparación.
+3. Inicia el juego e intenta cargar la partida de prueba. Si no se carga, pasa directamente al paso 5. Si se carga, sigue las instrucciones del objetivo y repite la acción cuando se indique.
 4. Comprueba el logro en la plataforma correspondiente. Los desafíos Core se consultan en Ubisoft Connect.
-5. Sal del juego por completo. Mueve la carpeta de prueba fuera de `Saves` antes de volver a colocar la original. **No combines las carpetas.** Compara `lastSavedFolder.txt` con el de la copia de seguridad. Comprueba que se carga antes de volver a jugar o reanudar las transferencias por la nube.
+5. Sea cual sea el resultado, cierra el juego. Mueve la carpeta de prueba fuera de `Saves` antes de volver a colocar la original. **No combines las carpetas.** Compara `lastSavedFolder.txt` con el de la copia de seguridad. Comprueba que se carga la partida original antes de seguir jugando o reanudar las transferencias a través de la nube.
 
-Restaura el original de inmediato si el juego no carga la copia de prueba o el logro sigue bloqueado.
+Al restaurar la partida original se perderán los avances de la copia de prueba. Los logros que la plataforma ya haya registrado deberían seguir desbloqueados.
 
 ## 5. Detalles técnicos
 
@@ -197,7 +201,7 @@ El archivo `.AlkSave` activo del formato probado contiene una cabecera externa d
 | Devorahombres | `!MANTICORE MANAGEMENT` | — |
 | Universo paralelo | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
-Las estadísticas están en el bloque GameStats de GameManager. Los elementos de misión aparecen en `m_questElementsFlatList`. En las reparaciones con contador, el elemento 1 usa `m_currentCount`. El estado exterior de la misión `DataNotLoaded` suele conservarse.
+Las estadísticas están en el bloque GameStats de GameManager. Los elementos de misión aparecen en `m_questElementsFlatList`. En las reparaciones con contador, el elemento 1 usa `m_currentCount`. El campo `m_currentState` de la misión puede mostrar `DataNotLoaded` incluso si ya la has completado. Comprueba el elemento raíz (ID 0) y los pasos individuales.
 
 En los jefes se conserva la condición de derrota completada. Se reabre la secuencia principal y la acción siguiente queda pendiente con `DataNotLoaded`. Las posteriores quedan inactivas hasta que se ejecute esa acción. Para el cangrejo también hay que restaurar el estado de aparición. En Mixologist, las existencias de la Maga deben coincidir con el estado del inventario y de las mejoras del jugador.
 
