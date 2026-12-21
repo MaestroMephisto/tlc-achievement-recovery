@@ -5,7 +5,7 @@ import tempfile
 import time
 import unittest
 
-from test_recovery import fixture, write_fixture
+from test_recovery import element, fixture, quest, write_fixture
 from tlc_achievement_recovery import ATHRA, Save
 from tlc_recovery_gui import RecoveryApp, tk
 
@@ -47,6 +47,88 @@ class RecoveryAppTests(unittest.TestCase):
             time.sleep(0.01)
         self.assertIsNone(self.app.task, "GUI task did not finish")
         return self.app.report.get("1.0", "end-1c")
+
+    def select_jailer(self):
+        data = fixture()
+        quests = next(frame["m_Data"] for scene in data["m_list"] for entity in scene["m_entities"]
+                      for frame in entity.get("m_frames", []) if frame.get("@type", "").endswith("QuestSaveDataFrame"))
+        quests.append(quest("!Jailer Death Manager", [
+            element(0), element(1, "Boss Death"), element(2, "Achievement"),
+            element(3), element(4, "ContentSequenceOf_Test"),
+        ], m_GUID="6fd719fd24ad6de47bc239da093262fe"))
+        write_fixture(self.source, data=data)
+        app = self.app
+        app.source.set(str(self.source))
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        app.tabs.select(1)
+        self.window.update()
+        self.assertEqual(len(app.objective_box["values"]), 23)
+        app.objective_box.set("Time Served")
+        app.objective_box.event_generate("<<ComboboxSelected>>")
+        self.window.update()
+        self.assertEqual(len(app.method_box["values"]), 2)
+
+    def test_isolated_trial_with_preview_and_confirmation(self):
+        self.select_jailer()
+        app = self.app
+        original = self.source.read_bytes()
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.preview_button.invoke()
+        self.assertIn("Time Served", self.wait_for_report())
+        output = Path(app.destination.get())
+        self.assertFalse(output.exists())
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.confirmed.set(True)
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.risk.set(True)
+        app.repair_button.invoke()
+        self.assertIn("restore the original", self.wait_for_report())
+        first = Save(output).elements("!Jailer Death Manager")
+        self.assertEqual(first[1]["m_currentState"], "Ended")
+        self.assertEqual(first[2]["m_currentState"], "DataNotLoaded")
+        self.assertEqual(first[3]["m_currentState"], "Ended")
+        app.method_box.current(1)
+        app.method_box.event_generate("<<ComboboxSelected>>")
+        self.window.update()
+        self.assertFalse(app.confirmed.get() or app.risk.get())
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.preview_button.invoke()
+        self.wait_for_report()
+        app.confirmed.set(True)
+        app.risk.set(True)
+        app.repair_button.invoke()
+        self.wait_for_report()
+        second = Path(app.destination.get())
+        self.assertNotEqual(second, output)
+        self.assertEqual(Save(second).elements("!Jailer Death Manager")[3]["m_currentState"], "Unavailable")
+        self.assertEqual(self.source.read_bytes(), original)
+
+    def test_trial_rejects_replaced_source_and_clears_stale_state(self):
+        self.select_jailer()
+        app = self.app
+        app.preview_button.invoke()
+        self.wait_for_report()
+        write_fixture(self.source)
+        app.confirmed.set(True)
+        app.risk.set(True)
+        app.repair_button.invoke()
+        self.assertIn("changed", self.wait_for_report())
+        self.assertFalse(Path(app.destination.get()).exists())
+        app.source.set("")
+        self.assertTrue(app.preview_button.instate(["disabled"]))
+        self.assertFalse(app.confirmed.get() or app.risk.get())
+
+    def test_no_trial_on_incompatible_slot(self):
+        app = self.app
+        app.source.set(str(self.source))
+        app.tabs.select(1)
+        self.window.update()
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        self.assertTrue(app.preview_button.instate(["disabled"]))
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        self.assertFalse(app.method_box["values"])
 
     def test_inspect_confirm_and_create_zip_through_gui(self):
         original = self.source.read_bytes()

@@ -19,7 +19,7 @@ slot ZIP (SaveSlot1, 2 or 3)
           └─ GZIP ─► 21-byte prefix + UTF-8 JSON
 ```
 
-The pointer selects the active snapshot. Its timestamp stays text because it can exceed JavaScript's safe integer range. Analysis and comparison can open older snapshots, while repair always targets the active one.
+The pointer selects the active snapshot. Its timestamp stays text because it can exceed JavaScript's safe integer range. The browser can analyze and compare older snapshots. Both apps only edit the active snapshot on the test copy.
 
 In the [tested layout](TECHNICAL.md#archive-and-save-validation), two little-endian 64-bit lengths at offsets 1,058 and 1,066 give the decompressed and compressed sizes. A 32-bit JSON byte length sits at offset 17 of the decompressed block. The GZIP section is a single member with zero flags.
 
@@ -49,7 +49,7 @@ Platform progress is its own claim. In my case the challenge showed Mixologist a
 
 For the tested format, the quest container’s own `m_currentState` can stay at `DataNotLoaded` after the root element has ended. Compare the root and the relevant child conditions together. Air Dancer and the crystals quest also contain repeated action names, so keep each action’s ID.
 
-**Compare** aligns selected fields by persistent identity, with some name fallbacks and ambiguity warnings. It covers an allowlist, so fields such as spawn index lists or the new-item list are outside it. An empty comparison can still hide a relevant change.
+In the browser, **Compare** aligns selected fields by persistent identity, with some name fallbacks and ambiguity warnings. It covers an allowlist, so fields such as spawn index lists or the new-item list are outside it. An empty comparison can still hide a relevant change.
 
 <a name="crystals"></a>
 ## Worked example with All the Time in the World
@@ -102,7 +102,7 @@ I don’t know whether cloud transfers contributed to the other issues.
 
 I verified the structure of a **Time Served** test ZIP. I still need a result from a player whose achievement stayed locked after defeating the Jailer.
 
-The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death Manager`, quest GUID `6fd719fd24ad6de47bc239da093262fe`. The similarly named `Jailer Escape Management` tracks a different event. [`resolve` in trials.ts](../web/src/trials.ts) checks for a unique matching quest, the layout and the expected step names. For a fully completed matching sequence, the variants differ in one follow-up step.
+The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death Manager`, quest GUID `6fd719fd24ad6de47bc239da093262fe`. The similarly named `Jailer Escape Management` tracks a different event. The [browser code](../web/src/trials.ts) and [desktop module](../tlc_trials.py) check for a unique matching quest, the layout and the expected step names. For a fully completed matching sequence, the variants differ in one follow-up step.
 
 | `m_saveID` | Role | `replay` | `sequence` |
 |---|---|---|---|
@@ -111,9 +111,9 @@ The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death M
 | 2 | Achievement action | `DataNotLoaded` | `DataNotLoaded` |
 | 3 | Follow-up action | Leave unchanged | `Unavailable` |
 
-The table shows `m_currentState`. For steps it rewrites here, [`setState`](../web/src/recovery.ts) also sets `m_waitForCondition` to `false`, `m_logInfoState` to `NotStarted` and `m_currentCount` to zero. The death condition stays intact. If the follow-up is already unavailable, the browser omits the redundant second variant.
+The table shows `m_currentState`. For steps it rewrites here, [`setState`](../web/src/recovery.ts) also sets `m_waitForCondition` to `false`, `m_logInfoState` to `NotStarted` and `m_currentCount` to zero. The death condition stays intact. If the follow-up is already unavailable, both apps omit the redundant second variant.
 
-Try `replay` first. Only if the award stays locked, start again with the **original ZIP** and try `sequence` if offered. Report whether the copy loaded, whether the Jailer stayed defeated and which platform registered the achievement. Restoring your save does not reset a platform award, so once it unlocks you can’t test the other variant independently on that account.
+In the browser, mark the achievement **Still locked** in **Analyze**. On desktop, click **Inspect save** and choose **Time Served** under **Experimental**. Try `replay` first. Only if the award stays locked, start again with the **original ZIP** and try `sequence` if offered. Report whether the copy loaded, whether the Jailer stayed defeated and which platform registered the achievement. Restoring your save does not reset a platform award, so once it unlocks you can’t test the other variant independently on that account.
 
 <a name="extend"></a>
 ## Adding a diagnostic
@@ -125,7 +125,7 @@ Start with a read-only observation and treat a repair as a separate step.
 3. **Reject guesses.** A similar name is insufficient. `Jailer Escape Management` is a different event from Time Served's death manager, and `MindBling` belongs to DLC. Require exactly one match and report unknown otherwise.
 4. **Describe the evidence.** An observation profile identifies the local records. The evidence entries hold provenance, trial IDs and outcomes. Add them to the shared catalog and document which fields to preserve. [Catalog contract](DIAGNOSTIC_CATALOG.md) · [Catalog JSON](../web/src/objectives.json)
 5. **Test with synthetic data.** Include a positive case, a negative or control case, and missing or duplicate records.
-6. **Test edits on a copy.** Experimental trials are available in the browser. Keep Python and TypeScript in sync for established repairs.
+6. **Test edits on a copy.** Experimental trials are available in the browser and on the desktop app’s **Experimental** tab. Verify that Python and TypeScript propose the same changes for each method on the same input.
 7. **Verify outcomes separately.** Record file checks, game behavior and each platform's status.
 
 The [reporting guide](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) explains which details to send. For example, for **Deadly Trap** a useful comparison would follow one spike kill. Check the change to `m_currentCount` on step 1 and `m_value` on candidate statistic `-108326301`. Steps 2 and 4 share the same name in the expected layout, so include their IDs and states. If a record is missing, say so. Keep the underlying ZIP and full comparison private.
@@ -145,6 +145,7 @@ The [reporting guide](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) explains
 | [`recovery.ts`](../web/src/recovery.ts) | Browser repair rules |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Connects the browser operations |
 | [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Desktop controls and in-game instructions |
+| [`tlc_trials.py`](../tlc_trials.py) | Desktop experimental methods for the 23 base achievements |
 | [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Python reference engine shared by the desktop and command line |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Local validation and coverage report |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Python and TypeScript parity plus archive checks |

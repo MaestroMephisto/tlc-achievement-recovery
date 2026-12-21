@@ -1,10 +1,12 @@
 # Diagnostic catalog
 
-Open a slot ZIP to analyze its active snapshot. In **Analyze**, filter the catalog by Steam base game, *Mask of Darkness*, or Ubisoft Connect Core. The catalog lists 29 Steam base-game achievements, 11 DLC achievements, and 17 Core challenges. The view and labels are available in the five browser interface languages. Historical notes are shown in English. [Steam DLC catalogue](https://truesteamachievements.com/game/Prince-of-Persia-The-Lost-Crown/dlc)
+In the browser, open a slot ZIP to analyze its active snapshot. In **Analyze**, filter the catalog by Steam base game, *Mask of Darkness*, or Ubisoft Connect Core. The catalog lists 29 Steam base-game achievements, 11 DLC achievements, and 17 Core challenges. The view and labels are available in the five browser interface languages. Historical notes are shown in English. [Steam DLC catalogue](https://truesteamachievements.com/game/Prince-of-Persia-The-Lost-Crown/dlc)
 
 Each row separates save progress, diagnostic coverage and the platform status you choose. Check the award on its platform and mark it **Still locked** in the active snapshot. Choose an established repair or one experimental method and review it in **Repair**. Confirm that you earned the objective, have a backup and understand the risk before downloading the modified test ZIP. The app keeps platform declarations in memory for the current ZIP.
 
-From a source checkout, `python tlc_objective_catalog.py` validates the same catalog and lists its coverage. The adapter uses the Python standard library and reads just the local catalog. Save observations are available in the web interface.
+In the [current desktop app](TECHNICAL.md#desktop-setup), choose **Source ZIP** and click **Inspect save**. The **Repairs to replay** tab offers six base achievements and two Core challenges. For the other 23 base achievements, select one **Achievement** and **Method** under **Experimental**, then click **Preview**. Confirm the requirements, locked award, backup and risk before clicking **Create test ZIP**. Use the browser for the full catalog, snapshot comparison and JSON result reports.
+
+From a source checkout, `python tlc_objective_catalog.py` validates the shared catalog and lists its coverage. The adapter uses the Python standard library and reads just the local catalog. The `repair` command in `tlc_achievement_recovery.py` covers the eight established procedures.
 
 ## Coverage
 
@@ -18,7 +20,7 @@ An experimental mapping identifies candidate records for investigation. The play
 
 ### Test ZIPs from one save
 
-Six base achievements have an established ZIP procedure. The remaining 23 have **browser-only experimental edits**, including alternatives for **Warrior Within** if normal use of the missing surge fails. The following methods are available on matching completed records. Record matching does not prove that the game will replay an action. [Steam achievement requirements](https://steamcommunity.com/achievements/2751000)
+Six base achievements have an established ZIP procedure. The remaining 23 have **experimental edits in both the browser and the current desktop app**, including alternatives for **Warrior Within** if normal use of the missing surge fails. The following methods are available on matching completed records. Record matching does not prove that the game will replay an action. [Steam achievement requirements](https://steamcommunity.com/achievements/2751000)
 
 | Objectives | Independent experiments |
 |---|---|
@@ -29,11 +31,11 @@ Six base achievements have an established ZIP procedure. The remaining 23 have *
 | Cyra’s Last Hope, Spectre of the Seas | Replay the proposed action or reopen the visit and return to the location. The secret place quest is a particularly uncertain match for the herbalist’s camp. |
 | Warrior Within | Replay the statistics action or reopen only Shahbaz’ Spirit and use it in combat. The other nine uses stay recorded. |
 
-If the prerequisite is complete but the follow-up stalled, the app can retry the action alone. For a pending condition it can reload a waiting check while preserving its count. A missing, ambiguous or incompatible quest can prevent a trial. Always begin each variant from the same backed-up ZIP. The optional JSON result contains just `objectiveId`, `method` and `outcome`. Share it manually. Restore the original after every test.
+If the prerequisite is complete but the follow-up stalled, the app can retry the action alone. For a pending condition it can reload a waiting check while preserving its count. A missing, ambiguous or incompatible quest can prevent a trial. Always begin each variant from the same backed-up ZIP. The browser’s optional JSON result contains just `objectiveId`, `method` and `outcome`. Share it manually. Restore the original after every test.
 
 ### Mask of Darkness
 
-The author has yet to play the DLC. The six exploratory profiles show steps from the candidate quests when present. Completion of a DLC objective stays undetermined pending observation in-game. Start with *Total Recall* and compare two snapshots of the same slot taken immediately before and after collecting one memory fragment. Record the platform outcome separately. DLC repair procedures will follow game testing of reproducible cases.
+The author has yet to play the DLC. In the browser, the six exploratory profiles show steps from the candidate quests when present. Completion of a DLC objective stays undetermined pending observation in-game. Start with *Total Recall* and compare two snapshots of the same slot taken immediately before and after collecting one memory fragment. Record the platform outcome separately. DLC repair procedures will follow game testing of reproducible cases.
 
 ### Ubisoft Connect Core
 
@@ -52,7 +54,7 @@ The catalog displays the requirements in the five browser languages. The two ver
 
 - `web/src/objectives.json` defines scope, objectives and evidence using schema version 1. Its objective IDs are stable. A `repairId` points to one of the eight registered repairs. The loader validates this set against the registered repairs in Python and TypeScript.
 - `web/src/observations.ts` resolves candidate quest GUIDs exactly, identifies elements by save ID and looks up the two candidate statistics by signed ID. The Warrior Within profile uses the existing internal quest name and the prefix of its Athra conditions. Missing, ambiguous and unreadable records produce an unknown observation with a reason. `web/src/recovery-suggestions.ts` uses observations from the active snapshot to propose a method and list relevant steps. The proposal remains separate from the repair engine.
-- `web/src/trials.ts` resolves a base-game GUID, unique step IDs, expected sequence and action fields, then builds independent sets of edits. `web/src/worker-api.ts` returns the available methods on the active snapshot. Preview and download resolve the method again from the original ZIP and reject a trial combined with a standard repair. Technical details show each edited field. The eight established repairs keep their existing IDs and guards.
+- `web/src/trials.ts` in the browser and `tlc_trials.py` on desktop check the base-game quest GUID, unique step IDs, expected sequence and action fields before building independent edits. `web/src/worker-api.ts` returns the available methods on the active snapshot. Preview and download resolve the method again from the original ZIP and reject a trial combined with a standard repair. Technical details show each edited field. The eight established repairs keep their existing IDs and guards.
 - Each historical observation has an evidence ID, trial ID, objective ID, source type and outcome. The trial ID groups outcomes from the same combined attempt. A structural ZIP check uses the outcome `not-tested-in-game`. Historical successes and failures can coexist for the same objective.
 - The evidence summaries come from a single playthrough and a separate structural ZIP check. The source archives and derived private dataset stay outside distribution. The observed records describe the selected snapshot. Platform status is supplied by the player and starts as unknown.
 

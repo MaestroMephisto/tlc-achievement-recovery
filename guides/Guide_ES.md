@@ -86,15 +86,22 @@ Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Rec
 2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
 3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
-El navegador cubre los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales y solo están disponibles en el navegador. Para Warrior Within, prueba primero el poder de Athra que falta.
+Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para Warrior Within, prueba primero el poder de Athra que falta.
 
-Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. Indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
+Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
-Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo incluye los logros del DLC para investigarlos en modo de solo lectura.
+Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo del navegador incluye los logros del DLC para investigarlos en modo de solo lectura.
 
 ### Con la aplicación de escritorio
 
-La [aplicación de escritorio](../README.md#graphical-interface) ofrece los ocho procedimientos de las tablas anteriores. Elige el ZIP original en **Source ZIP** y pulsa **Inspect save**. Marca tu objetivo en **Repairs to replay**. Comprueba que **Test ZIP** tenga un nombre de archivo nuevo, confirma que ya cumpliste el objetivo y pulsa **Create test ZIP**. En **Report** verás los pasos que debes seguir en el juego.
+Descarga el [ZIP del proyecto completo](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) y extráelo conservando la estructura de carpetas. El paquete anterior v0.2.0 solo incluye los ocho procedimientos de las tablas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
+
+1. Elige el ZIP original de tu ranura en **Source ZIP** y pulsa **Inspect save**. Comprueba en la plataforma correspondiente si el objetivo sigue bloqueado.
+2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Repairs to replay**.
+3. Para los otros 23 logros del juego base, abre **Experimental**. Elige el logro en **Achievement** y un solo método en **Method**. Pulsa **Preview** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
+4. Comprueba que **Test ZIP** tenga un nombre de archivo nuevo. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Create test ZIP** y sigue las instrucciones de **Report**.
+
+Usa el navegador para comparar instantáneas, consultar el catálogo del DLC o descargar el informe de resultados en formato JSON.
 
 ### Cómo interpretar el resultado
 

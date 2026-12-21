@@ -16,7 +16,7 @@ Per altri obiettivi ho dovuto ripetere un’azione o un combattimento. In tutto 
 
 Giocavo su PC e su una console portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
 
-Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti. Ho verificato in gioco le otto procedure delle due tabelle qui sotto. Per gli altri achievement del gioco base puoi provare le [varianti sperimentali nel browser](#altri-obiettivi-bloccati).
+Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti. Ho verificato in gioco le otto procedure delle due tabelle qui sotto. Per gli altri achievement del gioco base puoi provare le [varianti sperimentali](#altri-obiettivi-bloccati).
 
 | Achievement | Metodo verificato |
 |---|---|
@@ -90,13 +90,20 @@ Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery
 2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.
 3. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
-Sono coperti tutti i 29 achievement base, quando lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali e disponibili solo nel browser. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
+Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
-Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
+Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo nel browser elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
 
 ### Se preferisci l’interfaccia desktop
 
-L’[applicazione desktop](../README.md#graphical-interface) comprende le otto procedure delle tabelle iniziali. Scegli lo ZIP originale in **Source ZIP** e premi **Inspect save**. Nel riquadro **Repairs to replay** seleziona l’obiettivo, controlla che **Test ZIP** indichi un file nuovo, conferma di aver già raggiunto l’obiettivo e premi **Create test ZIP**. In **Report** trovi le istruzioni da seguire in gioco.
+Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#graphical-interface)
+
+1. Scegli lo ZIP originale dello slot in **Source ZIP** e premi **Inspect save**. Controlla sulla piattaforma se l’obiettivo è ancora bloccato.
+2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Repairs to replay**.
+3. Per gli altri 23 achievement base, apri invece **Experimental**. Scegli l’obiettivo in **Achievement** e un solo metodo in **Method**. Premi **Preview** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
+4. Verifica che **Test ZIP** indichi un file nuovo. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Create test ZIP** e segui le istruzioni in **Report**.
+
+Per confrontare le istantanee, consultare il catalogo del DLC o scaricare il resoconto JSON della prova, usa il browser.
 
 ### Come leggere il risultato
 
@@ -161,19 +168,19 @@ Gli obiettivi già registrati dagli account non dovrebbero essere revocati ripri
 
 ## Altri obiettivi bloccati
 
-**Basta lo ZIP di uno slot.** In **Analizza** segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
+**Basta lo ZIP di uno slot.** Nell’app desktop usa la scheda **Experimental** come descritto al punto 2. Nel browser, in **Analizza**, segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
 
 - Per **Time Served**, prova prima a rieseguire solo il passaggio del premio. Se non basta, prova a rieseguire anche i passaggi successivi. La sconfitta del Carceriere resta registrata in entrambe le copie.
 - Per **Deadly Trap** puoi riportare a 4 la condizione e la possibile statistica globale, oppure solo la condizione. Lancia un nemico sugli spuntoni per ucciderlo. La terza variante prova a ripetere l’evento già registrato al caricamento.
 - Per **Tools of a Prophet** puoi rieseguire il passaggio della statistica o riaprire il controllo della collezione. Il collegamento con gli amuleti va verificato in partita.
 
-Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo il paragrafo 4. Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nella schermata dell’anteprima puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
+Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo il paragrafo 4. Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nel browser, nella schermata dell’anteprima, puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
 
 ### Controlli utili
 
 1. **Controlla entrambe le piattaforme.** Se Ubisoft Connect mostra l’achievement come già sbloccato e Steam lo mostra ancora bloccato, riavvia il gioco online con gli account collegati che usi di solito. Le sfide Core si controllano nella scheda Core di Ubisoft Connect.
 2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Tieni la copia di prova fuori dal cloud e ripristina lo slot attuale dopo la verifica.
-3. **Confronta le istantanee.** Se puoi, usa Confronta con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
+3. **Confronta le istantanee.** Nel browser usa **Confronta** con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
 
 Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco, metodo scelto e azione eseguita. Dimmi se lo slot si è caricato e cosa vedevi su ciascuna piattaforma prima e dopo. Tieni privati ZIP, confronti completi e identificativi account. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) · [Modello di segnalazione in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report)
 

@@ -86,15 +86,22 @@ Si tu préfères travailler hors ligne, ouvre [TLC-Recovery.html](../offline/TLC
 2. Sélectionne une réparation éprouvée ou une seule méthode expérimentale. Dans **Réparer**, confirme la copie de sécurité et les risques indiqués. Clique sur **Afficher l’aperçu**, vérifie les changements puis choisis **Télécharger le ZIP de test**.
 3. Suis la section 4 pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repars du ZIP original à chaque essai.
 
-Le navigateur couvre les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales et sont réservées au navigateur. Pour Warrior Within, essaie d’abord le pouvoir d’Athra manquant.
+L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales. Pour Warrior Within, essaie d’abord le pouvoir d’Athra manquant.
 
-Pour **Time Served**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
+Pour **Time Served**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
 
-Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures de récupération après les avoir essayées en jeu. Le catalogue recense les succès du DLC pour les étudier en lecture seule.
+Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures de récupération après les avoir essayées en jeu. Le catalogue du navigateur recense les succès du DLC pour les étudier en lecture seule.
 
 ### Avec l’application de bureau
 
-L’[application de bureau](../README.md#graphical-interface) propose les huit procédures des tableaux ci-dessus. Choisis le ZIP d’origine dans **Source ZIP** et clique sur **Inspect save**. Coche ton objectif dans **Repairs to replay**. Vérifie que le nom de fichier dans **Test ZIP** est nouveau, confirme que tu as déjà atteint l’objectif et clique sur **Create test ZIP**. La rubrique **Report** indique les étapes à suivre en jeu.
+Télécharge [le projet complet au format ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) et décompresse-le en conservant l’arborescence des dossiers. L’ancienne version v0.2.0 ne propose que les huit procédures des tableaux ci-dessus. [Lancer l’application de bureau](../README.md#graphical-interface)
+
+1. Choisis le ZIP d’origine de ton emplacement dans **Source ZIP** et clique sur **Inspect save**. Vérifie sur la plateforme concernée si l’objectif est toujours verrouillé.
+2. Pour les six succès et les deux défis Core des tableaux, choisis ton objectif dans **Repairs to replay**.
+3. Pour les 23 autres succès du jeu de base, ouvre **Experimental**. Choisis le succès dans **Achievement** et une seule méthode dans **Method**. Clique sur **Preview** et vérifie les changements. Les méthodes disponibles dépendent des données de ta sauvegarde.
+4. Vérifie que le nom de fichier dans **Test ZIP** est nouveau. Confirme que tu as rempli les conditions, que l’objectif est toujours verrouillé et que tu as une copie de secours intacte. Pour un essai expérimental, confirme aussi que tu acceptes le risque et que tu restaureras ta copie de secours. Clique sur **Create test ZIP** et suis les instructions de **Report**.
+
+Utilise le navigateur pour comparer des instantanés, consulter le catalogue du DLC ou télécharger le rapport de résultat au format JSON.
 
 ### Comprendre le résultat
 

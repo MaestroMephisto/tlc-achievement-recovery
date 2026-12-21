@@ -50,6 +50,9 @@ jobs:
         with:
           python-version: '3.14'
       - run: npm ci
+      - name: Compare desktop and browser trial edits
+        working-directory: .
+        run: python -m unittest discover -s tests -p test_trials.py -v
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

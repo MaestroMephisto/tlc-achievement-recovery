@@ -86,15 +86,22 @@ Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Rec
 2. Wähle eine erprobte Reparatur oder einen einzelnen experimentellen Versuch. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen und wähle **Test-ZIP herunterladen**.
 3. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
 
-Bei passenden Daten deckt der Browser alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell und nur im Browser verfügbar. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
+Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
 
-Probiere bei **Time Served** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
+Probiere bei **Time Served** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
-Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstellung folgen nach Tests im Spiel. Der Katalog führt die DLC-Erfolge für Untersuchungen in schreibgeschützter Form auf.
+Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstellung folgen nach Tests im Spiel. Der Katalog im Browser führt die DLC-Erfolge für Untersuchungen in schreibgeschützter Form auf.
 
 ### Mit der Desktop-Anwendung
 
-Die [Desktop-Anwendung](../README.md#graphical-interface) bietet die acht Verfahren aus den Tabellen oben. Wähle unter **Source ZIP** das Originalarchiv und klicke auf **Inspect save**. Markiere dein Ziel unter **Repairs to replay**. Prüfe, ob unter **Test ZIP** ein neuer Dateiname steht, bestätige, dass du das Ziel bereits erreicht hast, und klicke auf **Create test ZIP**. Unter **Report** findest du die nächsten Schritte im Spiel.
+Lade das [gesamte Projekt als ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. Das ältere Paket v0.2.0 enthält nur die acht Verfahren aus den Tabellen oben. [Desktop-Anwendung starten](../README.md#graphical-interface)
+
+1. Wähle unter **Source ZIP** das Originalarchiv deines Spielstands und klicke auf **Inspect save**. Prüfe auf der jeweiligen Plattform, ob die Auszeichnung noch gesperrt ist.
+2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Repairs to replay** aus.
+3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimental**. Wähle unter **Achievement** den Erfolg und unter **Method** eine einzelne Methode. Klicke auf **Preview** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
+4. Prüfe, ob unter **Test ZIP** ein neuer Dateiname steht. Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Create test ZIP** und befolge die Anweisungen unter **Report**.
+
+Im Browser kannst du außerdem Spielstände vergleichen, den DLC-Katalog einsehen und das Testergebnis als JSON-Datei herunterladen.
 
 ### Das Ergebnis verstehen
 

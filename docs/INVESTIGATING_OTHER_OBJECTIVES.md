@@ -1,6 +1,11 @@
 # Investigating an objective outside the repair list
 
-The [English guide](../guides/Guide_EN.md) and [Italian guide](../guides/Guida_IT.md) list the eight previously successful edits. They also explain how to identify an unused Athra Surge for Warrior Within. In the browser, each base achievement also has a path to a test ZIP when the necessary records exist. Open one slot ZIP and mark the award **Still locked** in **Analyze**. Choose [one method](DIAGNOSTIC_CATALOG.md#test-zips-from-one-save), preview it in **Repair** and download the temporary ZIP. Restore your original after each test and start each variant from the original ZIP. You can manually share the small result JSON containing the objective, method and outcome. Keep your save and full comparison private.
+The [English guide](../guides/Guide_EN.md) and [Italian guide](../guides/Guida_IT.md) list the eight previously successful edits. They also explain how to identify an unused Athra Surge for Warrior Within. Both the browser and the current desktop app offer a test ZIP for each of the 29 base achievements when the necessary records exist.
+
+- **Browser.** Open one slot ZIP and mark the award **Still locked** in **Analyze**. Choose [one method](DIAGNOSTIC_CATALOG.md#test-zips-from-one-save), preview it in **Repair** and download the temporary ZIP.
+- **Desktop.** Use the [full project ZIP](TECHNICAL.md#desktop-setup). Select your slot under **Source ZIP** and click **Inspect save**. For one of the 23 experimental base achievements, open **Experimental** and choose **Achievement** and **Method**. Click **Preview**, review the changes and confirm eligibility, backup and risk. Create a separate file with **Create test ZIP**.
+
+Restore your original after each test and start each variant from the original ZIP. In the browser you can also compare snapshots, inspect the DLC catalog and export a small JSON result to share manually. Keep your save and full comparison private.
 
 ## Find the exact objective
 

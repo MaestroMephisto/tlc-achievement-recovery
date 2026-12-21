@@ -20,7 +20,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 
 | What you can try | Worked in my game | Other cases |
 |---|---|---|
-| 29 base-game Steam achievements | Six ZIP repairs | The browser app offers experimental methods for the other 23 when the required records are present. |
+| 29 base-game Steam achievements | Six ZIP repairs | Both apps offer experimental methods for the other 23 when the required records are present. |
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
 | 11 *Mask of Darkness* achievements | None tested | Read-only investigation and comparison. |
 
@@ -30,7 +30,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 
 | Interface | What you can do | What you need |
 |---|---|---|
-| [Desktop GUI in the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
+| [Desktop GUI in the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) | Inspect the active save, use the eight established procedures or preview and try an experimental method. | Python 3.11–3.14 with Tkinter |
 | [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
 
 Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
@@ -48,15 +48,17 @@ Both interfaces work locally. The game and the platform clients handle the award
 
 ## Graphical interface
 
-[Download the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open the extracted `tlc-achievement-recovery-main` folder. With Python 3.11–3.14 and Tkinter installed, open `tlc_recovery_gui.py` with Python. Keep `tlc_achievement_recovery.py` beside it. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
+[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open `tlc_recovery_gui.py` with Python 3.11–3.14 and Tkinter in the extracted folder. Keep the directory structure intact. The experimental methods need the Python modules and `web/src/objectives.json`. The older v0.2.0 desktop release has only the eight established procedures. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
 
 1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
 2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.
-3. Choose an already-earned objective in **Repairs to replay**. Pick a new filename in **Test ZIP** on a local drive that supports hard links. Confirm that you earned the objective and click **Create test ZIP**.
-4. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). Restore the original after testing, even if the award stays locked.
+3. Use **Repairs to replay** for the six base achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**, select an **Achievement** and a **Method**, then click **Preview**. Read the changes under **Report**. A slot can offer different methods or none at all.
+4. Choose a new filename under **Test ZIP** on a local drive that supports hard links. Confirm the requirements and backup. For an experimental method, also acknowledge the risks. Click **Create test ZIP**.
+5. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). Restore the original after testing, even if the award stays locked. Start each alternative from your original ZIP. Snapshot comparison and downloadable trial reports are available in the browser.
 
 <a name="command-line"></a>
-The same eight procedures are available through the [optional Python command line](docs/TECHNICAL.md#command-line).
+
+The [optional Python command line](docs/TECHNICAL.md#command-line) covers the eight established procedures.
 
 ## How the code works
 
@@ -64,8 +66,10 @@ A save can say `Ended` while the platform still shows a locked achievement. The 
 
 1. **Find the active save.** [`openSlot` and `openSnapshot`](web/src/save-archive.ts) read `lastSavedFolder.txt` as text and select `Save_<timestamp>/PopSaveGameSlot…Index0.AlkSave`. The reader checks the lengths in the 1,074-byte header and validates the GZIP stream, then reads UTF-8 JSON after a 21-byte prefix. The browser can compare older snapshots. Edits always target the active one.
 2. **Locate the relevant records.** In `GameManager`, the engine reads quests from `QuestSaveDataFrame.m_Data` and global statistics from `GameStatsDataFrame.m_gameStatsSaves`. It matches a quest by GUID or exact internal name, its steps by `m_saveID` and a statistic by the signed `m_hashCodeStatData`. The root, condition, sequence and follow-up actions can each have a different state.
-3. **Choose a change.** The [desktop GUI](tlc_recovery_gui.py) passes the selected IDs to [`repair_archive`, which calls `Save.repair`](tlc_achievement_recovery.py). In the browser, [`executeJob`](web/src/worker-api.ts) applies either the same rules through [`RecoveryModel.repair`](web/src/recovery.ts) or a single [experimental method](web/src/trials.ts). Preview and download each start from the original active snapshot.
+3. **Choose a change.** The [desktop GUI](tlc_recovery_gui.py) calls [`repair_archive`](tlc_achievement_recovery.py) for established repairs or [`apply_trial`](tlc_trials.py) for one experimental method. The [browser](web/src/worker-api.ts) uses [`RecoveryModel.repair`](web/src/recovery.ts) and [`applyTrial`](web/src/trials.ts) respectively. Each experimental preview and write starts from the original active snapshot.
 4. **Verify the copy.** Both engines parse the edited JSON again, check it against the intended changes, update the lengths, recompress the save and reopen the new ZIP. They compare every entry’s contents with the source, allowing only the verified replacement of the active save. [File format and validation](docs/TECHNICAL.md#archive-and-save-validation)
+
+The [parity tests](tests/test_trials.py) compare available methods and the resulting JSON for the same input in Python and TypeScript. ZIP compression may differ. These checks cannot confirm a platform unlock.
 
 ### Why changing one counter failed
 
@@ -107,7 +111,9 @@ Avevo già sconfitto la Manticora e Sargon alternativo, ma i due achievement era
 
 Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare le azioni successive agli scontri e ho ottenuto entrambi gli achievement al caricamento. In tutto ho recuperato **sei achievement e due sfide Core**. Non so se i trasferimenti tramite il cloud di Ubisoft abbiano contribuito al problema.
 
-[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova. Con i dati necessari il browser offre tentativi per tutti i 29 achievement base, di cui 23 sperimentali.
+[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova.
+
+Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei che ho recuperato nella mia partita, sul desktop usa **Repairs to replay**. Per gli altri 23 fai clic su **Inspect save**, apri **Experimental** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
 
 ### Come funziona il recupero
 

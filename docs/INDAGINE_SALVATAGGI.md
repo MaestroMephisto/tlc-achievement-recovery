@@ -19,7 +19,7 @@ ZIP dello slot (SaveSlot1, 2 o 3)
           └─ GZIP ─► prefisso di 21 byte + JSON UTF-8
 ```
 
-Il puntatore seleziona lo snapshot attivo. Il timestamp resta un testo perché può superare l'intervallo degli interi sicuri di JavaScript. Analisi e confronto possono aprire snapshot precedenti, mentre la riparazione usa sempre quello attivo.
+Il puntatore seleziona lo snapshot attivo. Il timestamp resta un testo perché può superare l'intervallo degli interi sicuri di JavaScript. Nel browser puoi analizzare e confrontare anche snapshot precedenti. Entrambe le applicazioni modificano solo quello attivo nella copia di prova.
 
 Nel [formato verificato](TECHNICAL.md#archive-and-save-validation), due lunghezze little-endian a 64 bit agli offset 1.058 e 1.066 indicano le dimensioni decompressa e compressa. La lunghezza in byte del JSON, a 32 bit, si trova all'offset 17 del blocco decompresso. La parte GZIP è un singolo membro con flag a zero.
 
@@ -49,7 +49,7 @@ Il progresso mostrato dalla piattaforma è un'informazione a sé. Nel mio caso l
 
 Nel formato osservato il contenitore della missione può avere `m_currentState` a `DataNotLoaded` anche quando la radice è conclusa. Leggi insieme la radice e le condizioni pertinenti. Nelle missioni di Danza in aria e dei cristalli compaiono anche azioni con lo stesso nome, quindi confrontale ciascuna per ID.
 
-**Confronta** allinea campi selezionati tramite identità persistenti, con alcuni ripieghi sul nome e avvisi di ambiguità. Legge solo un elenco definito di campi, che esclude per esempio gli indici di generazione o la lista dei nuovi oggetti. Un confronto vuoto può quindi nascondere una modifica rilevante.
+Nel browser **Confronta** allinea campi selezionati tramite identità persistenti, con alcuni ripieghi sul nome e avvisi di ambiguità. Legge solo un elenco definito di campi, che esclude per esempio gli indici di generazione o la lista dei nuovi oggetti. Un confronto vuoto può quindi nascondere una modifica rilevante.
 
 <a name="crystals"></a>
 ## Un esempio con All the Time in the World
@@ -102,7 +102,7 @@ Non so se i trasferimenti tramite cloud abbiano contribuito agli altri problemi.
 
 Per **Time Served** ho verificato la struttura dello ZIP di prova. Mi manca il riscontro di un giocatore a cui l’achievement sia rimasto bloccato dopo aver sconfitto il Carceriere.
 
-Il [catalogo](../web/src/objectives.json) associa `time-served` a `!Jailer Death Manager`, la missione con GUID `6fd719fd24ad6de47bc239da093262fe`. La voce `Jailer Escape Management` riguarda un evento diverso. La funzione [`resolve` in trials.ts](../web/src/trials.ts) cerca una corrispondenza univoca, controlla la struttura della sequenza e i nomi dei passaggi previsti. In una sequenza compatibile già conclusa, la differenza tra le due prove riguarda un solo passaggio.
+Il [catalogo](../web/src/objectives.json) associa `time-served` a `!Jailer Death Manager`, la missione con GUID `6fd719fd24ad6de47bc239da093262fe`. La voce `Jailer Escape Management` riguarda un evento diverso. Il [codice web](../web/src/trials.ts) e il [modulo desktop](../tlc_trials.py) cercano una corrispondenza univoca e controllano la struttura della sequenza e i nomi dei passaggi previsti. In una sequenza compatibile già conclusa, la differenza tra le due prove riguarda un solo passaggio.
 
 | `m_saveID` | Ruolo | `replay` | `sequence` |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Il [catalogo](../web/src/objectives.json) associa `time-served` a `!Jailer Death
 
 La tabella mostra il campo `m_currentState`. Per i passaggi che modifica in queste due prove, [`setState`](../web/src/recovery.ts) imposta anche `m_waitForCondition` a `false`, `m_logInfoState` a `NotStarted` e `m_currentCount` a zero. La condizione di morte resta intatta. Se l’azione successiva è già `Unavailable`, il programma omette la seconda variante perché produrrebbe la stessa modifica.
 
-Prova prima `replay`. Solo se l’achievement rimane bloccato, riparti dallo **ZIP originale** e prova `sequence` se disponibile. Segnala se lo slot si carica, se il Carceriere resta sconfitto e quale piattaforma assegna il premio. Ripristinare il salvataggio non azzera un achievement già registrato sulla piattaforma. Dopo lo sblocco non puoi più verificare l’altra variante in modo indipendente su quell’account.
+Nel browser seleziona **Ancora bloccato** in **Analizza**. Sul desktop scegli **Time Served** nella scheda **Experimental** dopo aver premuto **Inspect save**. Prova prima `replay`. Solo se l’achievement rimane bloccato, riparti dallo **ZIP originale** e prova `sequence` se disponibile. Segnala se lo slot si carica, se il Carceriere resta sconfitto e quale piattaforma assegna il premio. Ripristinare il salvataggio non azzera un achievement già registrato sulla piattaforma. Dopo lo sblocco non puoi più verificare l’altra variante in modo indipendente su quell’account.
 
 <a name="extend"></a>
 ## Aggiungere una diagnosi
@@ -125,7 +125,7 @@ Parti da un’osservazione in sola lettura. Valuta un’eventuale riparazione co
 3. **Scarta le congetture.** Un nome simile è insufficiente. `Jailer Escape Management` descrive un evento diverso dal gestore della morte di Time Served, e `MindBling` appartiene al DLC. Richiedi una sola corrispondenza, altrimenti segnala l'esito come sconosciuto.
 4. **Descrivi le prove.** Il profilo di osservazione individua i record locali. Le evidenze contengono provenienza, ID della prova ed esiti. Aggiungili al catalogo condiviso e annota quali campi preservare. [Contratto del catalogo](DIAGNOSTIC_CATALOG.md) · [Catalogo JSON](../web/src/objectives.json)
 5. **Collauda con dati sintetici.** Includi un caso positivo, un caso negativo o di controllo e record mancanti o duplicati.
-6. **Verifica la modifica su una copia.** Le prove sperimentali sono disponibili nel browser. Per le riparazioni consolidate mantieni la parità tra Python e TypeScript.
+6. **Verifica la modifica su una copia.** Le prove sperimentali sono disponibili nel browser e nella scheda **Experimental** dell’app desktop. Per ogni metodo verifica che Python e TypeScript propongano le stesse modifiche a parità di dati.
 7. **Verifica separatamente gli esiti.** Registra i controlli sul file, il comportamento del gioco e lo stato su ogni piattaforma.
 
 La [guida alle segnalazioni](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) spiega quali dati condividere. Per **Deadly Trap**, per esempio, sarebbe utile confrontare lo slot subito prima e dopo una sola uccisione sugli spuntoni. Controlla se cambiano `m_currentCount` nel passaggio 1 e `m_value` nella possibile statistica `-108326301`. I passaggi 2 e 4 hanno lo stesso nome nella struttura prevista, quindi riporta anche i loro ID e stati. Se un dato manca, segnalalo. Tieni privati lo ZIP e il confronto completo.
@@ -145,6 +145,7 @@ La [guida alle segnalazioni](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) s
 | [`recovery.ts`](../web/src/recovery.ts) | Regole di riparazione nel browser |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Collega le operazioni del browser |
 | [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Interfaccia desktop e istruzioni per la prova in gioco |
+| [`tlc_trials.py`](../tlc_trials.py) | Metodi sperimentali per i 23 achievement base nell’app desktop |
 | [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Motore Python condiviso dall’interfaccia desktop e dalla riga di comando |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Validazione locale e report di copertura |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Parità Python e TypeScript e controlli sugli archivi |

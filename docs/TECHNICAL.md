@@ -4,18 +4,20 @@ For the investigation that led to the current repairs, see the worked example an
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the project ZIP before opening the app. Keep `tlc_recovery_gui.py` and `tlc_achievement_recovery.py` in the same folder. If double-clicking opens an editor, open a terminal in that folder and run the command for your system.
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and leave the shared catalog at `web/src/objectives.json`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|
 | Windows | `py -3 tlc_recovery_gui.py` | `py -3 -m tkinter` |
 | macOS or Linux | `python3 tlc_recovery_gui.py` | `python3 -m tkinter` |
 
-Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation.
+Use **Source ZIP** to select the original slot ZIP and click **Inspect save**. The **Repairs to replay** tab covers six base achievements and two Ubisoft Connect Core challenges. To try one of the other 23 base achievements, open **Experimental**, select **Achievement** and **Method**, then click **Preview**. Confirm that you met the requirements, the award is still locked, you have a backup and you accept the risk. Set **Test ZIP** to a new path and click **Create test ZIP**. Each experiment runs on its own.
+
+Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation and also offers snapshot comparison, the read-only DLC catalog and JSON result reports.
 
 ## Command line
 
-These optional commands call the same Python engine as the desktop GUI. Run them in the extracted folder or the repository root with Python 3.11–3.14. On Linux and macOS, use `python3` in place of `py -3`. The two commands are independent. Inspection is read-only.
+These optional commands cover the same eight procedures as the desktop **Repairs to replay** tab. Run them in the extracted folder or the repository root with Python 3.11–3.14. On Linux and macOS, use `python3` in place of `py -3`. The two commands are independent. Inspection is read-only.
 
 1. Quit the game, [back up all of `Saves`](../guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and make a ZIP of one complete slot. Substitute its path for `SaveSlot1.zip`.
 2. Run `inspect` and check the result against the platform’s award list. A quest marked `Ended` can still have a missing award.
@@ -37,13 +39,13 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix c
 | Mixologist (Core) | `mixologist` |
 | An Honorable End | `honorable-end` |
 
-The Python engine accepts multiple IDs after one `--fix`, for example `--fix air-dancer shock-trooper`. Test An Honorable End by itself because it rolls back the quest and clears the insignias on the copy. Experimental methods for the other 23 base-game achievements are available only in the browser app.
+The command line accepts multiple IDs after one `--fix`, for example `--fix air-dancer shock-trooper`. Test An Honorable End by itself because it rolls back the quest and clears the insignias on the copy. For experimental methods, use the browser app or the **Experimental** tab in the current desktop app.
 
 Both Python interfaces require a new output path on a writable local file system supporting hard links, such as NTFS, APFS or ext4. `Save.write` checks the rebuilt archive and the SHA-256 of the original ZIP before publishing the verified copy with `os.link`. Keep both archives private. [Install the test, check the award and restore the original](../guides/Guide_EN.md#4-install-the-test-verify-then-restore).
 
 ## Components
 
-The Python CLI is the reference for validated repairs. The desktop Tkinter application calls the same Python functions. The static React interface sends user-selected `File` objects and operation parameters to a dedicated TypeScript Web Worker. It receives limited evidence, comparison rows, or a separately generated ZIP `Blob`. The interface uses an in-memory object URL for local downloads and has no backend, account integration, persistent save storage or upload path.
+The Python CLI and desktop Tkinter app share the eight established procedures in `tlc_achievement_recovery.py`. The desktop app also uses `tlc_trials.py` for experimental methods. The static React interface sends user-selected `File` objects and operation parameters to a dedicated TypeScript Web Worker. It receives limited evidence, comparison rows, or a separately generated ZIP `Blob`. The interface uses an in-memory object URL for local downloads and has no backend, account integration, persistent save storage or upload path.
 
 The Vite build bundles React and the native-stream distribution of zip.js 2.27.0 locally. It uses browser GZIP and raw DEFLATE support with zip.js worker creation disabled. The production app starts its save worker from a blob URL so it inherits the document's Content Security Policy. The policy blocks data connections from the page and the worker. Third-party notices ship with the build.
 
@@ -53,12 +55,12 @@ The Vite build bundles React and the native-stream distribution of zip.js 2.27.0
 - `web/src/compare.ts` matches meaningful records by persistent identity and returns selected fields and warnings.
 - `web/src/objectives.json` is the versioned coverage catalog. `web/src/observations.ts` projects selected quest states and candidate statistics. The Python catalog adapter validates and reports the same data. `web/src/recovery-suggestions.ts` uses the observed records to identify candidate conditions and suggest a first trial from the active snapshot. `web/src/objective-selection.ts` combines active-snapshot results, the player's platform declaration and legacy eligibility to gate the verified repairs. The [catalog contract](DIAGNOSTIC_CATALOG.md) describes the profiles and evidence.
 - `web/src/worker-api.ts` connects the operations to the worker. React renders the results and handles file selection and download.
-- `web/src/trials.ts` builds experimental edits for 23 base achievements. Each method targets a single quest and optionally one candidate statistic. The active ZIP is read again for preview and download. The trial runs alone and requires its own confirmation. No experimental method is added to Python or to the tested repair registry.
+- `web/src/trials.ts` and `tlc_trials.py` implement experimental methods for 23 base achievements in the browser and the desktop app respectively. Each test targets one quest and optionally one candidate statistic. It runs alone and requires its own confirmation. The browser reads the active ZIP again for preview and download. The eight established repair IDs stay separate from the experimental methods.
 - `npm run portable` builds `dist/TLC-Recovery.html` at the repository root. The standalone file embeds the script, stylesheet and license notices and pins the inline script and style with CSP hashes. Local file origins can prevent a worker from reading selected files, so `portable-client.ts` runs the same jobs directly in the page. Large files can pause the interface. The hosted build keeps using the worker.
 
 ## Archive and save validation
 
-Supported input is a single-slot ZIP with stored or deflated regular files and directory entries. The textual value of `lastSavedFolder.txt`, without a BOM or surrounding whitespace, selects the active `Save_<timestamp>` directory. The timestamp may exceed JavaScript's safe integer range and always stays a string. Analysis and comparison can select historical snapshots. Repairs always target the active one.
+Supported input is a single-slot ZIP with stored or deflated regular files and directory entries. The textual value of `lastSavedFolder.txt`, without a BOM or surrounding whitespace, selects the active `Save_<timestamp>` directory. The timestamp may exceed JavaScript's safe integer range and always stays a string. Browser analysis and comparison can select historical snapshots. Repairs always target the active one.
 
 The verified `.AlkSave` layout has a 1,074-byte header, including two little-endian 64-bit lengths, followed by a single GZIP member with zero flags. The decompressed block starts with a 21-byte prefix containing a 32-bit JSON byte length. The reader checks the ZIP member CRC, GZIP integrity and all three lengths. It rejects ambiguous entries, unsafe paths and unsupported forms before generating output. Repair checks every entry in the rebuilt ZIP against the corresponding source content, except for the verified replacement of the active `.AlkSave`.
 
@@ -70,7 +72,7 @@ Both implementations require a boolean `true` for `m_IsWaveCleared`, numeric val
 
 ## Semantic comparison
 
-The comparator aligns known progression data by scene identity, entity ID, component type, quest GUID, element save ID, signed statistic hash and item type. It represents absent values and warns if a repeated identifier or fallback name makes pairing ambiguous. It ignores fields outside the allowlist, including cameras, coordinates, screenshots and clocks. The view and local export cap the number of comparable changes and omit the original save payload and snapshot timestamps.
+The browser’s **Compare** view aligns known progression data by scene identity, entity ID, component type, quest GUID, element save ID, signed statistic hash and item type. It represents absent values and warns if a repeated identifier or fallback name makes pairing ambiguous. It ignores fields outside the allowlist, including cameras, coordinates, screenshots and clocks. The view and local export cap the number of comparable changes and omit the original save payload and snapshot timestamps.
 
 ## Build and verification
 

@@ -90,15 +90,22 @@ To work offline, open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHu
 2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
 3. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
-The browser covers all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental and only available in the browser. For Warrior Within, try using the missing surge first.
+Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental. For Warrior Within, try using the missing surge first.
 
-For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. After testing, select the outcome and click **Download result report** to share just the objective, method and outcome. Keep your save private.
+For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. In the browser, select the outcome after testing and click **Download result report** to share just the objective, method and outcome. Keep your save private.
 
-I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures after I can test them in-game. The catalog lists the DLC achievements for read-only investigation. For the first *Total Recall* observation, use two snapshots of the same slot from immediately before and after collecting one memory fragment.
+I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures after I can test them in-game. The browser catalog lists the DLC achievements for read-only investigation. For the first *Total Recall* observation, use two snapshots of the same slot from immediately before and after collecting one memory fragment.
 
 ### Using the desktop app
 
-The [desktop interface](../README.md#graphical-interface) includes the eight procedures in the tables above. Choose the original archive under **Source ZIP** and click **Inspect save**. Under **Repairs to replay**, select your objective. Check that **Test ZIP** points to a new file, confirm you earned the objective and click **Create test ZIP**. The **Report** panel lists the next steps in the game.
+Download the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it with its folder structure intact. The older v0.2.0 package only includes the eight procedures in the tables above. [Desktop setup](../README.md#graphical-interface)
+
+1. Choose your original slot archive under **Source ZIP** and click **Inspect save**. Check the award on its platform.
+2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**.
+3. For the other 23 base achievements, open **Experimental** instead. Choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
+4. Check that **Test ZIP** points to a new file. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
+
+Use the browser to compare snapshots, browse the DLC catalog or download the JSON result report.
 
 ### Reading the results
 
@@ -153,7 +160,7 @@ Go to the Mage in the Haven and purchase the three efficiency upgrades again. My
 3. I unlocked the achievement by defeating the warrior in the **Tower of Silence**.
 4. Once the achievement unlocks, restore your original save.
 
-When I first respawned and defeated both warriors, I received duplicate insignias and the achievement stayed locked. Rolling back the quest to before its first-warrior checks and clearing the accumulated insignias finally worked. The exact internal criterion is not proven, so this procedure remains experimental.
+When I first respawned and defeated both warriors, I received duplicate insignias and the achievement stayed locked. Rolling back the quest to before its first-warrior checks and clearing the accumulated insignias finally worked. I still don’t know which change was decisive. On desktop, select this procedure under **Repairs to replay**.
 
 For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
 
