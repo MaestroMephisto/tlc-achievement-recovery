@@ -38,6 +38,10 @@ def create(directory):
     ], m_GUID="6fd719fd24ad6de47bc239da093262fe"))
     write_fixture(directory / "synthetic-candidate.zip", data=candidate)
 
+    from test_trials import dlc_quest
+    quests.append(dlc_quest("the-dead-die-twice"))
+    write_fixture(directory / "synthetic-dlc.zip", data=candidate)
+
 
 def verify_repair(original, repaired):
     with zipfile.ZipFile(original) as before, zipfile.ZipFile(repaired) as after:

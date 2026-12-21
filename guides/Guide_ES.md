@@ -90,7 +90,9 @@ Tanto el navegador como la aplicación de escritorio cubren los 29 logros del ju
 
 Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
-Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo del navegador incluye los logros del DLC para investigarlos en modo de solo lectura.
+Tras analizar el ZIP, abre **DLC · Mask of Darkness** en la aplicación de escritorio o selecciona el DLC en el navegador. Siete de los once logros ofrecen pruebas experimentales si la secuencia correspondiente está completa. Los otros cuatro solo permiten investigar. No he verificado estas pruebas en el juego.
+
+Mi partida registra la derrota de Uvishka y el final de la misión. Si **Los muertos mueren dos veces** sigue bloqueado, puedes repetir el paso sin nombre tras el combate (n.º 12) o al final de la misión (n.º 16). No sé si alguno concede el logro. Revisa la vista previa, parte del ZIP original y restaura la partida tras cada prueba.
 
 ### Con la aplicación de escritorio
 
@@ -103,7 +105,7 @@ La aplicación de escritorio usa el idioma del sistema si está disponible. Si U
 3. Para los otros 23 logros del juego base, abre **Pruebas experimentales**. Elige el logro en **Logro** y un solo método en **Método**. Pulsa **Vista previa** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
 4. Comprueba que **ZIP de prueba** tenga un nombre de archivo nuevo. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Crear ZIP de prueba** y sigue las instrucciones de **Informe**.
 
-Usa el navegador para comparar instantáneas, consultar el catálogo del DLC o descargar el informe de resultados en formato JSON.
+Usa el navegador para comparar instantáneas o descargar el informe de resultados en formato JSON.
 
 ### Cómo interpretar el resultado
 

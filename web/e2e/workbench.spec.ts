@@ -350,3 +350,27 @@ test.describe("localized repair instructions", () => {
     await expect(page.getByText("Ningún ZIP seleccionado")).toBeVisible();
   });
 });
+
+test("DLC trials require a locked award and show one anonymous action per preview", async ({ page }, testInfo) => {
+  const directory = testInfo.outputPath();
+  await mkdir(directory, { recursive: true });
+  execFileSync(python, ["-B", syntheticSaves, "create", directory]);
+  await page.goto("./");
+  await page.locator("#source-zip").setInputFiles(testInfo.outputPath("synthetic-dlc.zip"));
+  await page.locator("#objective-category").selectOption("steam-dlc");
+  const row = page.locator('[data-objective="the-dead-die-twice"]');
+  await expect(row.locator("[data-trial]")).toHaveCount(0);
+  await row.getByRole("combobox").selectOption("locked");
+  await expect(row.locator("[data-trial]")).toHaveCount(2);
+  await row.locator('[data-trial="dlcAfterBoss"]').check();
+  await row.getByRole("button", { name: "Repair", exact: true }).click();
+  await page.locator(".trial-confirmation input").check();
+  await page.locator(".earned-confirmation input").check();
+  await page.getByRole("button", { name: "Preview repair" }).click();
+  const changes = page.locator("#panel-Repair .repair-changes").last();
+  await expect(changes).toContainText("#12");
+  await expect(changes).not.toContainText("#16");
+  const event = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download test ZIP" }).click();
+  expect((await event).suggestedFilename()).toContain("the-dead-die-twice_dlcAfterBoss_TEST.zip");
+});

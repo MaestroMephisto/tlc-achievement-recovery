@@ -1,5 +1,7 @@
-"""Isolated desktop trials for base-game objectives, mirroring web/src/trials.ts."""
+"""Isolated desktop trials for base-game and DLC objectives, mirroring web/src/trials.ts."""
 import copy
+import json
+from pathlib import Path
 import re
 from dataclasses import dataclass, field
 from typing import NamedTuple
@@ -96,10 +98,33 @@ class _Plan:
         return details
 
 
+_DLC = json.loads((Path(__file__).parent / "web/src/dlc-layouts.json").read_text(encoding="utf-8"))
+
+
+def dlc_observations(save, entries):
+    """Report only uniquely identified quest steps, independent of trial eligibility."""
+    report = {}
+    for entry in entries:
+        profile = entry.get("profile")
+        if not profile:
+            report[entry["id"]] = None
+            continue
+        try:
+            quest = recovery.one(save.quest_frame["m_Data"],
+                                 lambda q: q.get("m_GUID") == profile["quest"]["guid"], "DLC quest")
+            steps = recovery.quest_elements(quest)
+            targets = [0, *(step["id"] for step in profile["steps"])]
+            report[entry["id"]] = [(i, steps[i]["m_elementName"], steps[i]["m_currentState"]) for i in sorted(targets)]
+        except (KeyError, AttributeError, TypeError, recovery.RecoveryError):
+            report[entry["id"]] = []
+    return report
+
+
 def _resolve(save, objective):
     identifier = objective["id"]
     profile = objective["profile"]
-    sequence, expected_action, tail = _LAYOUTS[identifier]
+    dlc = _DLC.get(identifier)
+    sequence, expected_action, tail = (_Layout(dlc["sequence"], "") if dlc else _LAYOUTS[identifier])
     boss = identifier in _BOSSES
     warrior = identifier == "warrior-within"
     visit = identifier in ("cyras-last-hope", "spectre-of-the-seas")
@@ -132,7 +157,13 @@ def _resolve(save, objective):
 
     if not str(named(sequence)).startswith("ContentSequenceOf_"):
         return []
-    if not action or named(action) != expected_action or not conditions:
+    if dlc:
+        if (quest.get("m_isSilent") is not dlc["silent"] or quest.get("m_isAnAchievement") is not dlc["achievement"]
+                or (dlc["quest"] and quest.get("m_elementName") != dlc["quest"])
+                or any(named(int(i)) != name for i, name in dlc["markers"].items())
+                or named(sequence) != "ContentSequenceOf_" + named(0)):
+            return []
+    elif not action or named(action) != expected_action or not conditions:
         return []
     if boss and (not re.search(r"\bdeath\b", str(named(conditions[0])), re.I | re.ASCII)
                  or (tail is None and quest.get("m_isSilent") is not True)):
@@ -147,14 +178,29 @@ def _resolve(save, objective):
                   or quest.get("m_elementName") != profile["quest"]["name"]):
         return []
 
-    def replay(method, last):
+    def replay(method, last, first=action):
         plan = _Plan(method, quest, steps)
         plan.edit(0, "Started")
         plan.edit(sequence, "Started")
-        plan.edit(action, "DataNotLoaded")
-        for key in range(action + 1, last + 1):
+        plan.edit(first, "DataNotLoaded")
+        for key in range(first + 1, last + 1):
             plan.edit(key, "Unavailable")
         return plan
+
+    if dlc:
+        # Never clear unfinished DLC conditions, counters, rewards or later story branches.
+        if not conditions or any(status(k) != "Ended" for k in (0, sequence, *conditions)):
+            return []
+        if identifier == "the-dead-die-twice":
+            if any(status(k) != "Ended" for k in (12, 13, 16, 21)):
+                return []
+            plans = []
+            for method, target in (("dlcAfterBoss", 12), ("dlcQuestEnd", 16)):
+                plans.append(replay(method, target, target))
+            return plans
+        if action != 2 or status(1) != "Ended" or status(2) != "Ended":
+            return []
+        return [replay("replay" if dlc["achievement"] else "dlcStep", 2)]
 
     # Unfinished prerequisites may be refreshed without raising the count.
     if any(status(key) != "Ended" for key in conditions):
@@ -211,8 +257,9 @@ def _trials(save, requested=None):
     except recovery.SAVE_ERRORS as exc:
         raise recovery.RecoveryError(f"Cannot load the trial catalog: {recovery.describe_save_error(exc)}") from exc
     for entry in objectives:
-        if (entry["category"] != "steam-base" or entry["coverage"] != "experimental"
-                or entry["id"] not in _LAYOUTS or requested is not None and entry["id"] != requested):
+        layouts = _DLC if entry["category"] == "steam-dlc" else _LAYOUTS
+        if (entry["category"] not in ("steam-base", "steam-dlc") or entry["coverage"] != "experimental"
+                or entry["id"] not in layouts or requested is not None and entry["id"] != requested):
             continue
         try:
             plans = _resolve(save, entry)

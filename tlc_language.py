@@ -87,6 +87,7 @@ class Translation:
 
         shared = read(WEB / "locales" / "shared" / filename)
         self.text = {**shared["text"], **read(ROOT / "desktop" / "locales" / filename)}
+        self.text.update(shared["dlcMethods"])
         self.steps = shared["steps"]
         self.actions = shared["trialActions"]
         titles = read(WEB / "steam-titles.json")
@@ -106,7 +107,7 @@ class Translation:
         return self.text[key]
 
     def action(self, objective, method):
-        if method in ("replay", "sequence"):
+        if method in ("replay", "sequence") or method.startswith("dlc"):
             return self["trialLoad"]
         if method == "surge":
             return self["trialSurge"]
@@ -126,17 +127,33 @@ class Translation:
         return f"{self.names[key]} — {self[method]}\n{self['after']}: {self.action(*selection)}"
 
     def inspection(self, result):
-        pending, titles, pairs, _ = result
+        pending, titles, all_pairs, _, dlc = result
+        pairs = [(k, m) for k, m in all_pairs if k not in dlc]
         lines = [self["assessment"]]
         if titles:
             lines.append(self["available"].format(n=len(pairs), count=len({k for k, _ in pairs}),
                                                    total=len(titles)))
         else:
             lines.append(self["missing"])
+        if dlc:
+            lines.append(self["dlcCount"].format(n=len(all_pairs)-len(pairs), total=len(dlc)))
         if pending:
             lines.extend(("", self.names["warrior-within"], self.steps["warrior-within"]))
             if "Focus Anti Air" in pending:
                 lines.append(self["trialSurge"])
+        return "\n".join(lines)
+
+    def dlc_report(self, key, records):
+        lines = [self.names[key], self["assessment"]]
+        if records is None:
+            lines.append(self["dlcObserve"])
+        elif not records:
+            lines.append(self["dlcNoTest"])
+        else:
+            lines.append("")
+            for step, name, state in records:
+                label = self.text.get("state" + state, state)
+                lines.append(f"#{step} {name or '—'} · {label}")
         return "\n".join(lines)
 
     def error(self, exc):

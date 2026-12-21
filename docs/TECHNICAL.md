@@ -13,7 +13,7 @@ The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and
 
 Use **Source ZIP** to select the original slot ZIP and click **Inspect save**. The **Repairs to replay** tab covers six base achievements and two Ubisoft Connect Core challenges. To try one of the other 23 base achievements, open **Experimental**, select **Achievement** and **Method**, then click **Preview**. Confirm that you met the requirements, the award is still locked, you have a backup and you accept the risk. Set **Test ZIP** to a new path and click **Create test ZIP**. Each experiment runs on its own.
 
-Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation and also offers snapshot comparison, the read-only DLC catalog and JSON result reports.
+Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation and also offers snapshot comparison and JSON result reports.
 
 ## Command line
 
@@ -60,6 +60,7 @@ The Vite build bundles React and the native-stream distribution of zip.js 2.27.0
 - `web/src/objectives.json` is the versioned coverage catalog. `web/src/observations.ts` projects selected quest states and candidate statistics. The Python catalog adapter validates and reports the same data. `web/src/recovery-suggestions.ts` uses the observed records to identify candidate conditions and suggest a first trial from the active snapshot. `web/src/objective-selection.ts` combines active-snapshot results, the player's platform declaration and legacy eligibility to gate the verified repairs. The [catalog contract](DIAGNOSTIC_CATALOG.md) describes the profiles and evidence.
 - `web/src/worker-api.ts` connects the operations to the worker. React renders the results and handles file selection and download.
 - `web/src/trials.ts` and `tlc_trials.py` implement experimental methods for 23 base achievements in the browser and the desktop app respectively. Each test targets one quest and optionally one candidate statistic. It runs alone and requires its own confirmation. The browser reads the active ZIP again for preview and download. The eight established repair IDs stay separate from the experimental methods.
+- Both engines read the DLC allowlist in `web/src/dlc-layouts.json`. They require a single matching quest GUID, exact step IDs, expected marker names and quest flags, and completed prerequisites. DLC trials reopen the root and sequence plus one candidate step. They never reset a boss, inventory, counter or later story branch. See [DLC evidence and limits](DIAGNOSTIC_CATALOG.md#mask-of-darkness).
 - `npm run portable` builds `dist/TLC-Recovery.html` at the repository root. The standalone file embeds the script, stylesheet and license notices and pins the inline script and style with CSP hashes. Local file origins can prevent a worker from reading selected files, so `portable-client.ts` runs the same jobs directly in the page. Large files can pause the interface. The hosted build keeps using the worker.
 
 ## Archive and save validation

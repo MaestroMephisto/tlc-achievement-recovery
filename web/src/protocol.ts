@@ -44,7 +44,7 @@ export interface Analysis {
 
 export interface Trial {
     objectiveId: string;
-    method: "replay" | "sequence" | "counter" | "condition" | "recheck" | "surge" | "visit" | "refresh";
+    method: "replay" | "sequence" | "counter" | "condition" | "recheck" | "surge" | "visit" | "refresh" | "dlcAfterBoss" | "dlcQuestEnd" | "dlcStep";
 }
 
 export interface Change {

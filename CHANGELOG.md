@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the desktop Mask of Darkness tab and isolated DLC trials in both apps. The eleven entries include seven with candidate edits. No DLC unlock has been verified in game.
+
 - Localized the desktop interface and in-game instructions in five languages. The desktop and web apps can show local Steam titles, English titles or both without changing the interface language. Ubisoft Connect Core names stay in English.
 
 - Added the **Experimental** tab to the desktop app. Inspect a ZIP, choose a compatible method for one of the other 23 base achievements, review the changes and create a separate test copy. The desktop app checks the original and the preview again before writing. The CLI still covers the eight established procedures.

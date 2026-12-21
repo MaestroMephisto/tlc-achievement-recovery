@@ -224,6 +224,38 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertTrue(app.preview_button.instate(["disabled"]))
         self.assertFalse(app.confirmed.get() or app.risk.get())
 
+    def test_dlc_separates_trials_and_resets_approval(self):
+        from test_trials import dlc_quest
+        data = fixture()
+        data["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"].append(dlc_quest("the-dead-die-twice"))
+        write_fixture(self.source, data=data)
+        app = self.app
+        app.source.set(str(self.source))
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        app.tabs.select(2)
+        self.window.update()
+        self.assertEqual(len(app.objective_box["values"]), 11)
+        self.assertIn("Defeat Uvishka", app.report.get("1.0", "end"))
+        self.assertEqual(app.trial_selection(), ("the-dead-die-twice", "dlcAfterBoss"))
+        app.preview_button.invoke()
+        self.assertIn("#12", self.wait_for_report())
+        app.confirmed.set(True)
+        app.risk.set(True)
+        self.assertFalse(app.repair_button.instate(["disabled"]))
+        app.tabs.select(1)
+        self.window.update()
+        self.assertEqual(len(app.objective_box["values"]), 23)
+        self.assertIsNone(app.preview)
+        self.assertFalse(app.confirmed.get() or app.risk.get())
+        app.tabs.select(2)
+        self.window.update()
+        app.objective_box.set("Remember Me")
+        app.objective_box.event_generate("<<ComboboxSelected>>")
+        self.window.update()
+        self.assertTrue(app.preview_button.instate(["disabled"]))
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+
     def test_no_trial_on_incompatible_slot(self):
         app = self.app
         app.source.set(str(self.source))

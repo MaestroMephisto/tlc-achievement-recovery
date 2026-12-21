@@ -110,7 +110,7 @@ function TrialReport({ trial, t }: { trial: Trial; t: Text }) {
 }
 
 function trialSteps({ objectiveId, method }: Trial, { text: t, trialActions }: Dictionary) {
-    if (method === "replay" || method === "sequence") return t.trialLoad;
+    if (method === "replay" || method === "sequence" || method.startsWith("dlc")) return t.trialLoad;
     if (method === "surge") return t.trialSurge;
     return (trialActions as Readonly<Record<string, string>>)[objectiveId] ?? t.trialRepeat;
 }

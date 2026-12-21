@@ -134,7 +134,6 @@ export default {
         outcomeSucceeded: "Succeeded",
         outcomeFailed: "Failed",
         catalogDlc: "Mask of Darkness (Steam DLC)",
-        catalogDlcHelp: "DLC records are being investigated. Recovery procedures will be added after in-game testing.",
         catalogFilter: "Show objectives",
         catalogAll: "All groups",
         catalogSelect: "Select for repair",
@@ -167,6 +166,7 @@ export default {
         outcomeNotTested: "Not tested in the game",
     },
     methods: {
+        ...shared.dlcMethods,
         replay: "Replay just the award or statistics step. Keep completed conditions.",
         sequence: "Replay the award and the following steps. Other events in the same quest may repeat.",
         counter: "Set the quest count and the proposed global statistic to 4. The statistic may track something else.",

@@ -58,7 +58,59 @@ def synthetic_quest(identifier):
                  m_GUID=record.get("guid", "7efa1c3aa35d06e4dadc41202128c94d"))
 
 
+def dlc_quest(identifier):
+    rules = json.loads((WEB / "src/dlc-layouts.json").read_text(encoding="utf-8"))
+    layout = rules[identifier]
+    guid = next(o["profile"]["quest"]["guid"] for o in load_catalog()["objectives"] if o["id"] == identifier)
+    name = layout["quest"] or "Localized DLC quest"
+    seq = layout["sequence"]
+    parts = [element(i, layout["markers"].get(str(i), "")) for i in range(seq + 1)]
+    parts[0]["m_elementName"] = name
+    parts[seq]["m_elementName"] = "ContentSequenceOf_" + name
+    return quest(name, parts, m_GUID=guid, m_isSilent=layout["silent"], m_isAnAchievement=layout["achievement"])
+
+
 class TrialTests(unittest.TestCase):
+    def test_dlc_isolated_steps_and_rejections(self):
+        cases = {
+            "the-dead-die-twice": (30, 11, {"dlcAfterBoss": 12, "dlcQuestEnd": 16}),
+            "total-recall": (20, 19, {"replay": 2}),
+            "thoughtful-accessories": (7, 4, {"replay": 2}),
+            "health-is-wealth": (8, 6, {"replay": 2}),
+            "cut-the-power": (8, 5, {"dlcStep": 2}),
+            "easy-come-easy-go": (4, 1, {"dlcStep": 2}),
+            "two-birds-with-one-saw": (4, 1, {"replay": 2}),
+        }
+        for oid, (seq, condition, methods) in cases.items():
+            q = dlc_quest(oid)
+            before = recovery.quest_elements(q)
+            self.assertEqual(available_trials(self.prepare(q)), [(oid, method) for method in methods])
+            for method, target in methods.items():
+                with self.subTest(objective=oid, method=method):
+                    save = recovery.Save(self.source)
+                    apply_trial(save, oid, method)
+                    path = self.source.with_name(oid + method + ".zip")
+                    save.write(path, emit=lambda line: None)
+                    after = recovery.quest_elements(recovery.Save(path).quest_frame["m_Data"][0])
+                    self.assertEqual({i for i in before if before[i] != after[i]}, {0, seq, target})
+                    self.assertEqual(after[target]["m_currentState"], "DataNotLoaded")
+                    self.assertEqual(after[condition], before[condition])
+            self.assertFalse(available_trials(self.prepare(q, q)))
+            before[condition]["m_currentState"] = "Started"
+            invalid = self.prepare(q)
+            self.assertFalse(available_trials(invalid))
+            with self.assertRaises(recovery.RecoveryError):
+                apply_trial(invalid, oid, next(iter(methods)))
+            before[condition]["m_currentState"] = "Ended"
+            before[next(iter(methods.values()))]["m_elementName"] = "Unexpected action"
+            self.assertFalse(available_trials(self.prepare(q)))
+
+    @unittest.skipUnless(has_web, "Install the web dependencies to compare trial output")
+    def test_dlc_browser_parity(self):
+        layouts = json.loads((WEB / "src/dlc-layouts.json").read_text(encoding="utf-8"))
+        self.prepare(*(dlc_quest(key) for key in layouts))
+        self.check_browser(self.source)
+
     def setUp(self):
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)

@@ -1,0 +1,83 @@
+{
+  "the-dead-die-twice": {
+    "sequence": 30,
+    "quest": null,
+    "markers": {
+      "11": "Defeat Uvishka",
+      "12": "",
+      "13": "Player Enter Level",
+      "14": "Wait end of Cin in HUB",
+      "15": "Display UI Quest Ended",
+      "16": "",
+      "21": "Player Enter Level DLC"
+    },
+    "achievement": false,
+    "silent": false
+  },
+  "total-recall": {
+    "sequence": 20,
+    "quest": "!Memory_FindEveryMemoryFragment",
+    "markers": {
+      "2": "Achievement_DLC_Memory_FindEveryMemoryFragment",
+      "4": "Condition_Memory_Fragment01",
+      "19": "Condition_Memory_Fragment_ParallaxSimurghPowers"
+    },
+    "achievement": true,
+    "silent": false
+  },
+  "health-is-wealth": {
+    "sequence": 8,
+    "quest": "!BackInShape_FindEveryHaoma",
+    "markers": {
+      "2": "Achievement_DLC_BackInShape_FindEveryHaoma",
+      "4": "Condition_BackInShape_Haoma01",
+      "7": "Condition_BackInShape_Haoma04"
+    },
+    "achievement": true,
+    "silent": false
+  },
+  "thoughtful-accessories": {
+    "sequence": 7,
+    "quest": "!MindBling_FindEveryAmulets",
+    "markers": {
+      "2": "Achievement_DLC_MindBling_FindEveryAmulets",
+      "4": "Condition_MindBling_RevengeCounter",
+      "6": "Condition_MindBling_ChakramLifeSteal"
+    },
+    "achievement": true,
+    "silent": false
+  },
+  "cut-the-power": {
+    "sequence": 8,
+    "quest": "!QUEST725_DLC_Silent_AchievementAllSentinelleDefeated",
+    "markers": {
+      "2": "",
+      "4": "Sentinel 01 defeated",
+      "5": "Sentinel 02 defeated",
+      "6": "Sentinel 03 defeated",
+      "7": "Sentinel 04 defeated"
+    },
+    "achievement": false,
+    "silent": true
+  },
+  "two-birds-with-one-saw": {
+    "sequence": 4,
+    "quest": "!CollateralDamage_KillNMEWithASawBird",
+    "markers": {
+      "1": "Condition_DLC_CollateralDamage_KillNMYWithSawBird",
+      "2": "Achievement_DLC_CollateralDamage_KillNMYWithSawBird"
+    },
+    "achievement": true,
+    "silent": false
+  },
+  "easy-come-easy-go": {
+    "sequence": 4,
+    "quest": "!QUEST726_DLC_Silent_AchievementUndeadMasterDefeated",
+    "markers": {
+      "1": "Undead Master Defeated",
+      "2": ""
+    },
+    "achievement": false,
+    "silent": true
+  }
+}

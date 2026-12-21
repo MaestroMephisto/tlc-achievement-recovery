@@ -134,7 +134,6 @@ export default {
         outcomeSucceeded: "Riuscito",
         outcomeFailed: "Fallito",
         catalogDlc: "Mask of Darkness (DLC Steam)",
-        catalogDlcHelp: "I dati del DLC sono in fase di studio. Le procedure di recupero saranno aggiunte dopo le prove in gioco.",
         catalogFilter: "Mostra obiettivi",
         catalogAll: "Tutti i gruppi",
         catalogSelect: "Seleziona per riparare",
@@ -167,6 +166,7 @@ export default {
         outcomeNotTested: "Non provato nel gioco",
     },
     methods: {
+        ...shared.dlcMethods,
         replay: "Riesegui solo il passaggio del premio o della statistica. Conserva le condizioni completate.",
         sequence: "Riesegui il premio e i passaggi successivi. Potrebbero ripetersi altri eventi della stessa missione.",
         counter: "Porta a 4 il conteggio della missione e la statistica globale ipotizzata. La statistica potrebbe misurare altro.",

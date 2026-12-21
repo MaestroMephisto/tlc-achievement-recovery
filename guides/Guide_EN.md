@@ -94,7 +94,9 @@ Both the browser and desktop apps cover all 29 base achievements when the requir
 
 For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. In the browser, select the outcome after testing and click **Download result report** to share just the objective, method and outcome. Keep your save private.
 
-I haven’t played *Mask of Darkness* yet. I’ll add DLC recovery procedures after I can test them in-game. The browser catalog lists the DLC achievements for read-only investigation. For the first *Total Recall* observation, use two snapshots of the same slot from immediately before and after collecting one memory fragment.
+For all 11 *Mask of Darkness* achievements, open **DLC · Mask of Darkness** on desktop after inspecting the ZIP, or choose the DLC in **Analyze** in the browser. Seven achievements have experimental tests when the required completed sequence is present. The other four are for investigation only. I haven’t verified any DLC recovery in the game.
+
+My save records Uvishka’s defeat and the end of **A Snake in the Grass**. If **The Dead Die Twice** is still locked after that fight, the tool can retry one unnamed step after the fight (#12) or one at quest end (#16). I don’t know whether either step grants the award. Preview one method at a time, always start from your original ZIP and restore your slot after each test.
 
 ### Using the desktop app
 
@@ -107,7 +109,7 @@ The desktop app starts in your system language if supported. In a non-English in
 3. For the other 23 base achievements, open **Experimental** instead. Choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
 4. Check that **Test ZIP** points to a new file. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
 
-Use the browser to compare snapshots, browse the DLC catalog or download the JSON result report.
+Use the browser to compare snapshots or download the JSON result report.
 
 ### Reading the results
 

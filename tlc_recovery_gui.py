@@ -35,13 +35,15 @@ def inspect_slot(source, *, emit):
         import tlc_trials
         from tlc_objective_catalog import load_catalog
 
-        titles = {o["title"]: o["id"] for o in load_catalog()["objectives"]
+        entries = load_catalog()["objectives"]
+        dlc = tlc_trials.dlc_observations(save, [o for o in entries if o["category"] == "steam-dlc"])
+        titles = {o["title"]: o["id"] for o in entries
                   if o["category"] == "steam-base" and o["coverage"] == "experimental"}
         pairs = tlc_trials.available_trials(save)
     except (ImportError, *recovery.SAVE_ERRORS) as exc:
         emit(recovery.describe_save_error(exc))
-        titles, pairs = {}, []
-    return pending, titles, pairs, save.source_hash
+        titles, pairs, dlc = {}, [], {}
+    return pending, titles, pairs, save.source_hash, dlc
 
 
 def prepare_trial(source, selection, source_hash, *, emit, output=None, preview=None, confirmed=False):
@@ -74,6 +76,9 @@ class RecoveryApp:
         self.confirmed = tk.BooleanVar(window)
         self.risk = tk.BooleanVar(window)
         self.experimental = False
+        self.dlc = False
+        self.base_ids = []
+        self.dlc_records = {}
         self.trial_titles = {}
         self.trials = []
         self.method_choices = []
@@ -131,21 +136,25 @@ class RecoveryApp:
             self.inputs.append(button)
             selected.trace_add("write", self.reset_confirmation)
 
-        panel = ttk.Frame(self.tabs, padding=10)
-        self.tabs.add(panel, text=self.tr["trials"])
-        panel.columnconfigure(1, weight=1)
-        self.label(panel, "achievement").grid(row=0, column=0, sticky="w", padx=(0, 12))
-        self.objective_box = ttk.Combobox(panel, state="readonly", height=12)
-        self.objective_box.grid(row=0, column=1, sticky="ew")
-        self.objective_box.bind("<<ComboboxSelected>>", self.objective_changed)
-        self.label(panel, "method").grid(row=1, column=0, sticky="w")
-        self.method_box = ttk.Combobox(panel, state="readonly")
-        self.method_box.grid(row=1, column=1, sticky="ew", pady=5)
-        self.method_box.bind("<<ComboboxSelected>>", self.method_changed)
-        self.hint = ttk.Label(panel, wraplength=630)
-        self.hint.grid(row=2, column=0, columnspan=2, sticky="w")
-        self.risk_box = self.label(panel, "risk", ttk.Checkbutton, variable=self.risk)
-        self.risk_box.grid(row=3, column=0, columnspan=2, sticky="w", pady=(4, 0))
+        self.trial_panels = []
+        for caption in (self.tr["trials"], "DLC · Mask of Darkness"):
+            panel = ttk.Frame(self.tabs, padding=10)
+            self.tabs.add(panel, text=caption)
+            panel.columnconfigure(1, weight=1)
+            self.label(panel, "achievement").grid(row=0, column=0, sticky="w", padx=(0, 12))
+            self.objective_box = ttk.Combobox(panel, state="readonly", height=12)
+            self.objective_box.grid(row=0, column=1, sticky="ew")
+            self.objective_box.bind("<<ComboboxSelected>>", self.objective_changed)
+            self.label(panel, "method").grid(row=1, column=0, sticky="w")
+            self.method_box = ttk.Combobox(panel, state="readonly")
+            self.method_box.grid(row=1, column=1, sticky="ew", pady=5)
+            self.method_box.bind("<<ComboboxSelected>>", self.method_changed)
+            self.hint = ttk.Label(panel, wraplength=630)
+            self.hint.grid(row=2, column=0, columnspan=2, sticky="w")
+            self.risk_box = self.label(panel, "risk", ttk.Checkbutton, variable=self.risk)
+            self.risk_box.grid(row=3, column=0, columnspan=2, sticky="w", pady=(4, 0))
+            self.trial_panels.append((self.objective_box, self.method_box, self.hint, self.risk_box))
+        self.select_panel()
         self.tabs.bind("<<NotebookTabChanged>>", self.tab_changed)
         self.confirmation = self.label(form, "confirm", ttk.Checkbutton, variable=self.confirmed)
         self.confirmation.grid(row=3, column=0, sticky="w", pady=(0, 8))
@@ -246,6 +255,8 @@ class RecoveryApp:
         self.confirmed.set(False)
 
     def source_changed(self, *_):
+        self.base_ids = []
+        self.dlc_records = {}
         self.trial_titles = {}
         self.trials = []
         self.method_choices = []
@@ -254,18 +265,23 @@ class RecoveryApp:
         self.objective_box.set("")
         self.objective_changed()
 
+    def select_panel(self):
+        self.objective_box, self.method_box, self.hint, self.risk_box = self.trial_panels[int(self.dlc)]
+
     def tab_changed(self, *_):
-        experimental = self.tabs.index("current") == 1
-        if self.experimental == experimental:
+        tab = self.tabs.index("current")
+        if (self.experimental, self.dlc) == (tab != 0, tab == 2):
             return
-        self.experimental = experimental
-        if experimental:
+        self.experimental, self.dlc = tab != 0, tab == 2
+        if self.experimental:
             self.preview_button.grid()
             for value in self.fixes.values():
                 value.set(False)
         else:
             self.preview_button.grid_remove()
-        self.method_changed()
+        self.select_panel()
+        self.populate_titles(self.dlc_records if self.dlc else self.base_ids)
+        self.objective_changed()
 
     def trial_selection(self):
         if not self.experimental:
@@ -303,6 +319,14 @@ class RecoveryApp:
             hint = "choose"
         elif not self.trial_titles:
             hint = "missing"
+        elif self.dlc:
+            key = self.trial_titles.get(self.objective_box.get())
+            if not selection:
+                hint = "dlcObserve" if key and (self.dlc_records.get(key) is None or key == "broken-mask") else "dlcNoTest"
+            elif key == "the-dead-die-twice":
+                hint = "dlcGeneral"
+            else:
+                hint = "dlcRisk"
         elif not selection:
             hint = "unavailable"
         else:
@@ -315,6 +339,10 @@ class RecoveryApp:
             elif method == "counter":
                 hint = "stat"
         self.hint.configure(text=self.tr[hint])
+        if self.dlc and self.last_report is None:
+            key = self.trial_titles.get(self.objective_box.get())
+            if key:
+                self.show_report(self.tr.dlc_report(key, self.dlc_records[key]))
 
     @property
     def zip_types(self):
@@ -391,8 +419,9 @@ class RecoveryApp:
         self.objective_box.set(title)
 
     def set_trials(self, result):
-        _, titles, self.trials, self.source_hash = result
-        self.populate_titles(titles.values())
+        _, titles, self.trials, self.source_hash, self.dlc_records = result
+        self.base_ids = list(titles.values())
+        self.populate_titles(self.dlc_records if self.dlc else self.base_ids)
         self.objective_changed()
 
     def start_preview(self):
@@ -434,7 +463,9 @@ class RecoveryApp:
         self.show_report("")
         for widget in self.inputs:
             widget.state(["disabled"])
-        self.tabs.tab(1 - self.tabs.index("current"), state="disabled")
+        for i in range(len(self.tabs.tabs())):
+            if i != self.tabs.index("current"):
+                self.tabs.tab(i, state="disabled")
         self.task = self.executor.submit(self.collect_result, operation)
         self.refresh()
         self.window.after(50, self.finish, success, on_success, instructions)
@@ -456,7 +487,8 @@ class RecoveryApp:
             return
         lines, failure, result = self.task.result()
         self.task = None
-        self.tabs.tab(1 - self.tabs.index("current"), state="normal")
+        for i in range(len(self.tabs.tabs())):
+            self.tabs.tab(i, state="normal")
         for widget in self.inputs:
             widget.state(["!disabled"])
         if on_success and not failure:
@@ -479,6 +511,10 @@ class RecoveryApp:
             details.append(recovery.describe_save_error(failure))
         else:
             body = instructions(self.tr, result)
+            if self.dlc and self.status_key == "analysisDone":
+                key = self.trial_titles.get(self.objective_box.get())
+                if key:
+                    body = self.tr.dlc_report(key, self.dlc_records[key]) + "\n\n" + body
         if any(details):
             body += "\n\n" + self.tr["details"] + "\n\n" + "\n".join(filter(None, details))
         self.show_report(body)

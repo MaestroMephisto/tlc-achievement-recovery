@@ -53,7 +53,7 @@ test("covers the Steam base game, Steam DLC and indexed Ubisoft Core challenges"
     const dlc = CATALOG.objectives.filter(item => item.category === "steam-dlc");
     assert.equal(steam.length, 29);
     assert.equal(dlc.length, 11);
-    assert.equal(dlc.filter(item => item.coverage === "experimental").length, 6);
+    assert.equal(dlc.filter(item => item.coverage === "experimental").length, 8);
     assert.ok(dlc.every(item => !item.repairId));
     assert.equal(steam.filter(item => item.coverage === "supported").length, 6);
     assert.equal(steam.filter(item => item.coverage === "experimental").length, 23);

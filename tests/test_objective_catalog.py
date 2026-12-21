@@ -19,7 +19,7 @@ class ObjectiveCatalogTests(unittest.TestCase):
         self.assertEqual(29, len(steam))
         dlc = [item for item in entries if item["category"] == "steam-dlc"]
         self.assertEqual(11, len(dlc))
-        self.assertEqual(6, sum(item["coverage"] == "experimental" for item in dlc))
+        self.assertEqual(8, sum(item["coverage"] == "experimental" for item in dlc))
         self.assertTrue(all("repairId" not in item for item in dlc))
         self.assertEqual(6, sum(item["coverage"] == "supported" for item in steam))
         self.assertEqual(23, sum(item["coverage"] == "experimental" for item in steam))

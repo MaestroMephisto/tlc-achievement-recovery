@@ -134,7 +134,6 @@ export default {
         outcomeSucceeded: "Réussi",
         outcomeFailed: "Échec",
         catalogDlc: "Mask of Darkness (DLC Steam)",
-        catalogDlcHelp: "Les données du DLC sont à l’étude. Les procédures de récupération seront ajoutées après des essais en jeu.",
         catalogFilter: "Afficher les objectifs",
         catalogAll: "Tous les groupes",
         catalogSelect: "Sélectionner pour la réparation",
@@ -167,6 +166,7 @@ export default {
         outcomeNotTested: "Non testé en jeu",
     },
     methods: {
+        ...shared.dlcMethods,
         replay: "Relancer uniquement l’étape du succès ou de la statistique en conservant les conditions remplies.",
         sequence: "Relancer le succès et les étapes suivantes. D’autres événements de la quête peuvent se répéter.",
         counter: "Ramener à 4 le compteur de quête et la statistique globale supposée. Elle pourrait mesurer autre chose.",

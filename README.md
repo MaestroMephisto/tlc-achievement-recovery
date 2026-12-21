@@ -22,7 +22,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 |---|---|---|
 | 29 base-game Steam achievements | Six ZIP repairs | Both apps offer experimental methods for the other 23 when the required records are present. |
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
-| 11 *Mask of Darkness* achievements | None tested | Read-only investigation and comparison. |
+| 11 *Mask of Darkness* achievements | None verified in game | Experimental tests for seven when the completed sequence is present. The other four are for investigation only. |
 
 [Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
 
@@ -47,6 +47,8 @@ Both interfaces work locally. The game and the platform clients handle the award
 6. If needed, choose another method from the **original ZIP**. An experiment may repeat other quest events or fail to load. After a trial you can download a small JSON result and [report what happened](docs/INVESTIGATING_OTHER_OBJECTIVES.md). Keep your saves private.
 
 ## Graphical interface
+
+After **Inspect save**, open **DLC · Mask of Darkness** for the eleven DLC achievements. [Evidence and limitations](docs/DIAGNOSTIC_CATALOG.md#mask-of-darkness)
 
 The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.
 
@@ -116,6 +118,8 @@ Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare 
 [Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova.
 
 L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Connect ti mostra gli achievement in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser apri lo ZIP e cerca il menu accanto al filtro degli obiettivi in **Analizza**. I nomi delle sfide Core restano in inglese.
+
+Per gli 11 achievement del DLC apri **DLC · Mask of Darkness** sul desktop o seleziona il DLC in **Analizza** nel browser. Sette hanno prove sperimentali su slot compatibili. Nessuna è verificata in gioco.
 
 Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei che ho recuperato nella mia partita, sul desktop usa **Procedure verificate**. Per gli altri 23 fai clic su **Analizza salvataggio**, apri **Prove sperimentali** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
 

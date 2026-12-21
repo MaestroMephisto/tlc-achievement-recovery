@@ -32,7 +32,13 @@
     "achievementNames": "Nombres de logros",
     "englishNames": "Inglés",
     "bothNames": "Ambos",
-    "namesHelp": "Si Ubisoft Connect muestra los logros en inglés, elige Inglés o Ambos. Los nombres de los desafíos Core se mantienen en inglés."
+    "namesHelp": "Si Ubisoft Connect muestra los logros en inglés, elige Inglés o Ambos. Los nombres de los desafíos Core se mantienen en inglés.",
+    "dlcGeneral": "La derrota de Uvishka está registrada. Se desconoce qué paso concede el logro. Usa copias separadas solo si sigue bloqueado.",
+    "dlcRisk": "Paso del DLC sin verificar. Comprueba el logro en la plataforma antes de probar una copia aparte.",
+    "dlcObserve": "No se ha identificado una acción aislada. Compara las partidas anterior y posterior al evento en el navegador.",
+    "dlcNoTest": "No hay una secuencia completa compatible. Revisa la misión o prueba otra copia.",
+    "dlcCount": "Mask of Darkness · {total} logros · {n} pruebas disponibles",
+    "catalogDlcHelp": "Las pruebas del DLC son experimentales. Marca un logro conseguido que siga bloqueado para ver los métodos compatibles. Verifica el desbloqueo en la plataforma."
   },
   "trialActions": {
     "deadly-trap": "Elimina a un enemigo lanzándolo contra unos pinchos.",
@@ -58,5 +64,10 @@
     "mixologist": "Visita a la Maga del Refugio y vuelve a comprar las tres mejoras de eficacia de las pociones. Busca la opción de eficacia en la tienda. Comprueba el desafío Core en Ubisoft Connect.",
     "honorable-end": "Comprueba el logro después de cargar. Si sigue bloqueado, derrota a uno de los guerreros restaurados en la Torre del Silencio o en las Profundidades. La prueba que funcionó se hizo en la Torre del Silencio. Restaura el guardado original justo después de comprobarlo.",
     "warrior-within": "Usa el guardado original. Equipa una Onda de Athra que falte en un árbol Wak-Wak y úsala en el juego. Si no está claro cuál falta, prueba las diez Ondas del juego base una por una."
+  },
+  "dlcMethods": {
+    "dlcAfterBoss": "Repetir el paso sin nombre tras Uvishka (n.º 12)",
+    "dlcQuestEnd": "Repetir el paso sin nombre al final de la misión (n.º 16)",
+    "dlcStep": "Repetir el paso sin nombre tras el objetivo (n.º 2)"
   }
 }

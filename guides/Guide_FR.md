@@ -90,7 +90,9 @@ L’application de bureau et le navigateur couvrent les 29 succès du jeu de bas
 
 Pour **Détention**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
 
-Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures de récupération après les avoir essayées en jeu. Le catalogue du navigateur recense les succès du DLC pour les étudier en lecture seule.
+Après l’analyse du ZIP, ouvre **DLC · Mask of Darkness** sur ordinateur ou sélectionne le DLC dans le navigateur. Sept des onze succès proposent des essais expérimentaux si la séquence correspondante est terminée. Les quatre autres restent en observation. Je n’ai vérifié aucun de ces essais en jeu.
+
+Ma sauvegarde indique la défaite d’Uvishka et la fin de la quête. Si **On ne meurt que deux fois** reste verrouillé, tu peux relancer l’étape sans nom après le combat (n° 12) ou celle de fin de quête (n° 16). J’ignore si l’une des deux attribue le succès. Vérifie l’aperçu, repars du ZIP d’origine et restaure ta sauvegarde après chaque essai.
 
 ### Avec l’application de bureau
 
@@ -103,7 +105,7 @@ L’application de bureau utilise la langue du système si elle est disponible. 
 3. Pour les 23 autres succès du jeu de base, ouvre **Essais expérimentaux**. Choisis le succès dans **Succès** et une seule méthode dans **Méthode**. Clique sur **Aperçu** et vérifie les changements. Les méthodes disponibles dépendent des données de ta sauvegarde.
 4. Vérifie que le nom de fichier dans **ZIP de test** est nouveau. Confirme que tu as rempli les conditions, que l’objectif est toujours verrouillé et que tu as une copie de secours intacte. Pour un essai expérimental, confirme aussi que tu acceptes le risque et que tu restaureras ta copie de secours. Clique sur **Créer le ZIP de test** et suis les instructions de **Rapport**.
 
-Utilise le navigateur pour comparer des instantanés, consulter le catalogue du DLC ou télécharger le rapport de résultat au format JSON.
+Utilise le navigateur pour comparer des instantanés ou télécharger le rapport de résultat au format JSON.
 
 ### Comprendre le résultat
 

@@ -1,3 +1,4 @@
+import dlcLayouts from "./dlc-layouts.json";
 import { CATALOG } from "./objectives";
 import type { CatalogObjective } from "./objectives";
 import { CANDIDATE_STATS } from "./observations";
@@ -42,7 +43,9 @@ interface Plan {
 
 function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
     const { id, profile } = objective;
-    if (objective.category !== "steam-base" || !profile || profile.kind === "unmapped") return [];
+    const dlc = objective.category === "steam-dlc" && Object.hasOwn(dlcLayouts, id)
+        ? dlcLayouts[id as keyof typeof dlcLayouts] : undefined;
+    if ((!dlc && objective.category !== "steam-base") || !profile || profile.kind === "unmapped") return [];
     const warrior = id === "warrior-within";
     if (!warrior && profile.kind !== "steps") return [];
     const guid = profile.kind === "steps" ? profile.quest.guid : "7efa1c3aa35d06e4dadc41202128c94d";
@@ -50,7 +53,7 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
     if (matches.length !== 1) return [];
     const quest = matches[0];
     const boss = BOSSES.has(id);
-    const layout = layouts[id] ?? (boss ? {
+    const layout: Layout | undefined = dlc ? { sequence: dlc.sequence, action: "" } : layouts[id] ?? (boss ? {
         sequence: id === "fists-and-arrows" ? 12 : id === "the-white-lion" ? 10 : 4,
         action: "Achievement",
     } : undefined);
@@ -74,7 +77,13 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
         ? profile.steps.filter(s => s.role !== "action").map(s => s.id)
         : Array.from({ length: 10 }, (_, i) => i + 4);
     const action = profile.kind === "steps" ? profile.steps.find(s => s.role === "action")?.id : 2;
-    if (!action || named(action) !== layout.action || !conditions.length) return [];
+    if (!action || !conditions.length) return [];
+    if (dlc) {
+        if (quest.m_isSilent !== dlc.silent || quest.m_isAnAchievement !== dlc.achievement
+            || (dlc.quest && quest.m_elementName !== dlc.quest)
+            || Object.entries(dlc.markers).some(([i, name]) => named(Number(i)) !== name)
+            || named(sequence) !== "ContentSequenceOf_" + String(named(0))) return [];
+    } else if (named(action) !== layout.action) return [];
     if (boss && (!/\bdeath\b/i.test(String(named(conditions[0]))) || (!tail && quest.m_isSilent !== true))) return [];
     if (id === "a-warriors-end" && named(15) !== "CHECK ARDASHIR DEATH") return [];
     if (id === "the-true-moon" && named(27) !== "Check End Conv TOW") return [];
@@ -98,6 +107,20 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
             setState(copy, state, wait, log, count);
             if (Object.keys(copy).some(field => copy[field] !== original[field])) edits.set(key, copy);
         };
+    }
+
+    if (dlc) {
+        // Only replay one candidate step in a completed quest. Keep every condition intact.
+        if (![0, sequence, ...conditions].every(ended)) return [];
+        if (id === "the-dead-die-twice") {
+            if (![12, 13, 16, 21].every(ended)) return [];
+            replay("dlcAfterBoss", 12, 12);
+            replay("dlcQuestEnd", 16, 16);
+        } else {
+            if (action !== 2 || !ended(1) || !ended(2)) return [];
+            replay(dlc.achievement ? "replay" : "dlcStep", 2, 2);
+        }
+        return plans;
     }
 
     // A pending condition can be reloaded, but cannot justify skipping a fight or awarding progress.
@@ -128,7 +151,7 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
         rearm("condition");
     }
     // Preserve completed conditions, including all recorded deaths and conversations.
-    function replay(method: "replay" | "sequence", first: number, last: number) {
+    function replay(method: Trial["method"], first: number, last: number) {
         const edit = plan(method);
         edit(0, "Started");
         edit(sequence, "Started");

@@ -32,7 +32,13 @@
     "achievementNames": "Erfolgsnamen",
     "englishNames": "Englisch",
     "bothNames": "Beide",
-    "namesHelp": "Zeigt Ubisoft Connect die Erfolge auf Englisch an, wähle Englisch oder Beide. Die Namen der Core-Herausforderungen bleiben auf Englisch."
+    "namesHelp": "Zeigt Ubisoft Connect die Erfolge auf Englisch an, wähle Englisch oder Beide. Die Namen der Core-Herausforderungen bleiben auf Englisch.",
+    "dlcGeneral": "Uvishka wurde besiegt. Der Auslöser des Erfolgs ist unklar. Nur bei gesperrtem Erfolg auf separaten Kopien testen.",
+    "dlcRisk": "Unbestätigter DLC-Schritt. Prüfe den Erfolg zuerst auf der Plattform. Nutze eine separate Kopie.",
+    "dlcObserve": "Keine einzelne Aktion ermittelt. Vergleiche im Browser die Spielstände vor und nach dem Ereignis.",
+    "dlcNoTest": "Keine passende abgeschlossene Sequenz. Prüfe die Quest oder versuche eine andere Sicherung.",
+    "dlcCount": "Mask of Darkness · {total} Erfolge · {n} verfügbare Tests",
+    "catalogDlcHelp": "DLC-Tests sind experimentell. Markiere einen verdienten Erfolg als noch gesperrt, um passende Tests zu sehen. Prüfe den Erfolg auf der Plattform."
   },
   "trialActions": {
     "deadly-trap": "Töte einen Gegner, indem du ihn in Stacheln wirfst.",
@@ -58,5 +64,10 @@
     "mixologist": "Geh zur Magierin im Zufluchtsort und kaufe alle drei Verbesserungen der Trankwirkung erneut. Wähle im Laden die Trankwirkung aus. Prüfe die Core-Herausforderung in Ubisoft Connect.",
     "honorable-end": "Prüfe den Erfolg nach dem Laden. Bleibt er gesperrt, besiege einen der wiederhergestellten Krieger im Turm des Schweigens oder in den Tiefen. Der erfolgreiche Test fand im Turm des Schweigens statt. Stelle direkt nach der Prüfung den Originalspielstand wieder her.",
     "warrior-within": "Verwende den ursprünglichen Spielstand. Rüste an einem Wak-Wak-Baum eine fehlende Athra-Woge aus und setze sie im Spiel ein. Ist unklar, welche fehlt, probiere alle zehn Wogen des Hauptspiels nacheinander aus."
+  },
+  "dlcMethods": {
+    "dlcAfterBoss": "Unbenannten Schritt nach Uvishka erneut ausführen (Nr. 12)",
+    "dlcQuestEnd": "Unbenannten Schritt am Questende erneut ausführen (Nr. 16)",
+    "dlcStep": "Unbenannten Schritt nach dem Ziel erneut ausführen (Nr. 2)"
   }
 }

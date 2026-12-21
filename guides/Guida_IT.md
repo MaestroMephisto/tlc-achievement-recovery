@@ -92,7 +92,9 @@ Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery
 
 Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
-Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo nel browser elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Atto di forza*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
+Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho verificato in gioco nessuno dei tentativi del DLC.
+
+Nel mio salvataggio risultano completati sia **Una serpe nell’erba** sia lo scontro con Uvishka. Per **Si muore solo due volte** puoi provare separatamente il passaggio 12 dopo lo scontro o il 16 a fine missione. Entrambi sono privi di nome. Non so se uno dei due assegni il premio. Riparti sempre dallo ZIP originale e ripristina lo slot dopo ogni prova.
 
 ### Se preferisci l’interfaccia desktop
 
@@ -105,7 +107,7 @@ L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Conne
 3. Per gli altri 23 achievement base, apri invece **Prove sperimentali**. Scegli l’obiettivo in **Achievement** e un solo metodo in **Metodo**. Premi **Anteprima** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
 4. Verifica che **ZIP di prova** indichi un file nuovo. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
 
-Per confrontare le istantanee, consultare il catalogo del DLC o scaricare il resoconto JSON della prova, usa il browser.
+Per confrontare le istantanee o scaricare il resoconto JSON della prova, usa il browser.
 
 ### Come leggere il risultato
 

@@ -90,7 +90,9 @@ Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolg
 
 Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
-Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstellung folgen nach Tests im Spiel. Der Katalog im Browser führt die DLC-Erfolge für Untersuchungen in schreibgeschützter Form auf.
+Öffne nach der Prüfung der ZIP auf dem Desktop **DLC · Mask of Darkness** oder wähle im Browser den DLC aus. Für sieben der elf Erfolge sind bei abgeschlossener Sequenz experimentelle Tests möglich. Die übrigen vier dienen nur der Untersuchung. Ich habe noch keinen dieser Tests im Spiel bestätigt.
+
+Mein Spielstand enthält den Sieg über Uvishka und die abgeschlossene Quest. Ist **Die Toten sterben zweimal** trotzdem gesperrt, kannst du den unbenannten Schritt nach dem Kampf (Nr. 12) oder am Questende (Nr. 16) erneut auslösen. Ob einer davon den Erfolg vergibt, ist unklar. Prüfe die Vorschau, beginne jeden Test mit der Original-ZIP und stelle danach die Sicherung wieder her.
 
 ### Mit der Desktop-Anwendung
 
@@ -103,7 +105,7 @@ Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wenn 
 3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimente**. Wähle unter **Erfolg** den Erfolg und unter **Methode** eine einzelne Methode. Klicke auf **Vorschau** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
 4. Prüfe, ob unter **Test-ZIP** ein neuer Dateiname steht. Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Test-ZIP erstellen** und befolge die Anweisungen unter **Bericht**.
 
-Im Browser kannst du außerdem Spielstände vergleichen, den DLC-Katalog einsehen und das Testergebnis als JSON-Datei herunterladen.
+Im Browser kannst du außerdem Spielstände vergleichen und das Testergebnis als JSON-Datei herunterladen.
 
 ### Das Ergebnis verstehen
 

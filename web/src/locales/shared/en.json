@@ -32,7 +32,13 @@
     "achievementNames": "Achievement names",
     "englishNames": "English",
     "bothNames": "Both",
-    "namesHelp": "Ubisoft Connect Core challenge names are shown in English."
+    "namesHelp": "Ubisoft Connect Core challenge names are shown in English.",
+    "dlcGeneral": "Uvishka’s defeat is recorded. Neither step is a confirmed award trigger. Use separate copies only if still locked.",
+    "dlcRisk": "Unverified DLC step. Check the award on the platform first. Use a separate test copy.",
+    "dlcObserve": "No isolated action identified. Compare saves before and after the event in the browser.",
+    "dlcNoTest": "No compatible completed sequence in this slot. Check the quest or try another backup.",
+    "dlcCount": "Mask of Darkness · {total} achievements · {n} test options for this slot",
+    "catalogDlcHelp": "DLC tests are experimental. Mark an earned achievement as still locked to see compatible options. A recorded event does not confirm the award."
   },
   "trialActions": {
     "deadly-trap": "Throw an enemy into spikes and kill it.",
@@ -58,5 +64,10 @@
     "mixologist": "Visit the Mage in the Haven and buy all three potion-efficiency upgrades again. Look for efficiency in the shop menu. Check the Core challenge in Ubisoft Connect.",
     "honorable-end": "Check the award after loading. If it stays locked, defeat one restored warrior in the Tower of Silence or the Depths. The Tower of Silence was used in the successful test. Restore your original immediately after the check.",
     "warrior-within": "Use your original save. Equip a missing Athra Surge at a Wak-Wak tree and use it in the game. If the missing surge is unclear, try all ten base-game surges in turn."
+  },
+  "dlcMethods": {
+    "dlcAfterBoss": "Retry the unnamed step after Uvishka (#12)",
+    "dlcQuestEnd": "Retry the unnamed step at quest end (#16)",
+    "dlcStep": "Retry the unnamed step after the objective (#2)"
   }
 }

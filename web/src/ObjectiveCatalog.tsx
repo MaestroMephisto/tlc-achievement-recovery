@@ -134,7 +134,7 @@ function Entry({ objective, dictionary, selection }: {
     const option = REPAIRS.find(repair => repair.id === objective.repairId);
     const fix = eligibleFix(objective.id, status, analysis);
     const history = combinedResult(objective.id);
-    const showSuggestion = objective.coverage === "experimental" && status === "locked" && analysis.snapshot === analysis.active;
+    const showSuggestion = objective.category === "steam-base" && objective.coverage === "experimental" && status === "locked" && analysis.snapshot === analysis.active;
     const trials = status === "locked" ? analysis.trials.filter(item => item.objectiveId === objective.id) : [];
     const selected = trial?.objectiveId === objective.id;
     return (
@@ -179,11 +179,13 @@ function Entry({ objective, dictionary, selection }: {
                     {fix && (trial || !compatibleSelection(fixes, fix)) && <p>{t.clearOther}</p>}
                 </>
             ) : objective.id === "warrior-within" ? <p>{repairs["warrior-within"].steps}</p>
+                : objective.category === "steam-dlc" && trials.length ? null
                 : showSuggestion ? <RecoverySuggestion observation={observation} t={t} hasTrials={!!trials.length} />
                     : <p>{t[NEXT_KEYS[objective.nextStep]]}</p>}
             {trials.length > 0 && (
                 <fieldset className="trial-options">
                     <legend>{t.trialChoice}</legend>
+                    {objective.category === "steam-dlc" && <p>{objective.id === "the-dead-die-twice" ? t.dlcGeneral : t.dlcRisk}</p>}
                     {objective.id === "cyras-last-hope" && <p>{t.trialCyra}</p>}
                     {fixes.length > 0 && <p>{t.clearOther}</p>}
                     {trials.map(item => (
@@ -202,6 +204,10 @@ function Entry({ objective, dictionary, selection }: {
             )}
             {status === "locked" && analysis.snapshot === analysis.active && objective.category === "steam-base"
                 && !option && !trials.length && <p className="objective-evidence">{t.trialUnavailable}</p>}
+            {status === "locked" && analysis.snapshot === analysis.active && objective.category === "steam-dlc"
+                && !trials.length && <p className="objective-evidence">
+                    {!objective.profile || objective.id === "broken-mask" ? t.dlcObserve : t.dlcNoTest}
+                </p>}
             {history !== "none" && (
                 <details className="technical">
                     <summary>{t[HISTORY_KEYS[history]]}</summary>
@@ -239,7 +245,7 @@ export function ObjectiveCatalog({ dictionary, nameMode, onNameMode, ...selectio
             <p className="muted">{t.catalogScope.replace("{steam}", counts["steam-base"])
                 .replace("{dlc}", counts["steam-dlc"]).replace("{core}", counts["ubisoft-core"])}</p>
             <p className="muted">{t.catalogHelp}</p>
-            {active && <p className="muted">{t.trialHelp}</p>}
+            {active && (filter === "steam-base" || filter === "all") && <p className="muted">{t.trialHelp}</p>}
             {!active && <p className="notice warning">{t.catalogHistorical}</p>}
             <div className="catalog-controls">
                 <div>

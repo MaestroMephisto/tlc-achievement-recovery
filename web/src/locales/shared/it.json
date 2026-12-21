@@ -32,7 +32,13 @@
     "achievementNames": "Nomi achievement",
     "englishNames": "Inglese",
     "bothNames": "Entrambi",
-    "namesHelp": "Se Ubisoft Connect mostra gli achievement in inglese, scegli Inglese o Entrambi. I nomi delle sfide Core restano in inglese."
+    "namesHelp": "Se Ubisoft Connect mostra gli achievement in inglese, scegli Inglese o Entrambi. I nomi delle sfide Core restano in inglese.",
+    "dlcGeneral": "La sconfitta di Uvishka è registrata. Non sappiamo quale passaggio assegni il premio. Usa copie separate solo se è ancora bloccato.",
+    "dlcRisk": "Passaggio DLC da verificare. Controlla prima lo sblocco sulla piattaforma. Usa una copia di prova separata.",
+    "dlcObserve": "Nessuna azione isolata identificata. Confronta nel browser i salvataggi prima e dopo l’evento.",
+    "dlcNoTest": "Questo slot non mostra una sequenza completa compatibile. Controlla la missione o prova un altro backup.",
+    "dlcCount": "Mask of Darkness · {total} achievement · {n} prove disponibili per questo slot",
+    "catalogDlcHelp": "Le prove per il DLC sono sperimentali. Segna un achievement già guadagnato come Ancora bloccato per vedere i metodi compatibili. Il salvataggio non conferma lo sblocco sulla piattaforma."
   },
   "trialActions": {
     "deadly-trap": "Elimina un nemico lanciandolo sugli spuntoni.",
@@ -58,5 +64,10 @@
     "mixologist": "Vai dalla Maga al Rifugio e ricompra tutti e tre i potenziamenti dell’efficacia delle pozioni. Cerca la voce dell’efficacia nel negozio. Verifica la sfida Core su Ubisoft Connect.",
     "honorable-end": "Controlla l’achievement dopo il caricamento. Se resta bloccato, sconfiggi uno dei guerrieri ripristinati nella Torre del Silenzio o nelle Profondità. Nella prova riuscita è stato sconfitto quello della Torre del Silenzio. Ripristina subito l’originale dopo la verifica.",
     "warrior-within": "Usa il salvataggio originale. Equipaggia un’Onda di Athra mancante presso un albero Wak-Wak e usala nel gioco. Se non è chiaro quale manchi, prova a turno tutte e dieci le Onde del gioco base."
+  },
+  "dlcMethods": {
+    "dlcAfterBoss": "Riprova il passaggio senza nome dopo Uvishka (n. 12)",
+    "dlcQuestEnd": "Riprova il passaggio senza nome a fine missione (n. 16)",
+    "dlcStep": "Riprova il passaggio senza nome dopo l’obiettivo (n. 2)"
   }
 }

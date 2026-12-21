@@ -13,7 +13,7 @@ From a source checkout, `python tlc_objective_catalog.py` validates the shared c
 | Category | Supported | Experimental | Unknown |
 | --- | --- | --- | --- |
 | Steam base game | 6 | 23 | 0 |
-| Steam DLC | 0 | 6 | 5 |
+| Steam DLC | 0 | 8 | 3 |
 | Ubisoft Connect Core | 2 | 0 | 15 |
 
 An experimental mapping identifies candidate records for investigation. The player verifies the award independently on the relevant platform. The Core group also covers Wak Wak Tisane, which requires the DLC.
@@ -35,7 +35,17 @@ If the prerequisite is complete but the follow-up stalled, the app can retry the
 
 ### Mask of Darkness
 
-The author has yet to play the DLC. In the browser, the six exploratory profiles show steps from the candidate quests when present. Completion of a DLC objective stays undetermined pending observation in-game. Start with *Total Recall* and compare two snapshots of the same slot taken immediately before and after collecting one memory fragment. Record the platform outcome separately. DLC repair procedures will follow game testing of reproducible cases.
+The desktop **DLC · Mask of Darkness** tab and the browser’s DLC filter list all eleven achievements. Eight have candidate observations. Seven have experimental edits. None has an in-game recovery result. [Story progression reference](https://www.powerpyx.com/prince-of-persia-the-lost-crown-mask-of-darkness-dlc-trophy-guide-roadmap/)
+
+| Achievement | Evidence and trial |
+| --- | --- |
+| The Dead Die Twice | The quest containing Defeat Uvishka (#11) is complete in all 12 inspected snapshots from the same playthrough. #12 and #16 are unnamed actions. Each variant reopens only the root, sequence #30 and one of these actions. Neither is known to grant an award. |
+| Total Recall, Health Is Wealth, Thoughtful Accessories, Two Birds with One Saw | Each quest has a named DLC achievement action at #2. Retry it only if the matching sequence and all required conditions are complete. |
+| Cut the Power, Easy Come, Easy Go | The silent quests identify four defeated sentinels or the defeated undead master respectively. Step #2 is unnamed, so the proposed link is weaker. The undead master is a separate encounter from Uvishka. |
+| Broken Mask | Observe the Radjen fight and quest-end steps. No isolated achievement action identified. |
+| Remember Me, Remember You, Remember Us | No reliable match for the three areas. Compare snapshots before and after each area in the browser. |
+
+All twelve snapshots already include the victory. These copies cannot establish which step changed when the platform awarded the achievement. To investigate further, compare one snapshot immediately before the fight with one after it and another at quest completion. Check Steam separately. For Total Recall, compare two snapshots around one memory fragment.
 
 ### Ubisoft Connect Core
 

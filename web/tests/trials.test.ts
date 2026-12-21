@@ -147,3 +147,31 @@ test("a quest with a malformed field or missing sequence never enables a write",
     q[4].m_elementName = "Other step";
     assert.deepEqual(availableTrials(save(quest)), []);
 });
+
+test("DLC general offers two separate unnamed steps only after the recorded fight and quest", () => {
+    const quest = {
+        m_GUID: "932bddfd89d65ad46b08040afa81c8fa", m_elementName: "DLC quest", m_isSilent: false,
+        m_isAnAchievement: false,
+        m_questElementsFlatList: Array.from({ length: 31 }, (_, i) => ({
+            m_saveID: i, m_currentState: "Ended", m_waitForCondition: false, m_currentCount: 0,
+            m_logInfoState: "NotStarted", m_elementName: ({
+                0: "DLC quest", 11: "Defeat Uvishka", 13: "Player Enter Level", 14: "Wait end of Cin in HUB",
+                15: "Display UI Quest Ended", 21: "Player Enter Level DLC", 30: "ContentSequenceOf_DLC quest",
+            } as Record<number, string>)[i] ?? "",
+        })),
+    };
+    const original = save(quest);
+    const trials = availableTrials(original);
+    assert.deepEqual(trials.map(t => t.method), ["dlcAfterBoss", "dlcQuestEnd"]);
+    for (const [i, trial] of trials.entries()) {
+        const updated = steps(applyTrial(original, trial).text);
+        const before = quest.m_questElementsFlatList;
+        const target = i ? 16 : 12;
+        assert.equal(updated[target].m_currentState, "DataNotLoaded");
+        for (let k = 1; k < 30; k++) if (k !== target) assert.deepEqual(updated[k], before[k]);
+    }
+    assert.deepEqual(availableTrials(save(quest, quest)), []);
+    quest.m_questElementsFlatList[11].m_currentState = "Started";
+    assert.throws(() => applyTrial(save(quest), trials[0]));
+    assert.deepEqual(availableTrials(save(quest)), []);
+});

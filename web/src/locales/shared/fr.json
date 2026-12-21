@@ -32,7 +32,13 @@
     "achievementNames": "Noms des succès",
     "englishNames": "Anglais",
     "bothNames": "Les deux",
-    "namesHelp": "Si Ubisoft Connect affiche les succès en anglais, choisis Anglais ou Les deux. Les noms des défis Core restent en anglais."
+    "namesHelp": "Si Ubisoft Connect affiche les succès en anglais, choisis Anglais ou Les deux. Les noms des défis Core restent en anglais.",
+    "dlcGeneral": "La défaite d’Uvishka est enregistrée. L’étape du succès reste inconnue. Utilise des copies séparées uniquement si le succès reste bloqué.",
+    "dlcRisk": "Étape du DLC non vérifiée. Vérifie le succès sur la plateforme avant de tester une copie séparée.",
+    "dlcObserve": "Aucune action isolée identifiée. Compare les sauvegardes avant et après l’événement dans le navigateur.",
+    "dlcNoTest": "Aucune séquence complète compatible ici. Vérifie la quête ou essaie une autre sauvegarde.",
+    "dlcCount": "Mask of Darkness · {total} succès · {n} essais disponibles",
+    "catalogDlcHelp": "Les essais du DLC sont expérimentaux. Indique les succès déjà mérités mais encore verrouillés pour voir les options. Vérifie le déblocage sur la plateforme."
   },
   "trialActions": {
     "deadly-trap": "Tuez un ennemi en le projetant sur des piques.",
@@ -58,5 +64,10 @@
     "mixologist": "Allez voir la Mage au Refuge et rachetez les trois améliorations d’efficacité des potions. Repérez la rubrique efficacité dans la boutique. Vérifiez le défi Core dans Ubisoft Connect.",
     "honorable-end": "Vérifiez le succès après le chargement. S’il reste verrouillé, battez l’un des guerriers restaurés dans la Tour du silence ou les Profondeurs. Le test concluant a été réalisé à la Tour du silence. Restaurez l’original dès la fin de la vérification.",
     "warrior-within": "Utilisez la sauvegarde d’origine. Équipez une éruption d’Athra manquante à un arbre Wak-Wak et utilisez-la en jeu. Si vous ignorez laquelle manque, essayez les dix éruptions du jeu de base une par une."
+  },
+  "dlcMethods": {
+    "dlcAfterBoss": "Relancer l’étape sans nom après Uvishka (n° 12)",
+    "dlcQuestEnd": "Relancer l’étape sans nom en fin de quête (n° 16)",
+    "dlcStep": "Relancer l’étape sans nom après l’objectif (n° 2)"
   }
 }
