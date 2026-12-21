@@ -6,6 +6,16 @@
 
 **Player guides / Guide per i giocatori** · [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
+<table>
+  <tr><th>Web app</th><th>Desktop app</th></tr>
+  <tr>
+    <td width="50%"><a href="guides/screenshots/web-en.png"><img src="guides/screenshots/web-en.png" alt="SaveSlot1.zip analyzed in the browser, showing recorded progress for the base game, DLC and Core challenges" width="460"></a></td>
+    <td width="50%"><a href="guides/screenshots/desktop-en.png"><img src="guides/screenshots/desktop-en.png" alt="Air Dancer selected in the desktop app after inspecting the same sample save" width="460"></a></td>
+  </tr>
+</table>
+
+*Sample save · Click to enlarge · [Schermate in italiano](#italiano)*
+
 ## English
 
 **[Open the web app](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Offline version](#web-application) · [Desktop app](#graphical-interface) · [Full guide](guides/Guide_EN.md) · [How the code works](#how-the-code-works)
@@ -73,6 +83,19 @@ A test may repeat other quest events or fail to load. Keep the test copy out of 
 **[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/)** · [Versione offline](#nel-browser) · [App desktop](#app-desktop) · [Guida completa in italiano](guides/Guida_IT.md) · [English](#english)
 
 Hai già sconfitto un boss e l’achievement è ancora bloccato? TLC Achievement Recovery legge il tuo salvataggio PC e prepara una **copia di prova separata**. Il gioco può così ripetere un evento o darti la possibilità di rifare l’ultima azione. Usa lo strumento solo per obiettivi di cui hai già soddisfatto i requisiti. I file restano sul tuo dispositivo. Per sapere se l’achievement si è sbloccato, controlla Steam o Ubisoft Connect.
+
+<details>
+<summary>Guarda il sito e l’app desktop con lo stesso salvataggio di esempio</summary>
+
+<table>
+  <tr><th>Sito</th><th>App desktop</th></tr>
+  <tr>
+    <td width="50%"><a href="guides/screenshots/web-it.png"><img src="guides/screenshots/web-it.png" alt="Analisi di SaveSlot1.zip nel browser con i progressi del gioco base, del DLC e delle sfide Core" width="460"></a></td>
+    <td width="50%"><a href="guides/screenshots/desktop-it.png"><img src="guides/screenshots/desktop-it.png" alt="Danza in aria selezionato nell’app desktop dopo l’analisi dello stesso salvataggio di esempio" width="460"></a></td>
+  </tr>
+</table>
+
+</details>
 
 ### Perché ho creato questo strumento
 

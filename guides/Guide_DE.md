@@ -87,6 +87,15 @@ Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Rec
 3. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen unter **Technische Details** und wähle **Test-ZIP herunterladen**.
 4. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
 
+<details>
+<summary>Screenshot im Browser · Lufttänzer</summary>
+
+Im Beispielspielstand steht der Zähler auf **37/30**. Wähle **Noch gesperrt** nur, wenn du auf der Plattform geprüft hast, dass der Erfolg noch fehlt.
+
+[![Lufttänzer nach der Prüfung auf der Plattform zur Reparatur ausgewählt](screenshots/analyze-de.png)](screenshots/analyze-de.png)
+
+</details>
+
 Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Woge aus.
 
 Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
@@ -105,6 +114,13 @@ Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wenn 
 2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Erprobte Verfahren** aus.
 3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimente**. Für DLC-Erfolge öffnest du **DLC · Mask of Darkness**. Wähle im jeweiligen Tab unter **Erfolg** den Erfolg und unter **Methode** eine einzelne Methode. Klicke auf **Vorschau** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
 4. Prüfe, ob unter **Test-ZIP** ein neuer Dateiname auf einem lokalen Laufwerk mit Unterstützung für Hardlinks steht (z. B. NTFS unter Windows). Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Test-ZIP erstellen** und befolge die Anweisungen unter **Bericht**.
+
+<details>
+<summary>Screenshot der Desktop-App · Lufttänzer</summary>
+
+[![Lufttänzer unter Erprobte Verfahren ausgewählt, darunter der Prüfbericht](screenshots/desktop-de.png)](screenshots/desktop-de.png)
+
+</details>
 
 Im Browser kannst du außerdem Spielstände vergleichen und das Testergebnis als JSON-Datei herunterladen.
 

@@ -87,6 +87,15 @@ Si vous préférez travailler hors ligne, ouvrez [TLC-Recovery.html](../offline/
 3. Dans **Réparer**, confirmez la copie de sécurité et les risques indiqués. Cliquez sur **Afficher l’aperçu**, ouvrez **Détails techniques** pour vérifier les modifications puis choisissez **Télécharger le ZIP de test**.
 4. Suivez la section 4 pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repartez du ZIP original à chaque essai.
 
+<details>
+<summary>Capture du navigateur · Danseur des airs</summary>
+
+Le compteur de cette sauvegarde de démonstration indique **37/30**. Choisissez **Toujours verrouillé** uniquement si vous avez vérifié que le succès manque encore sur la plateforme.
+
+[![Danseur des airs sélectionné pour la réparation après vérification sur la plateforme](screenshots/analyze-fr.png)](screenshots/analyze-fr.png)
+
+</details>
+
 L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales. Pour L'âme du guerrier, essayez d’abord l’éruption d’Athra manquante.
 
 Pour **Détention**, relancez d’abord uniquement l’étape du succès. En cas d’échec, essayez la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indiquez le résultat et cliquez sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Gardez votre sauvegarde privée.
@@ -105,6 +114,13 @@ L’application de bureau utilise la langue du système si elle est disponible. 
 2. Pour les six succès et les deux défis Core des tableaux, choisissez votre objectif dans **Procédures testées**.
 3. Pour les 23 autres succès du jeu de base, ouvrez **Essais expérimentaux**. Pour les succès du DLC, ouvrez **DLC · Mask of Darkness**. Dans les deux cas, choisissez le succès dans **Succès** et une seule méthode dans **Méthode**. Cliquez sur **Aperçu** et vérifiez les changements. Les méthodes disponibles dépendent des données de votre sauvegarde.
 4. Vérifiez que **ZIP de test** désigne un nouveau fichier sur un disque local prenant en charge les liens physiques, comme un volume NTFS sous Windows. Confirmez que vous avez rempli les conditions, que l’objectif est toujours verrouillé et que vous avez une copie de secours intacte. Pour un essai expérimental, confirmez aussi que vous acceptez le risque et que vous restaurerez votre copie de secours. Cliquez sur **Créer le ZIP de test** et suivez les instructions de **Rapport**.
+
+<details>
+<summary>Capture de l’application de bureau · Danseur des airs</summary>
+
+[![Danseur des airs sélectionné dans Procédures testées, avec le rapport d’analyse en dessous](screenshots/desktop-fr.png)](screenshots/desktop-fr.png)
+
+</details>
 
 Utilisez le navigateur pour comparer des instantanés ou télécharger le rapport de résultat au format JSON.
 

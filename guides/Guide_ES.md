@@ -87,6 +87,15 @@ Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Rec
 3. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, abre **Detalles técnicos** para revisar los cambios y elige **Descargar ZIP de prueba**.
 4. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
+<details>
+<summary>Captura del navegador · Bailarín aéreo</summary>
+
+El contador de esta partida de ejemplo marca **37/30**. Elige **Sigue bloqueado** solo si has comprobado que el logro aún está bloqueado en la plataforma.
+
+[![Bailarín aéreo seleccionado para reparar tras comprobar el logro en la plataforma](screenshots/analyze-es.png)](screenshots/analyze-es.png)
+
+</details>
+
 Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para El alma del guerrero, prueba primero la Onda de Athra que falta.
 
 Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
@@ -105,6 +114,13 @@ La aplicación de escritorio usa el idioma del sistema si está disponible. Si U
 2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Métodos probados**.
 3. Para los otros 23 logros del juego base, abre **Pruebas experimentales**. Para los del DLC, abre **DLC · Mask of Darkness**. En cualquiera de las dos pestañas, elige el logro en **Logro** y un solo método en **Método**. Pulsa **Vista previa** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
 4. Comprueba que **ZIP de prueba** tenga un nombre de archivo nuevo en una unidad local que admita enlaces físicos, como NTFS en Windows. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Crear ZIP de prueba** y sigue las instrucciones de **Informe**.
+
+<details>
+<summary>Captura de la aplicación de escritorio · Bailarín aéreo</summary>
+
+[![Bailarín aéreo seleccionado en Métodos probados con el informe del análisis debajo](screenshots/desktop-es.png)](screenshots/desktop-es.png)
+
+</details>
 
 Usa el navegador para comparar instantáneas o descargar el informe de resultados en formato JSON.
 

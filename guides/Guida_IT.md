@@ -91,6 +91,15 @@ Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery
 3. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, apri **Dettagli tecnici** per controllare le modifiche e scegli **Scarica ZIP di prova**.
 4. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
+<details>
+<summary>Schermata del sito · Danza in aria</summary>
+
+Il salvataggio di esempio segna **37/30**. Scegli **Ancora bloccato** solo se hai controllato la piattaforma e l’achievement risulta ancora bloccato.
+
+[![Danza in aria selezionato per la riparazione dopo il controllo sulla piattaforma](screenshots/analyze-it.png)](screenshots/analyze-it.png)
+
+</details>
+
 Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
 Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho verificato in gioco nessuno dei tentativi del DLC.
@@ -107,6 +116,13 @@ L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Conne
 2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Procedure verificate**.
 3. Per gli altri 23 achievement base, apri **Prove sperimentali**. Per quelli del DLC apri **DLC · Mask of Darkness**. In entrambe le schede scegli l’obiettivo in **Achievement** e un solo metodo in **Metodo**. Premi **Anteprima** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
 4. Verifica che **ZIP di prova** indichi un file nuovo su un’unità locale che supporta i collegamenti fisici (hard link), come un disco NTFS su Windows. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
+
+<details>
+<summary>Schermata dell’app desktop · Danza in aria</summary>
+
+[![Danza in aria selezionato in Procedure verificate, con il resoconto dell’analisi in basso](screenshots/desktop-it.png)](screenshots/desktop-it.png)
+
+</details>
 
 Per confrontare le istantanee o scaricare il resoconto JSON della prova, usa il browser.
 

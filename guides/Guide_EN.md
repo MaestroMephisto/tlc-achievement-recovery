@@ -91,6 +91,15 @@ To work offline, open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHu
 3. In **Repair**, confirm the backup and any risks shown. Click **Preview repair**, open **Technical details** to review the changes and click **Download test ZIP**.
 4. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
+<details>
+<summary>Browser screenshot · Air Dancer</summary>
+
+The sample save shows **37/30**. Choose **Still locked** only if you’ve checked the platform and the achievement is still missing.
+
+[![Air Dancer selected for repair after checking the platform](screenshots/analyze-en.png)](screenshots/analyze-en.png)
+
+</details>
+
 Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental. For Warrior Within, try using the missing surge first.
 
 For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. In the browser, select the outcome after testing and click **Download result report** to share just the objective, method and outcome. Keep your save private.
@@ -109,6 +118,13 @@ The desktop app starts in your system language if supported. In a non-English in
 2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**.
 3. For the other 23 base achievements, open **Experimental**. For DLC achievements, open **DLC · Mask of Darkness**. In either tab, choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
 4. Check that **Test ZIP** points to a new file on a local drive that supports hard links, such as NTFS on Windows. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
+
+<details>
+<summary>Desktop screenshot · Air Dancer</summary>
+
+[![Air Dancer selected under Repairs to replay, with the analysis report below](screenshots/desktop-en.png)](screenshots/desktop-en.png)
+
+</details>
 
 Use the browser to compare snapshots or download the JSON result report.
 
