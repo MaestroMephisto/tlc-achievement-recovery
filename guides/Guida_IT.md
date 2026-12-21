@@ -134,7 +134,7 @@ Scegli l’obiettivo nell’interfaccia che preferisci e crea lo ZIP di prova co
 
 Se il primo tentativo non basta, ripeti l’azione. Io ho selezionato Danza in aria e Soldato d’assalto insieme nella stessa copia di prova.
 
-Al primo tentativo avevo modificato solo la statistica globale. La condizione della missione aveva un contatore separato, `m_currentCount`. Per far ripartire il conteggio ho dovuto aggiornare anche quel campo e riattivare i passaggi successivi. [I due tentativi con i cristalli](../docs/INDAGINE_SALVATAGGI.md#crystals)
+Al primo tentativo avevo modificato solo la statistica globale. La condizione della missione aveva un contatore separato, `m_currentCount`. Per far ripartire il conteggio ho dovuto aggiornare anche quel campo e riattivare i passaggi successivi. [I due tentativi con i cristalli, in inglese](../docs/SAVE_INVESTIGATION.md#crystals)
 
 ### Il Divoratore e Universo parallelo
 
@@ -191,13 +191,13 @@ Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco,
 
 ## 5. Come funziona il recupero
 
-Nella guida tecnica puoi seguire l’esempio dei cristalli dal salvataggio alla prova in gioco, vedere quali tentativi sono falliti e capire come aggiungere una diagnosi. [Cosa ho scoperto nel salvataggio](../docs/INDAGINE_SALVATAGGI.md)
+Nell’[indagine tecnica in inglese](../docs/SAVE_INVESTIGATION.md) trovi i due contatori dei cristalli, i tentativi falliti e il metodo per indagare su un altro achievement.
 
 Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058, 1.066 e 17 (quest'ultimo nei dati decompressi).
 
 Entrambe le versioni rileggono il JSON modificato e verificano che nell’archivio sia cambiato solo il contenuto del file `.AlkSave` attivo. La versione desktop controlla anche che l’hash SHA-256 dello ZIP originale sia rimasto identico. Solo la prova in gioco può confermare lo sblocco sulla piattaforma.
 
-Se vuoi contribuire, nella [mappa del codice](../docs/INDAGINE_SALVATAGGI.md#code) trovi i file che leggono, confrontano e modificano i dati. Un [confronto prima e dopo una sola azione](../docs/INDAGINE_SALVATAGGI.md#extend) può aiutare a capire perché un tentativo non ha funzionato.
+Se vuoi contribuire, nella [mappa del codice in inglese](../docs/SAVE_INVESTIGATION.md#code) trovi i file che leggono, confrontano e modificano i dati. Un [confronto prima e dopo una sola azione](../docs/SAVE_INVESTIGATION.md#extend) può aiutare a capire perché un tentativo non ha funzionato.
 
 ## Fonti e crediti
 

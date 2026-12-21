@@ -1,7 +1,5 @@
 # What I learned from my save
 
-**English** · [Italiano](INDAGINE_SALVATAGGI.md)
-
 A save can record a completed objective while Steam or Ubisoft Connect still shows it as locked. An objective can span a statistic, several quest steps, a world encounter or shop inventory. The evidence comes from a single playthrough, so it shows what worked there and leaves the general cause open.
 
 [Envelope](#envelope) · [Save and platform](#state) · [Records](#records) · [Worked example](#crystals) · [Evidence](#timeline) · [Extending](#extend) · [Code map](#code)

@@ -24,7 +24,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
 | 11 *Mask of Darkness* achievements | None verified in game | Experimental tests for seven when the completed sequence is present. The other four are for investigation only. |
 
-[Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
+[Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md)
 
 ## Choose an interface
 
@@ -127,7 +127,7 @@ Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di 
 
 Per i cristalli, la statistica globale `459411207` e la condizione 1 della missione `!SpoilOfWar_EarnCrystals` tengono due conteggi distinti. Avevo impostato solo il primo a 9.999. Dopo aver raccolto 121 cristalli, il secondo segnava 121 e il primo era ancora fermo. Ho ottenuto l’achievement quando ho portato anche il secondo a 9.999, ho riportato l’azione 4 a `Unavailable` e ho raccolto altri cristalli.
 
-Nell’[indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md) trovi [i campi modificati](docs/INDAGINE_SALVATAGGI.md#crystals), [i tentativi falliti e riusciti](docs/INDAGINE_SALVATAGGI.md#timeline), [le due prove per Time Served](docs/INDAGINE_SALVATAGGI.md#un-caso-ancora-aperto-da-verificare) e la [mappa del codice](docs/INDAGINE_SALVATAGGI.md#code). Se hai un altro obiettivo bloccato, puoi [segnalare una prova](guides/Guida_IT.md#altri-obiettivi-bloccati) oppure [confrontare due salvataggi prima e dopo una singola azione](docs/INDAGINE_SALVATAGGI.md#extend). Bastano i campi che cambiano e l’esito sulla piattaforma. Tieni privati il salvataggio e gli identificativi dell’account.
+Nell’[indagine tecnica in inglese](docs/SAVE_INVESTIGATION.md) trovi [i campi modificati](docs/SAVE_INVESTIGATION.md#crystals), [i tentativi falliti e riusciti](docs/SAVE_INVESTIGATION.md#timeline), [le due prove per Ora d’aria (Time Served)](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test) e la [mappa del codice](docs/SAVE_INVESTIGATION.md#code). Se hai un altro obiettivo bloccato, puoi [segnalare una prova](guides/Guida_IT.md#altri-obiettivi-bloccati) oppure [confrontare due salvataggi prima e dopo una singola azione](docs/SAVE_INVESTIGATION.md#extend). Bastano i campi che cambiano e l’esito sulla piattaforma. Tieni privati il salvataggio e gli identificativi dell’account.
 
 ## Tests and license
 

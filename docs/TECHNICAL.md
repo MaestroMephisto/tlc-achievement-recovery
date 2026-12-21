@@ -1,6 +1,6 @@
 # Technical documentation
 
-For the investigation that led to the current repairs, see the worked example and evidence timeline. [English](SAVE_INVESTIGATION.md) · [Italiano](INDAGINE_SALVATAGGI.md)
+See the [crystal counter example](SAVE_INVESTIGATION.md#crystals) and the [timeline of failed and successful attempts](SAVE_INVESTIGATION.md#timeline) for the evidence behind the current repairs.
 
 ## Desktop setup
 
