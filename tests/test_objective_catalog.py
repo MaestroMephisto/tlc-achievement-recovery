@@ -21,7 +21,8 @@ class ObjectiveCatalogTests(unittest.TestCase):
         self.assertEqual(11, len(dlc))
         self.assertEqual(6, sum(item["coverage"] == "experimental" for item in dlc))
         self.assertTrue(all("repairId" not in item for item in dlc))
-        self.assertEqual(7, sum(item["coverage"] == "supported" for item in steam))
+        self.assertEqual(6, sum(item["coverage"] == "supported" for item in steam))
+        self.assertEqual(23, sum(item["coverage"] == "experimental" for item in steam))
         self.assertEqual(17, len(core))
         self.assertEqual({"mixologist", "silver-claw"},
                          {item["id"] for item in core if item["coverage"] == "supported"})
@@ -50,8 +51,9 @@ class ObjectiveCatalogTests(unittest.TestCase):
                 objectives.validate_catalog(changed)
 
     def test_warrior_within_profile_matches_the_inspector(self):
-        profile = self.entry(self.catalog, "warrior-within")["profile"]
-        self.assertEqual(recovery.ATHRA, profile["quest"]["name"])
+        warrior = self.entry(self.catalog, "warrior-within")
+        self.assertEqual("experimental", warrior["coverage"])
+        self.assertEqual(recovery.ATHRA, warrior["profile"]["quest"]["name"])
 
 
 if __name__ == "__main__":

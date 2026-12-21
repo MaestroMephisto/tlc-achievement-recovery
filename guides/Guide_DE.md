@@ -10,13 +10,12 @@ Du hast ein Ziel in The Lost Crown erreicht, aber der Steam-Erfolg oder die Ubis
 
 Das Projekt entstand, als ich ChatGPT um Hilfe bei Erfolgen bat, die in meinem Spielstand gesperrt blieben. Mit seiner Hilfe untersuchte ich den Spielstand, erprobte die Schritte im Spiel und veröffentlichte das Werkzeug für andere Spieler.
 
-In unserem Durchlauf haben wir dieselbe Steam-Version auf einem PC und einem Handheld gespielt und den Spielstand über Ubisofts spielinterne Cloud übertragen. Wir konnten **sieben Erfolge und zwei Core-Herausforderungen von Ubisoft Connect** nachholen. Für Warrior Within setzten wir die fehlende Athra-Fähigkeit im ursprünglichen Spielstand ein. Für die anderen acht Ziele lösten wir die Ereignisse in einer vorübergehenden Kopie erneut aus und stellten danach das Original wieder her. Welche Rolle die Cloud-Übertragung spielte, bleibt offen.
+Ich habe dieselbe Steam-Version auf einem PC und einem Handheld gespielt und meinen Spielstand über Ubisofts spielinterne Cloud übertragen. Ich konnte **sechs Erfolge und zwei Core-Herausforderungen von Ubisoft Connect** nachholen. Für jeden Versuch habe ich eine Kopie meines Spielstands bearbeitet, die Ereignisse im Spiel erneut ausgelöst und danach das Original wiederhergestellt. Welche Rolle die Cloud-Übertragung spielte, bleibt offen.
 
-Im Spiel konnte ich nur die hier aufgeführten Fälle nachstellen und überprüfen. Bei einem anderen Erfolg oder einer anderen Core-Herausforderung helfen die [Diagnoseschritte für weitere Ziele](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) auf Englisch.
+Die acht Verfahren in den beiden Tabellen habe ich selbst im Spiel getestet. Bei einem anderen Erfolg oder einer anderen Core-Herausforderung helfen die [Diagnoseschritte für weitere Ziele](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) auf Englisch.
 
 | Erfolg | Im Spiel erprobtes Vorgehen |
 |---|---|
-| Warrior Within | Die fehlende Athra-Fähigkeit ermitteln und einsetzen. |
 | All the Time in the World | Den abgeschlossenen Zähler bei 9.999 reaktivieren und erneut Zeitkristalle sammeln. |
 | Air Dancer | Den Zähler bei 29 reaktivieren und einen Gegner in der Luft besiegen. |
 | Shock Trooper | Den Zähler bei 19 reaktivieren und einen Gegner mit einem Gelegenheitsangriff besiegen. |
@@ -35,16 +34,29 @@ Der schreibgeschützte Katalog enthält die 17 öffentlich gelisteten Core-Herau
 
 ## 1. Spielstand finden und sichern
 
-1. Speichere an einem Wak-Wak-Baum und beende das Spiel vollständig.
-2. Öffne unter Windows diesen Pfad im Explorer:
+1. Speichere an einem Wak-Wak-Baum, merke dir die Nummer des Spielstands und beende das Spiel vollständig.
+2. Drücke unter Windows **Win + R**, füge den folgenden Pfad ein und drücke die **Eingabetaste**.
 
    ```text
-   %USERPROFILE%\Documents\My Games\Prince Of Persia The Lost Crown\
+   shell:Personal\My Games\Prince Of Persia The Lost Crown
    ```
 
-3. Öffne im Ordner deines Kontos `Saves` und suche den betreffenden Slot (`SaveSlot1`, `SaveSlot2` oder `SaveSlot3`). Falls OneDrive deinen Dokumentenordner verwaltet, verwende dessen tatsächlichen Speicherort. Unter Linux oder auf dem Steam Deck liegt der Windows-Pfad im Proton-Präfix des Spiels (Steam-App-ID 2751000).
-4. Sichere den **gesamten Ordner `Saves`** außerhalb des Spielverzeichnisses. Erstelle eine separate Kopie des betreffenden Slots.
-5. Packe den gesamten Slot als ZIP. Behalte dabei die Ordnerstruktur bei:
+   Der Pfad beginnt im aktuellen Ordner **Dokumente**, auch wenn dieser in [OneDrive](https://learn.microsoft.com/sharepoint/redirect-known-folders) liegt. Auf meinem PC war der Spielordner unter `%USERPROFILE%\Documents` nicht zu finden. Falls sich der Ordner nicht öffnet, drücke **Win + R**, gib nur `shell:Personal` ein und öffne dann `My Games` und `Prince Of Persia The Lost Crown`.
+
+3. Dort gibt es meist nur einen Ordner mit der Kennung deines Spielkontos. Sie hat das Format einer GUID mit fünf Gruppen aus Ziffern und Buchstaben von `a` bis `f` nach dem Muster `8-4-4-4-12`. Die Kennung im Beispiel ist frei erfunden.
+
+   ```text
+   My Games\Prince Of Persia The Lost Crown\
+   └── 01234567-89ab-4cde-8f01-23456789abcd
+       └── Saves
+           ├── SaveSlot1
+           ├── SaveSlot2
+           └── SaveSlot3
+   ```
+
+4. Öffne den Ordner mit **deiner Kennung** und dann `Saves`. Jeder Ordner `SaveSlot` entspricht einem Speicherplatz im Spiel. Für den dritten wählst du zum Beispiel `SaveSlot3`. Du siehst nur lokal vorhandene Spielstände. Bei mehreren Kennungen prüfe, unter welcher der gerade gespeicherte Spielstand aktualisiert wurde. Behalte alle Ordnernamen bei.
+5. Sichere den **gesamten Ordner `Saves`** außerhalb des Spielordners und von OneDrive. Bewahre diese Kopie unverändert auf.
+6. Packe **nur den vollständigen Ordner des gewünschten Spielstands** als ZIP. Beim ersten Speicherplatz muss `SaveSlot1` auf der obersten Ebene liegen und `lastSavedFolder.txt` sowie alle Unterordner `Save_…` enthalten. Eine einzelne `.AlkSave`-Datei reicht nicht aus.
 
    ```text
    SaveSlot1/
@@ -54,9 +66,11 @@ Der schreibgeschützte Katalog enthält die 17 öffentlich gelisteten Core-Herau
            ...
    ```
 
+Unter Linux oder auf dem Steam Deck findest du den Windows-Pfad im Proton-Präfix des Spiels (Steam-App-ID 2751000).
+
 Nutze unter Windows die ZIP-Funktion des Explorers, PowerShell 7 oder 7-Zip. `Compress-Archive` unter Windows PowerShell 5.1 kann umgekehrte Schrägstriche in Archivpfade schreiben, die das Programm ablehnt.
 
-`lastSavedFolder.txt` verweist auf den Snapshot, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus. Verwende für den Test nur ein Gerät und lade den Testspielstand nicht in die Cloud hoch. Bewahre das Backup separat auf, falls OneDrive oder eine andere Synchronisierung dazwischenfunkt. Für die spätere Prüfung der Auszeichnungen bleiben Steam und Ubisoft Connect angemeldet.
+Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des Ordners, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus. Verwende für den Test nur ein Gerät und lade den Testspielstand nicht in die Cloud hoch. Bewahre das Backup separat auf, falls OneDrive oder eine andere Synchronisierung dazwischenfunkt. Für die spätere Prüfung der Auszeichnungen bleiben Steam und Ubisoft Connect angemeldet.
 
 ## 2. Spielstand prüfen und einen Offline-Test vorbereiten
 
@@ -66,7 +80,7 @@ Die Website ist offline. Öffne [TLC-Recovery.html](../offline/TLC-Recovery.html
 2. Wähle eine erprobte Reparatur oder einen einzelnen experimentellen Versuch. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen und wähle **Test-ZIP herunterladen**.
 3. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
 
-Bei passenden Daten deckt der Browser alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in einem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell und nur im Browser verfügbar. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
+Bei passenden Daten deckt der Browser alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell und nur im Browser verfügbar. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
 
 Probiere bei **Time Served** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
@@ -98,9 +112,11 @@ Warrior Within: non-ended Athra conditions: Focus Anti Air
 
 `Ended` ist ein interner Status. Vergleiche ihn mit der tatsächlichen Liste deiner Erfolge und Herausforderungen. Zur allgemeinen Fortschrittsanzeige kannst du auch den [Save Game Completion Analyzer von GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) verwenden.
 
-### Warrior Within
+### Die fehlende Athra-Fähigkeit erkennen
 
-Für diesen Erfolg musst du alle zehn Athra-Fähigkeiten des Basisspiels einsetzen. In unserem Spielstand war nur `Focus Anti Air` offen. Das entspricht **Shahbaz' Spirit**. Rüste die fehlende Fähigkeit an einem Wak-Wak-Baum aus und setze sie im Spiel ein. Wenn mehrere Bedingungen offen sind, probiere alle entsprechenden Fähigkeiten. Du kannst auch alle zehn der Reihe nach einsetzen. Für diesen Erfolg ist keine Änderung des Spielstands erforderlich.
+Für **Warrior Within** musst du alle zehn Athra-Fähigkeiten des Hauptspiels einsetzen. In meinem Spielstand war nur `Focus Anti Air` offen. Das entspricht **Shahbaz’ Spirit**. Vermutlich hatte ich diese Fähigkeit noch nie eingesetzt. Ich habe sie an einem Wak-Wak-Baum ausgerüstet und im Spiel eingesetzt. Dadurch wurde der Erfolg im unveränderten Originalspielstand freigeschaltet.
+
+Probiere im ursprünglichen Spielstand zuerst die noch offenen Fähigkeiten aus. Wenn du unsicher bist, setze alle zehn der Reihe nach ein.
 
 ## 3. Einen Testspielstand erstellen
 
@@ -120,7 +136,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix c
 - **Shock Trooper:** Pariere einen gelb aufleuchtenden Angriff und besiege den Gegner mit dem folgenden Gelegenheitsangriff.
 - **All the Time in the World:** Sammle erneut Zeitkristalle. Unter Umständen wird der Erfolg erst nach mehreren Kristallen ausgelöst.
 
-`--fix air-dancer shock-trooper` kombiniert beide Reparaturen. In unserem Durchlauf hat das funktioniert. Die versteckte Questbedingung hat mit `m_currentCount` einen eigenen Zähler. Die Reparatur setzt ihn auf einen Wert knapp unter der Schwelle zurück und reaktiviert die zugehörigen Schritte.
+`--fix air-dancer shock-trooper` kombiniert beide Reparaturen. In meinem Durchlauf hat das funktioniert. Die versteckte Questbedingung hat mit `m_currentCount` einen eigenen Zähler. Die Reparatur setzt ihn auf einen Wert knapp unter der Schwelle zurück und reaktiviert die zugehörigen Schritte.
 
 ### The Maneater und Parallel Universe
 
@@ -128,7 +144,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix c
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Bosses_TEST.zip --fix maneater parallel-universe --confirm-earned
 ```
 
-Lade die Testkopie und warte, bis das Spiel fertig geladen hat. Die bereits gespeicherten Siege bleiben erhalten. Die Reparatur stellt die nachfolgenden Aktionen zur erneuten Ausführung bereit. In unserem Durchlauf mussten wir die Bosse nicht erneut bekämpfen.
+Lade die Testkopie und warte, bis das Spiel fertig geladen hat. Die bereits gespeicherten Siege bleiben erhalten. Die Reparatur stellt die nachfolgenden Aktionen zur erneuten Ausführung bereit. In meinem Durchlauf musste ich die Bosse nicht erneut bekämpfen.
 
 ### The Silver Claw (Ubisoft Core)
 
@@ -136,7 +152,7 @@ Lade die Testkopie und warte, bis das Spiel fertig geladen hat. Die bereits gesp
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silver-claw --confirm-earned
 ```
 
-Reise zum Schnellreisepunkt **Katakomben in den Tiefen**. Gehe nach rechts und anschließend nach oben in den kurzen Gang zur Riesenkrabbe. Brich ihren gepanzerten Greifer mit einer Athra-Fähigkeit und besiege sie. Bei uns reichte es erst aus, den Gegner wiederherzustellen und den Kampf erneut zu gewinnen. [Wegbeschreibung mit Bildern](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
+Reise zum Schnellreisepunkt **Katakomben in den Tiefen**. Gehe nach rechts und anschließend nach oben in den kurzen Gang zur Riesenkrabbe. Brich ihren gepanzerten Greifer mit einer Athra-Fähigkeit und besiege sie. Ich musste die Krabbe wieder erscheinen lassen und den Kampf erneut gewinnen. [Wegbeschreibung mit Bildern](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
 ### Mixologist (Ubisoft Core)
 
@@ -146,7 +162,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Potions_TEST.zip --fix mi
 
 Verwende diese Reparatur nur, wenn die **Trankwirkung** bereits vollständig verbessert wurde. Die Testkopie setzt die Wirkung auf Stufe null zurück, füllt den Vorrat der Händlerin wieder auf und erstattet genau 1.950 Zeitkristalle sowie eine Xerxes-Münze.
 
-Kaufe die drei Verbesserungen bei der Magierin im Zufluchtsort erneut. Nur die letzte Stufe zu wiederholen reichte bei unserem eingefrorenen Stand von 2/3 nicht aus. Stelle danach das Original wieder her.
+Kaufe die drei Verbesserungen bei der Magierin im Zufluchtsort erneut. Als ich nur die letzte Stufe erneut kaufte, blieb mein Fortschritt bei 2/3. Stelle danach das Original wieder her.
 
 ### An Honorable End
 
@@ -157,10 +173,10 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fi
 Verwende diese Reparatur nur, wenn du alle acht verschollenen Krieger und ihren General bereits besiegt hast und der Spielstand ihre Abzeichen enthält. Die Testkopie setzt die Quest vorübergehend zurück und entfernt diese neun Abzeichen. Spiele die Geschichte auf dieser Kopie nicht weiter.
 
 1. Lade die Kopie und prüfe, ob der Erfolg ausgelöst wird.
-2. Wenn nicht, besiege **einen** der wiederhergestellten Krieger in den Tiefen oder im Turm des Schweigens. In unserem Durchlauf funktionierte der Krieger im Turm.
+2. Wenn nicht, besiege **einen** der wiederhergestellten Krieger in den Tiefen oder im Turm des Schweigens. Ich habe den Erfolg beim Krieger im Turm freigeschaltet.
 3. Stelle anschließend den ursprünglichen Spielstand wieder her.
 
-Das bloße Wiederherstellen der Krieger brachte in unserem Versuch doppelte Abzeichen. Erst das Zurücksetzen der Quest und das Entfernen der Abzeichen führte zum Erfolg. Die genaue interne Bedingung ist unklar. [Fundorte der Krieger (PowerPyx)](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
+Das bloße Wiederherstellen der Krieger brachte bei meinem Versuch doppelte Abzeichen. Erst das Zurücksetzen der Quest und das Entfernen der Abzeichen führten zum Erfolg. Die genaue interne Bedingung ist unklar. [Fundorte der Krieger (PowerPyx)](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
 
 ## 4. Testspielstand laden, Ergebnis prüfen und Original wiederherstellen
 

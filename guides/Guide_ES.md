@@ -10,13 +10,12 @@
 
 El proyecto nació cuando pedí ayuda a ChatGPT con unos logros que seguían bloqueados en mi partida. Con su ayuda analicé el guardado, probé los pasos en el juego y publiqué la herramienta para que otros jugadores pudieran usarlos con sus propias partidas.
 
-En nuestro caso jugamos con la misma copia de Steam en un PC y un dispositivo portátil y transferimos la partida con la nube integrada de Ubisoft. Recuperamos **siete logros y dos desafíos Core de Ubisoft Connect**. Para Warrior Within, bastó con usar el poder de Athra que faltaba en la partida original. Para los otros ocho objetivos, hicimos que el juego repitiera los eventos en una copia temporal y después restauramos el original. Se desconoce qué papel tuvieron las transferencias por la nube.
+Jugué con la misma copia de Steam en un PC y un dispositivo portátil y transferí la partida mediante la nube del juego de Ubisoft. Recuperé **seis logros y dos desafíos Core de Ubisoft Connect**. En cada prueba modifiqué una copia temporal de la partida, volví a activar los eventos en el juego y después restauré el original. Desconozco qué papel tuvieron las transferencias por la nube.
 
-Solo pude reproducir y verificar en el juego los casos que aparecen en esta guía. Para cualquier otro logro o desafío Core, consulta los [pasos de diagnóstico para otros objetivos](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) en inglés.
+Probé en mi partida los ocho procedimientos de las dos tablas siguientes. Para cualquier otro logro o desafío Core, consulta los [pasos de diagnóstico para otros objetivos](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) en inglés.
 
 | Logro | Método probado en el juego |
 |---|---|
-| Warrior Within | Identificar y usar el poder de Athra que faltaba. |
 | All the Time in the World | Reactivar el contador en 9.999 y volver a recoger cristales del tiempo. |
 | Air Dancer | Reactivar el contador en 29 y derrotar a un enemigo en el aire. |
 | Shock Trooper | Reactivar el contador en 19 y derrotar a un enemigo con un ataque de oportunidad. |
@@ -35,16 +34,29 @@ El catálogo de solo lectura incluye los 17 desafíos Core del índice público.
 
 ## 1. Localiza la partida y haz una copia de seguridad
 
-1. Guarda en un árbol Wak-Wak y cierra el juego por completo.
-2. En Windows, pega esta ruta en el Explorador de archivos:
+1. Guarda en un árbol Wak-Wak, anota el número de la ranura y cierra el juego por completo.
+2. En Windows, pulsa **Win + R**, pega la ruta siguiente y pulsa **Intro**.
 
    ```text
-   %USERPROFILE%\Documents\My Games\Prince Of Persia The Lost Crown\
+   shell:Personal\My Games\Prince Of Persia The Lost Crown
    ```
 
-3. Entra en la carpeta de tu cuenta y abre `Saves`. Busca la ranura afectada (`SaveSlot1`, `SaveSlot2` o `SaveSlot3`). Si OneDrive administra Documentos, busca su ubicación real. En Linux o Steam Deck, la ruta de Windows está en el prefijo de compatibilidad de Proton (ID de la aplicación de Steam 2751000).
-4. Guarda una copia de **toda la carpeta `Saves`** fuera del directorio del juego. Crea una copia separada de la ranura.
-5. Comprime la carpeta completa de la ranura en un ZIP. Conserva la estructura:
+   La ruta parte de tu carpeta **Documentos** actual, aunque esté en [OneDrive](https://learn.microsoft.com/sharepoint/redirect-known-folders). En mi PC la ruta fija `%USERPROFILE%\Documents` no llevaba a la carpeta del juego. Si no se abre, pulsa **Win + R**, escribe solo `shell:Personal` y luego abre `My Games` y `Prince Of Persia The Lost Crown`.
+
+3. Normalmente verás una sola carpeta cuyo nombre identifica tu cuenta de juego. Tiene el formato de un GUID, con cinco grupos de cifras y letras de la `a` a la `f` que siguen el patrón `8-4-4-4-12`. El código de este ejemplo es ficticio.
+
+   ```text
+   My Games\Prince Of Persia The Lost Crown\
+   └── 01234567-89ab-4cde-8f01-23456789abcd
+       └── Saves
+           ├── SaveSlot1
+           ├── SaveSlot2
+           └── SaveSlot3
+   ```
+
+4. Abre la carpeta con **tu código** y entra en `Saves`. Cada carpeta `SaveSlot` corresponde a una ranura del juego. Por ejemplo, para la tercera elige `SaveSlot3`. Solo verás las partidas guardadas en el PC. Si hay varios códigos, comprueba en cuál se ha actualizado la ranura que acabas de guardar. Conserva los nombres de las carpetas.
+5. Copia **toda la carpeta `Saves`** en un lugar seguro fuera de la carpeta del juego y de OneDrive. Mantén intacta esta copia de seguridad.
+6. Comprime en un ZIP **solo la carpeta completa de la ranura que quieras probar**. Para la primera ranura, el ZIP debe contener `SaveSlot1` en la raíz y, dentro, `lastSavedFolder.txt` y todas las subcarpetas `Save_…`. Un solo archivo `.AlkSave` no basta.
 
    ```text
    SaveSlot1/
@@ -54,9 +66,11 @@ El catálogo de solo lectura incluye los 17 desafíos Core del índice público.
            ...
    ```
 
+En Linux o Steam Deck, la ruta de Windows se encuentra en el prefijo de Proton del juego (ID de Steam 2751000).
+
 En Windows, usa la opción de compresión ZIP del Explorador de archivos, PowerShell 7 o 7-Zip. `Compress-Archive` en Windows PowerShell 5.1 puede escribir barras invertidas en las rutas del ZIP, que el programa rechaza.
 
-`lastSavedFolder.txt` indica qué copia carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
+El número de `lastSavedFolder.txt` coincide con el que aparece después de `Save_` en el nombre de la carpeta que carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
 
 ## 2. Examina tu partida y prepara una prueba sin conexión
 
@@ -66,7 +80,7 @@ El sitio está fuera de línea. Abre [TLC-Recovery.html](../offline/TLC-Recovery
 2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
 3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
-El navegador cubre los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en una partida. Los cambios para los otros 23 son experimentales y solo están disponibles en el navegador. Para Warrior Within, prueba primero el poder de Athra que falta.
+El navegador cubre los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales y solo están disponibles en el navegador. Para Warrior Within, prueba primero el poder de Athra que falta.
 
 Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. Indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
@@ -98,9 +112,11 @@ Warrior Within: non-ended Athra conditions: Focus Anti Air
 
 `Ended` es un estado interno. Compáralo con la lista de logros y desafíos de tu plataforma. Para consultar el progreso general del juego, también puedes usar el [Save Game Completion Analyzer de GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/).
 
-### Warrior Within
+### Cómo identificar el poder de Athra que falta
 
-Este logro exige usar los diez poderes de Athra del juego base. En nuestra partida quedaba abierta la condición `Focus Anti Air`, que corresponde a **Shahbaz' Spirit**. Equipa el poder que falta junto a un árbol Wak-Wak y úsalo en el juego. Si aparecen varias condiciones pendientes, usa sus poderes correspondientes. También puedes probar los diez uno por uno. Esta recuperación se hace sin modificar la partida.
+Para conseguir **Warrior Within** tienes que usar los diez poderes de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado ese poder. Lo equipé en un árbol Wak-Wak y lo usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
+
+Prueba los poderes que siguen pendientes en tu partida original. Si tienes dudas, usa los diez uno por uno.
 
 ## 3. Prepara una partida temporal de prueba
 
@@ -120,7 +136,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crystals_TEST.zip --fix c
 - **Shock Trooper:** Para un ataque con destello amarillo y derrota al enemigo con el ataque de oportunidad que sigue.
 - **All the Time in the World:** Recoge más cristales del tiempo. A veces el logro se activa tras conseguir varios.
 
-También puedes combinar Air Dancer y Shock Trooper con `--fix air-dancer shock-trooper`. En nuestra partida funcionó. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
+También puedes combinar Air Dancer y Shock Trooper con `--fix air-dancer shock-trooper`. En mi partida funcionó. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
 
 ### The Maneater y Parallel Universe
 
@@ -128,7 +144,7 @@ También puedes combinar Air Dancer y Shock Trooper con `--fix air-dancer shock-
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Bosses_TEST.zip --fix maneater parallel-universe --confirm-earned
 ```
 
-Carga la copia y espera a que el juego termine de cargar. La derrota de los jefes se conserva en la partida. Se vuelven a activar los pasos posteriores. En nuestra partida no hizo falta combatir de nuevo.
+Carga la copia y espera a que el juego termine de cargar. La derrota de los jefes se conserva en la partida. Se vuelven a activar los pasos posteriores. En mi partida no hizo falta combatir de nuevo.
 
 ### The Silver Claw (Ubisoft Core)
 
@@ -136,7 +152,7 @@ Carga la copia y espera a que el juego termine de cargar. La derrota de los jefe
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silver-claw --confirm-earned
 ```
 
-Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con un poder de Athra y derrótalo. En nuestra partida hizo falta restaurar la aparición del cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
+Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con un poder de Athra y derrótalo. Tuve que hacer reaparecer al cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
 ### Mixologist (Ubisoft Core)
 
@@ -157,10 +173,10 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fi
 Usa esta reparación solo si ya derrotaste a los ocho guerreros perdidos y al general y tu partida contiene sus insignias. La copia de prueba retrocede temporalmente la misión y retira esas nueve insignias. Evita seguir la historia con esta copia.
 
 1. Carga la copia de prueba y comprueba si aparece el logro.
-2. Si sigue pendiente, derrota a **uno** de los guerreros restaurados en las Profundidades o en la Torre del Silencio. En nuestro caso funcionó el de la Torre.
+2. Si sigue pendiente, derrota a **uno** de los guerreros restaurados en las Profundidades o en la Torre del Silencio. En mi caso funcionó el de la Torre.
 3. Restaura la partida original.
 
-Hacer reaparecer a los guerreros sin más nos dio insignias duplicadas. El logro saltó tras retroceder la misión y retirar las insignias. La condición interna exacta sigue sin confirmarse. [Ubicación de los guerreros en PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
+Cuando hice reaparecer a los guerreros y los derroté de nuevo, solo obtuve insignias duplicadas. El logro saltó tras retroceder la misión y retirar las insignias. La condición interna exacta sigue sin confirmarse. [Ubicación de los guerreros en PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
 
 ## 4. Carga la copia, comprueba el logro y restaura el original
 

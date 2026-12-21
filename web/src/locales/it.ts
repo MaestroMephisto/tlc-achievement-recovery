@@ -287,7 +287,7 @@ export default {
         "warrior-within": {
             prerequisite: "",
             kind: "useAthra",
-            summary: "Per questo obiettivo basta un’azione nel gioco.",
+            summary: "Prova prima le Onde di Athra sul salvataggio originale.",
             steps: "Usa il salvataggio originale. Equipaggia un’Onda di Athra mancante presso un albero Wak-Wak e usala nel gioco. Se non è chiaro quale manchi, prova a turno tutte e dieci le Onde del gioco base.",
         },
     },

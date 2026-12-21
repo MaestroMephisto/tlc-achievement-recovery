@@ -5,6 +5,8 @@
 - Added English, Italian, French, German and Spanish to the web interface, with a language preference stored in the browser.
 - Added a context-specific in-game checklist in the web repair workflow, including installation and restoration steps after preview. The desktop report lists the matching steps after creating a test ZIP.
 - The Analyze view recommends normal gameplay first for Warrior Within and identifies Shahbaz' Spirit when the save records the corresponding pending condition.
+- Counted six base achievements and two Core challenges recovered with save edits. Warrior Within unlocked through normal play. Its ZIP options remain experimental.
+- Updated all five guides with Windows and OneDrive instructions, a fictional account ID and examples of the save slots to back up and ZIP.
 
 - Added a diagnostic catalog with 29 base-game Steam achievements and all 17 Ubisoft Connect Core challenges in the public index. Core requirements appear in all five browser languages. Historical successes and failures are recorded by objective. Analyze shows selected quest observations separately from platform outcomes. The source checkout includes a Python catalog validator and report.
 

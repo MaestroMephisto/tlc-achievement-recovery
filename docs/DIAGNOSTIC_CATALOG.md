@@ -10,7 +10,7 @@ From a source checkout, `python tlc_objective_catalog.py` validates the same cat
 
 | Category | Supported | Experimental | Unknown |
 | --- | --- | --- | --- |
-| Steam base game | 7, including normal play for Warrior Within | 22 | 0 |
+| Steam base game | 6 | 23 | 0 |
 | Steam DLC | 0 | 6 | 5 |
 | Ubisoft Connect Core | 2 | 0 | 15 |
 

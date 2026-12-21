@@ -1,4 +1,4 @@
-# Cosa abbiamo scoperto nei salvataggi
+# Cosa ho scoperto nel salvataggio
 
 [English](SAVE_INVESTIGATION.md) · **Italiano**
 
@@ -34,7 +34,7 @@ Il significato degli altri byte dell'intestazione e del prefisso è sconosciuto.
 
 Anche le sfide Core di Ubisoft Connect hanno un proprio spazio di nomi. Un [indice pubblico](https://www.exophase.com/game/prince-of-persia-the-lost-crown-uplay/challenges/) ne elenca 17, compresi obiettivi senza un corrispettivo su Steam. Le due riparazioni Core collaudate riguardano **The Silver Claw** e **Mixologist**. Il gruppo Core comprende anche *Wak Wak Tisane*, che richiede *Mask of Darkness*. Per controllare lo stato di questa sfida si usa Ubisoft Connect. [Copertura e indagine delle sfide Core](DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
-Il progresso mostrato dalla piattaforma è un'informazione a sé. Nel nostro caso la sfida Mixologist segnava 2/3 anche se il salvataggio conteneva tutti e tre i potenziamenti di efficacia. Un'**ipotesi** è che l'account avanzi in base ai singoli eventi e ne abbia perso uno precedente. Il modo in cui l’account registra le singole transazioni resta sconosciuto.
+Il progresso mostrato dalla piattaforma è un'informazione a sé. Nel mio caso la sfida Mixologist segnava 2/3 anche se il salvataggio conteneva tutti e tre i potenziamenti di efficacia. Un'**ipotesi** è che l'account avanzi in base ai singoli eventi e ne abbia perso uno precedente. Il modo in cui l’account registra le singole transazioni resta sconosciuto.
 
 <a name="records"></a>
 ## I dati che contano
@@ -80,7 +80,7 @@ Questo **frammento sintetico**, ridotto rispetto allo schema, mostra dove si tro
 
 Gli esiti della stessa prova sono osservazioni collegate tra loro.
 
-| Fase | Risultato | Cosa abbiamo imparato |
+| Fase | Risultato | Cosa ho imparato |
 | --- | --- | --- |
 | Modifiche parziali ai contatori | Air Dancer e Crystals falliti | Il solo contatore globale era insufficiente |
 | Condizione e azione successiva di Crystals | Riuscita | I passaggi collegati andavano riarmati insieme |
@@ -94,7 +94,9 @@ Gli esiti della stessa prova sono osservazioni collegate tra loro.
 
 Per **An Honorable End**, la ricomparsa dei guerrieri ha duplicato le insegne senza assegnare il premio. Un ripristino di missioni, scontri e insegne, seguito dal combattimento nella Torre del Silenzio, ha funzionato una volta. L’esito viene dal riscontro del giocatore. Manca uno snapshot successivo al premio e il contributo di ciascuna modifica resta da isolare.
 
-**Warrior Within** registrava una sola abilità Athra mancante, e usarla sul salvataggio originale durante il normale gioco ha risolto il caso. Il ruolo dei trasferimenti cloud in questi episodi è sconosciuto.
+Per **Spirito guerriero** (Warrior Within) ho trovato una sola condizione ancora aperta, `Focus Anti Air`. Probabilmente non avevo mai usato Spirito di Shahbaz. Ho sbloccato l’achievement usando quell’Onda sul salvataggio originale, senza modifiche. Per questo lo escludo dal conteggio dei recuperi.
+
+Non so se i trasferimenti tramite cloud abbiano contribuito agli altri problemi.
 
 Per **Time Served**, un controllo strutturale ha prodotto uno ZIP valido e conservato la condizione di morte. La prova di recupero in gioco è ancora da svolgere.
 

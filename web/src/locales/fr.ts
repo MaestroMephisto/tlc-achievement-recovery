@@ -287,7 +287,7 @@ export default {
         "warrior-within": {
             prerequisite: "",
             kind: "useAthra",
-            summary: "Une action en jeu suffit pour cet objectif.",
+            summary: "Essayez d’abord les éruptions d’Athra sur votre sauvegarde d’origine.",
             steps: "Utilisez la sauvegarde d’origine. Équipez une éruption d’Athra manquante à un arbre Wak-Wak et utilisez-la en jeu. Si vous ignorez laquelle manque, essayez les dix éruptions du jeu de base une par une.",
         },
     },

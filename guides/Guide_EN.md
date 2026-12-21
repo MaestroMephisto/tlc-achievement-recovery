@@ -10,17 +10,16 @@ Have you completed an objective in The Lost Crown, but the corresponding Steam a
 
 I started this project after asking ChatGPT for help with achievements that stayed locked in my playthrough. I investigated the save with its help, tested the recovery steps in-game and made the tool available so other players could try the procedures on their own saves.
 
-In our case, the same Steam copy was played on a PC and a handheld PC, with progress transferred through Ubisoft's in-game cloud. Several awards were missing even though the game recorded the completed objectives. We recovered **seven achievements and two Ubisoft Core challenges**. Using a missing Athra Surge on the original save recovered Warrior Within. For the other eight objectives, we used a temporary copy to trigger the events in-game and then restored the original.
+I played the same Steam copy on a PC and a handheld PC, transferring my save through Ubisoft’s in-game cloud. The game had recorded my progress, but several awards were still locked. I recovered **six achievements and two Ubisoft Connect Core challenges**. For each test I edited a temporary copy of my save, triggered the events in the game and then restored the original.
 
 The role of cross-device cloud transfers remains unknown. This independent recovery method is for objectives you already earned.
 
-The cases listed here are the only ones I could reproduce and verify in-game. If another achievement or Core challenge stays locked, start with the [diagnostic steps for other objectives](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
+I tested the eight procedures in the two tables below in my own game. If another achievement or Core challenge stays locked, start with the [diagnostic steps for other objectives](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
-### Confirmed recovered objectives
+### Objectives I recovered using edited saves
 
 | Steam / Ubisoft achievement | Successful approach |
 |---|---|
-| Warrior Within | Identify the one Athra Surge the save had not recorded, then actually use it. |
 | All the Time in the World | Rearm the completed counter at 9,999, then earn Time Crystals again. |
 | Air Dancer | Rearm at 29 qualifying kills, then eliminate an enemy in the air. |
 | Shock Trooper | Rearm at 19 qualifying kills, then kill an enemy with an opportunity attack. |
@@ -39,15 +38,31 @@ The read-only catalog includes the 17 Core challenges in the public index. Check
 
 ## 1. Find your save and make a backup
 
-1. Rest at a Wak-Wak tree, save normally and quit the game completely.
-2. On Windows, paste this path into File Explorer:
+1. Save at a Wak-Wak tree, note the slot number and quit the game completely.
+2. On Windows, press **Win + R**, paste the path below and press **Enter**.
+
+   ```text
+   shell:Personal\My Games\Prince Of Persia The Lost Crown
    ```
-   %USERPROFILE%\Documents\My Games\Prince Of Persia The Lost Crown\
+
+   This starts from your current **Documents** folder, even when it’s in [OneDrive](https://learn.microsoft.com/sharepoint/redirect-known-folders). On my PC, the fixed path `%USERPROFILE%\Documents` missed the game folder. If the shortcut fails, press **Win + R**, enter just `shell:Personal`, then open `My Games` and `Prince Of Persia The Lost Crown`.
+
+3. You will usually see one folder named after your game account ID. It looks like a GUID, with five groups of digits and letters `a` through `f` in the pattern `8-4-4-4-12`. This example uses a made-up ID.
+
+   ```text
+   My Games\Prince Of Persia The Lost Crown\
+   └── 01234567-89ab-4cde-8f01-23456789abcd
+       └── Saves
+           ├── SaveSlot1
+           ├── SaveSlot2
+           └── SaveSlot3
    ```
-3. In the account-specific folder, open `Saves`. Locate the local slot you want to examine: `SaveSlot1`, `SaveSlot2` or `SaveSlot3`. If your Documents folder is redirected to OneDrive, locate the actual Documents directory. On Linux/Steam Deck with Proton, the corresponding Windows path is inside the game's compatibility prefix (app ID 2751000); layout may vary.
-4. Copy the **entire Saves directory** somewhere safe, then make a second copy of the individual slot. Never edit the only copy.
-5. ZIP the whole slot folder, not merely its newest file. The ZIP should contain something like:
-   ```
+
+4. Open the folder with **your ID**, then `Saves`. Each `SaveSlot` folder corresponds to one in-game slot. For example, choose `SaveSlot3` for the third slot. Only local slots appear here. If you see several account IDs, check which one contains the slot updated when you just saved. Keep all folder names unchanged.
+5. Copy the **entire `Saves` folder** to a safe place outside both the game folder and OneDrive. Keep this backup untouched.
+6. ZIP **only the complete folder for the slot you want to test**. For the first slot, the ZIP should start with `SaveSlot1` and include `lastSavedFolder.txt` and all its `Save_…` subfolders. A single `.AlkSave` file is insufficient.
+
+   ```text
    SaveSlot1/
        lastSavedFolder.txt
        Save_<timestamp>/
@@ -55,9 +70,11 @@ The read-only catalog includes the 17 Core challenges in the public index. Check
            ...
    ```
 
+On Linux or Steam Deck with Proton, look for the Windows path inside the game’s compatibility prefix (Steam app ID 2751000).
+
 On Windows, use File Explorer’s ZIP compression, PowerShell 7 or 7-Zip. `Compress-Archive` in Windows PowerShell 5.1 can write backslashes in ZIP paths, which this tool rejects.
 
-The pointer `lastSavedFolder.txt` tells the game which snapshot to load. Do not select a snapshot based only on Windows modification dates.
+One slot can contain several `Save_…` folders. The number in `lastSavedFolder.txt` matches the part after `Save_` in the folder the game loads. Modification dates alone can be misleading.
 
 **Cloud precautions:** use only one device during recovery. Do not upload a test save to Ubisoft's in-game cloud or allow another device to replace your backup. If cloud or OneDrive synchronization interferes, temporarily stop that synchronization and keep a separate offline copy of the original. Steam/Ubisoft Connect still need to be online and signed in when you want to check awards.
 
@@ -69,7 +86,7 @@ The website is offline. Open [TLC-Recovery.html](../offline/TLC-Recovery.html) o
 2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
 3. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
-The browser covers all 29 base achievements when the required records are present. Six ZIP procedures worked in one playthrough. Edits for the other 23 are experimental and only available in the browser. For Warrior Within, try using the missing surge first.
+The browser covers all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental and only available in the browser. For Warrior Within, try using the missing surge first.
 
 For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. After testing, select the outcome and click **Download result report** to share just the objective, method and outcome. Keep your save private.
 
@@ -103,15 +120,15 @@ Warrior Within: non-ended Athra conditions: Focus Anti Air
 
 An internal `Ended` state does **not** prove an award was registered on Steam or Ubisoft. Compare the output with your actual platform achievements/challenges. If you have not legitimately earned an objective, complete it normally instead.
 
-### Warrior Within: no save modification needed
+### How to identify a missing Athra Surge
 
-This achievement requires using all ten base-game Athra Surges. Our save showed that nine had registered and the internal condition **Focus Anti Air** was still active. The corresponding surge is **Shahbaz' Spirit**.
+**Warrior Within** requires using all ten base-game Athra Surges. In my save, only `Focus Anti Air` was still open. It corresponds to **Shahbaz’ Spirit**, which I had probably never used. I equipped it at a Wak-Wak tree and used it in the game. The achievement unlocked on my original save without any edits.
 
-Equip the missing surge at a Wak-Wak tree and use it in the game. If the read-only inspection lists multiple non-ended conditions, use the corresponding abilities. You can also try using all ten systematically. This fixed our achievement on both platforms without any save editing.
+Try the surges still marked as pending on your original save. If you’re unsure which ones are missing, use all ten in turn.
 
 ## 3. Generate a temporary test save
 
-For the remaining objectives, use the helper only if the corresponding internal progress is already completed. Do not use it as an achievement unlocker for unearned progress.
+Use the helper only if the corresponding internal progress is already completed. Do not use it as an achievement unlocker for unearned progress.
 
 Example for All the Time in the World:
 
@@ -137,9 +154,9 @@ Install the test ZIP using section 4, then perform one qualifying action:
 - **Shock Trooper:** kill an enemy with a successful opportunity attack (parry its yellow-flashing attack and ensure the counterattack kills it).
 - **All the Time in the World:** earn at least one Time Crystal. The trigger may process after picking up more crystals.
 
-You can also combine Air Dancer and Shock Trooper with `--fix air-dancer shock-trooper`; that combination worked in our playthrough.
+You can also combine Air Dancer and Shock Trooper with `--fix air-dancer shock-trooper`. That combination worked in my playthrough.
 
-**Why this matters:** changing the visible game statistic alone did not work. The separate hidden quest condition has its own `m_currentCount`. We had to reset the condition, sequence, and award actions together and set that count to one below the threshold.
+Changing the visible game statistic alone did not work. The separate hidden quest condition has its own `m_currentCount`. I had to reset the condition, sequence, and award actions together and set that count to one below the threshold.
 
 ### B. The Maneater and Parallel Universe
 
@@ -157,7 +174,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Crab_TEST.zip --fix silve
 
 Load the test save, travel to **the Catacombs fast travel point in the Depths**, head right and then up into the short corridor leading to the giant crab. Break its armored claw using an Athra Surge and defeat it.
 
-In our case, replaying the completed quest actions alone did not unlock the Core challenge. Restoring the saved one-enemy wave spawner and winning the fight again did.
+In my case, replaying the completed quest actions alone did not unlock the Core challenge. Restoring the saved one-enemy wave spawner and winning the fight again did.
 
 Location guide: [The Silver Claw — Game of Guides](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
@@ -169,7 +186,7 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Potions_TEST.zip --fix mi
 
 This repair is only for a save where potion efficiency is already fully upgraded. It temporarily rolls **efficiency** (not potion quantity) back to zero, restores the three upgrades in the Mage's stock, and refunds the 1,950 Time Crystals and one Xerxes coin paid for them.
 
-Go to the Mage in the Haven and purchase the three efficiency upgrades again. Repeating only the final upgrade did not solve our stuck 2/3 challenge; repeating all three did. No permanent currency should be gained by restoring your original afterward.
+Go to the Mage in the Haven and purchase the three efficiency upgrades again. My challenge stayed at 2/3 when I repeated only the last upgrade. Buying all three again worked. No permanent currency should be gained by restoring your original afterward.
 
 ### E. An Honorable End — advanced, disposable test only
 
@@ -181,10 +198,10 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip LostWarrior_TEST.zip --fi
 
 1. Load it and see whether the missing award is triggered.
 2. If not, defeat **one** of the restored warriors: the one in the Depths or the one in the Tower of Silence.
-3. The Warrior in the **Tower of Silence** was the one we defeated successfully.
+3. I unlocked the achievement by defeating the warrior in the **Tower of Silence**.
 4. Once the achievement unlocks, restore your original save.
 
-Simply respawning the warriors did not initially work: we killed both and received duplicate insignias, but no achievement. Rolling back the quest to before its first-warrior checks and clearing the accumulated insignias finally worked. The exact internal criterion is not proven, so this procedure remains experimental.
+When I first respawned and defeated both warriors, I received duplicate insignias and the achievement stayed locked. Rolling back the quest to before its first-warrior checks and clearing the accumulated insignias finally worked. The exact internal criterion is not proven, so this procedure remains experimental.
 
 For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
 
@@ -196,15 +213,15 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 4. Check the actual platform achievement or Core challenge. For a Steam achievement, verify it in both Steam and Ubisoft Connect if you use both. Core challenges are Ubisoft-specific.
 5. Exit the game completely. Remove the test slot and restore the original backed-up slot folder. Only after verifying the original loads correctly should you resume ordinary play and cloud transfers.
 
-If the title does not load or the objective remains locked, restore your original immediately. Save edits are version-dependent, and there is no guarantee every account or progression state will behave like our case.
+If the title does not load or the objective remains locked, restore your original immediately. Save edits are version-dependent, and there is no guarantee every account or progression state will behave as mine did.
 
 ## 5. Technical details for anyone investigating the bug
 
-The investigation guide follows one example from the save data to the test result and explains how to add a diagnostic. [What we learned from the save files](../docs/SAVE_INVESTIGATION.md)
+The investigation guide follows one example from the save data to the test result and explains how to add a diagnostic. [What I learned from my save](../docs/SAVE_INVESTIGATION.md)
 
 The active `.AlkSave` in the tested format contains a 1,074-byte outer header followed by a gzip stream. Decompression yields a 21-byte prefix followed by JSON. The little-endian lengths at offsets 1,058/1,066 (64-bit) and 17 (32-bit inside the decompressed data) must be updated after editing. The gzip CRC/length trailer is recalculated by compression.
 
-Internal values we verified:
+I verified the following internal values in my save.
 
 | Objective | Internal quest | Statistic hash |
 |---|---|---:|

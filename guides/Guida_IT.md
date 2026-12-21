@@ -6,19 +6,18 @@
 
 ## Il problema e la soluzione
 
-Il progetto è nato quando ho chiesto aiuto a ChatGPT per gli achievement che restavano bloccati nella mia partita. Con il suo aiuto ho analizzato il salvataggio, poi ho provato i passaggi nel gioco e ho pubblicato lo strumento perché altri potessero usarli con i propri salvataggi.
+Il progetto è nato quando ho chiesto aiuto a ChatGPT per gli achievement che restavano bloccati nella mia partita. Con il suo aiuto ho analizzato il salvataggio, poi ho provato i passaggi nel gioco e ho pubblicato lo strumento perché anche altri potessero provarlo con i propri salvataggi.
 
-Avevamo completato numerosi obiettivi ma Steam e Ubisoft Connect li mostravano ancora bloccati, in alcuni casi con contatori a zero. La partita veniva trasferita fra PC e console portatile usando il cloud interno Ubisoft. Non abbiamo dimostrato che fosse questa la causa del bug.
+Avevo completato diversi obiettivi, ma Steam e Ubisoft Connect li mostravano ancora bloccati, in alcuni casi con il contatore a zero. Giocavo su PC e su una console portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
 
-Analizzando il salvataggio abbiamo scoperto che il gioco aveva conservato quasi tutti i progressi. Abbiamo recuperato **sette achievement e due sfide Core di Ubisoft Connect**. Per Spirito guerriero è bastato usare l’Onda di Athra mancante sul salvataggio originale. Per gli altri otto obiettivi abbiamo fatto ripartire gli eventi nel gioco da una copia temporanea, poi abbiamo ripristinato l’originale.
+Nel salvataggio ho ritrovato quasi tutti i miei progressi. Ho recuperato **sei achievement e due sfide Core di Ubisoft Connect**. Per ciascuna prova ho modificato una copia temporanea della partita, ho fatto ripartire gli eventi nel gioco e poi ho ripristinato l’originale.
 
 Il metodo è destinato soltanto a obiettivi già conseguiti. Non richiede una nuova partita, ma alcune riparazioni prevedono di ripetere una singola azione o un combattimento.
 
-In gioco ho verificato solo gli obiettivi della tabella. La versione per browser include anche [prove sperimentali per il gioco base](#altri-obiettivi-bloccati).
+Ho verificato in gioco le procedure delle due tabelle qui sotto. La versione per browser include anche [prove sperimentali per il gioco base](#altri-obiettivi-bloccati).
 
 | Achievement | Metodo verificato |
 |---|---|
-| Spirito guerriero (Warrior Within) | Individuare e usare l'Onda di Athra mancante. |
 | Tutto il tempo del mondo | Riattivare il contatore a 9.999 e ottenere cristalli. |
 | Danza in aria | Riattivare il contatore a 29, eliminare un nemico in aria. |
 | Soldato d'assalto | Riattivare il contatore a 19, uccidere con un attacco di opportunità. |
@@ -26,7 +25,7 @@ In gioco ho verificato solo gli obiettivi della tabella. La versione per browser
 | Universo parallelo | Rieseguire l'evento successivo alla sconfitta di Sargon alternativo. |
 | Una fine dignitosa | Simulare lo stato della missione prima del primo guerriero e sconfiggerne uno. |
 
-Le seguenti sono invece sfide Core di Ubisoft, non trofei Steam:
+Le due sfide Core che ho recuperato si controllano direttamente in Ubisoft Connect.
 
 | Sfida | Metodo verificato |
 |---|---|
@@ -35,31 +34,49 @@ Le seguenti sono invece sfide Core di Ubisoft, non trofei Steam:
 
 **Limiti.** Il metodo è stato provato manualmente in una partita su PC. L'output dello script originale è stato confrontato con i file modificati manualmente con successo. La release include test automatici su dati sintetici. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se lo script rifiuta una riparazione, tieni lo slot originale.
 
-Il catalogo in sola lettura include le 17 sfide Core dell’indice pubblico. Verifica gli esiti in Ubisoft Connect. Le due procedure sopra sono quelle provate in gioco. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
+L’indice pubblico comprende 17 sfide Core. Per le altre 15 puoi consultare i requisiti nel catalogo. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
-## 1. Backup del salvataggio
+## 1. Trovare il salvataggio e fare il backup
 
-Chiudi completamente il gioco. Su Windows incolla nella barra di Esplora file:
+1. Salva a un albero Wak-Wak, prendi nota del numero dello slot e chiudi completamente il gioco.
+2. Su Windows premi **Win + R**, incolla il percorso qui sotto e premi **Invio**.
 
-```
-%USERPROFILE%\Documents\My Games\Prince Of Persia The Lost Crown\
-```
+   ```text
+   shell:Personal\My Games\Prince Of Persia The Lost Crown
+   ```
 
-Entra nella cartella identificativa del tuo account, poi in `Saves`. Fai una copia dell'intera cartella `Saves` fuori dalla directory del gioco. Comprimi in ZIP lo slot interessato, ad esempio `SaveSlot1`, mantenendo la struttura:
+   Il comando parte dalla cartella **Documenti** effettiva, anche quando si trova in [OneDrive](https://learn.microsoft.com/sharepoint/redirect-known-folders). Sul mio PC il percorso fisso `%USERPROFILE%\Documents` non trovava il gioco. Se la cartella non si apre, usa **Win + R** con il solo `shell:Personal`, poi apri `My Games` e `Prince Of Persia The Lost Crown`.
 
-```
-SaveSlot1/
-    lastSavedFolder.txt
-    Save_<timestamp>/
-        PopSaveGameSlot1Index0.AlkSave
-        ...
-```
+3. Di solito trovi una sola cartella con un codice lungo che identifica l’account di gioco. Il codice ha la forma di un GUID, con cinque gruppi di caratteri di lunghezza `8-4-4-4-12`. Può contenere cifre e lettere dalla `a` alla `f`. Ecco un esempio con un codice inventato.
+
+   ```text
+   My Games\Prince Of Persia The Lost Crown\
+   └── 01234567-89ab-4cde-8f01-23456789abcd
+       └── Saves
+           ├── SaveSlot1
+           ├── SaveSlot2
+           └── SaveSlot3
+   ```
+
+4. Apri la cartella con **il tuo codice** e poi `Saves`. Ogni cartella `SaveSlot` corrisponde a una partita. Per esempio, per il terzo slot scegli `SaveSlot3`. Vedrai solo gli slot presenti sul PC. Se trovi più codici, controlla in quale cartella si è aggiornato lo slot che hai appena salvato. Lascia invariati i nomi delle cartelle.
+5. Copia **l’intera cartella `Saves`** in un posto sicuro fuori dalla cartella del gioco e da OneDrive. Conserva questo backup intatto.
+6. Crea uno ZIP **solo della cartella completa dello slot** che vuoi provare. Se scegli il primo slot, nello ZIP devi vedere `SaveSlot1` al primo livello, con `lastSavedFolder.txt` e tutte le sottocartelle `Save_…`. Un singolo file `.AlkSave` non basta.
+
+   ```text
+   SaveSlot1/
+       lastSavedFolder.txt
+       Save_<timestamp>/
+           PopSaveGameSlot1Index0.AlkSave
+           ...
+   ```
+
+Su Linux e Steam Deck con Proton trovi il percorso Windows nel prefisso di compatibilità del gioco (ID Steam 2751000).
 
 Su Windows usa la compressione ZIP di Esplora file, PowerShell 7 o 7-Zip. Il comando `Compress-Archive` di Windows PowerShell 5.1 può scrivere barre rovesciate nei percorsi dell’archivio, che lo strumento rifiuta.
 
-Il file `lastSavedFolder.txt` identifica lo snapshot in uso. Non modificare la sola copia originale. Se Documents è in OneDrive, verifica il percorso effettivo; su Steam Deck/Linux con Proton il percorso Windows si trova nel prefisso di compatibilità del gioco (app ID 2751000).
+All’interno di uno slot puoi trovare più cartelle `Save_…`. Il numero in `lastSavedFolder.txt` corrisponde alla parte dopo `Save_` nel nome della cartella che il gioco carica. La sola data di modifica può trarre in inganno.
 
-Durante i test utilizza un solo dispositivo. Non sostituire il backup cloud con la copia sperimentale; lascia però Steam e Ubisoft Connect connessi per registrare i trofei.
+Durante i test usa un solo dispositivo. Tieni la copia sperimentale fuori dal cloud e lascia Steam e Ubisoft Connect connessi per registrare i trofei.
 
 ## 2. Analizzare lo slot e preparare una prova offline
 
@@ -69,13 +86,13 @@ Il sito è offline. Apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su Gi
 2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.
 3. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
-Sono coperti tutti i 29 achievement base, quando lo slot contiene i dati necessari. In una partita 6 procedure con ZIP hanno funzionato. Le varianti per gli altri 23 sono sperimentali e disponibili solo nel browser. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
+Sono coperti tutti i 29 achievement base, quando lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali e disponibili solo nel browser. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
 Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
 
 Se preferisci l'[interfaccia desktop](../README.md#graphical-interface), avvia `tlc_recovery_gui.py`, scegli lo ZIP sorgente e fai clic su **Inspect save**. Per preparare lo ZIP di prova, seleziona le riparazioni necessarie, conferma di aver già conseguito gli obiettivi e fai clic su **Create test ZIP**. I passaggi qui sotto usano la riga di comando.
 
-Il [Save Game Completion Analyzer di GMP/PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) è utile per verificare la percentuale di completamento. Il nostro piccolo script Python è invece pensato per diagnosticare e ricostruire gli eventi legati agli achievement.
+Il [Save Game Completion Analyzer di GMP/PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) è utile per verificare la percentuale di completamento. Lo script Python serve a diagnosticare e ricostruire gli eventi legati agli achievement.
 
 Lo script funziona offline con Python 3.11–3.14 e usa la libreria standard. Metti lo script accanto allo ZIP e apri un terminale.
 
@@ -85,11 +102,13 @@ py -3 tlc_achievement_recovery.py inspect SaveSlot1.zip
 
 Su Linux/macOS usa `python3` invece di `py -3`. Lo script si limita a leggere.
 
-Nel caso reale, il contatore interno di Danza in aria era 31/30, quello di Soldato d'assalto 20/20 e quello dei cristalli 10015/10000. Le rispettive missioni risultavano `Ended`, ma i trofei erano ancora bloccati. Questa è la prova del disallineamento nel nostro caso, non la garanzia che ogni altro giocatore abbia lo stesso bug.
+Nel mio salvataggio il contatore interno di Danza in aria era a 31/30, quello di Soldato d’assalto a 20/20 e quello dei cristalli a 10015/10000. Le rispettive missioni risultavano `Ended`, ma i trofei erano ancora bloccati. Lo stato interno del gioco da solo non conferma lo sblocco sulla piattaforma.
 
-### Spirito guerriero
+### Come individuare un’Onda di Athra mancante
 
-Non occorre modificare il file se manca l'uso effettivo di una delle dieci Onde di Athra. Nel nostro salvataggio l'unica condizione non terminata era `Focus Anti Air`, corrispondente a **Spirito di Shahbaz**. È bastato equipaggiarlo e utilizzarlo per ricevere il trofeo. Se il programma indica altre condizioni non terminate, riprova le Onde corrispondenti oppure usale tutte sistematicamente.
+Per **Spirito guerriero** (Warrior Within) devi usare tutte e dieci le Onde di Athra del gioco base. Nel mio salvataggio l’unica condizione ancora aperta era `Focus Anti Air`, che corrisponde a **Spirito di Shahbaz**. Probabilmente non avevo mai usato quell’Onda. L’ho equipaggiata a un albero Wak-Wak e l’ho usata in gioco. L’achievement si è sbloccato sul salvataggio originale, senza modifiche.
+
+Controlla quali Onde risultano ancora da usare e provale sul tuo salvataggio originale. Se hai dubbi, usale tutte e dieci, una alla volta.
 
 ## 3. Riparazioni
 
@@ -113,7 +132,7 @@ Modificare la sola statistica globale non bastava: il gioco possiede una condizi
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Boss_TEST.zip --fix maneater parallel-universe --confirm-earned
 ```
 
-Carica la copia e attendi il caricamento completo. Nel nostro caso entrambi si sono sbloccati senza combattere nuovamente: il controllo di morte dei nemici è rimasto completato, mentre sono state riattivate le azioni successive.
+Carica la copia e attendi il caricamento completo. Nel mio caso entrambi gli achievement si sono sbloccati senza ripetere i combattimenti. Il gioco aveva già registrato la sconfitta dei nemici e la modifica ha riattivato le azioni successive.
 
 ### The Silver Claw
 
@@ -131,7 +150,7 @@ Raggiungi le Catacombe nelle Profondità e affronta nuovamente il granchio gigan
 py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Pozioni_TEST.zip --fix mixologist --confirm-earned
 ```
 
-Solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. Lo script ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce il costo totale: 1.950 cristalli e una moneta di Serse. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nel nostro test, riacquistare soltanto l'ultimo non era sufficiente.
+Solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. Lo script ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce i 1.950 cristalli e la moneta di Serse spesi. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nella mia partita riacquistare soltanto l’ultimo non era bastato.
 
 ### Una fine dignitosa — attenzione
 
@@ -141,9 +160,9 @@ py -3 tlc_achievement_recovery.py repair SaveSlot1.zip Guerrieri_TEST.zip --fix 
 
 **Procedura sperimentale, esclusivamente per chi ha già completato tutta la missione I guerrieri smarriti, generale compreso.** Vengono temporaneamente azzerate le insegne dei guerrieri e del generale e riportata indietro la missione. I due guerrieri delle Profondità e della Torre del Silenzio vengono fatti ricomparire.
 
-Prova prima a caricare la copia. Se il trofeo non scatta, sconfiggi un solo guerriero, preferibilmente quello della **Torre del Silenzio**: è quello con cui abbiamo infine ottenuto l'achievement.
+Prova prima a caricare la copia. Se il trofeo non scatta, sconfiggi un solo guerriero. Io ho ottenuto l’achievement sconfiggendo quello della **Torre del Silenzio**.
 
-Uccidere nuovamente due guerrieri sulla missione già conclusa non era bastato; avevamo soltanto ottenuto insegne duplicate. La procedura che riattiva lo stato precedente alla prima sconfitta ha risolto il problema, ma non sappiamo quale esatta condizione del codice abbia causato la mancata assegnazione.
+Quando ho sconfitto di nuovo due guerrieri a missione già conclusa, ho ottenuto solo insegne duplicate. Il tentativo ha funzionato dopo aver riportato la missione allo stato precedente alla prima sconfitta. Non so quale condizione precisa abbia impedito lo sblocco iniziale.
 
 [Posizioni dei guerrieri — PowerPyx](https://www.powerpyx.com/prince-of-persia-the-lost-crown-all-lost-warrior-locations/).
 
@@ -178,7 +197,7 @@ Puoi aprire una segnalazione con il nome esatto dell’obiettivo, la piattaforma
 
 ## 5. Perché funziona (aspetti tecnici)
 
-Nella guida tecnica puoi seguire l’esempio dei cristalli dal salvataggio alla prova in gioco, vedere quali tentativi sono falliti e capire come aggiungere una diagnosi. [Cosa abbiamo scoperto nei salvataggi](../docs/INDAGINE_SALVATAGGI.md)
+Nella guida tecnica puoi seguire l’esempio dei cristalli dal salvataggio alla prova in gioco, vedere quali tentativi sono falliti e capire come aggiungere una diagnosi. [Cosa ho scoperto nel salvataggio](../docs/INDAGINE_SALVATAGGI.md)
 
 Nel formato verificato, il file `.AlkSave` ha un header di 1.074 byte seguito da gzip. Dopo la decompressione, i primi 21 byte precedono un documento JSON. Vanno aggiornate le lunghezze little-endian agli offset 1.058, 1.066 e 17 (quest'ultimo nei dati decompressi).
 

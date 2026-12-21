@@ -54,7 +54,8 @@ test("covers the Steam base game, Steam DLC and indexed Ubisoft Core challenges"
     assert.equal(dlc.length, 11);
     assert.equal(dlc.filter(item => item.coverage === "experimental").length, 6);
     assert.ok(dlc.every(item => !item.repairId));
-    assert.equal(steam.filter(item => item.coverage === "supported").length, 7);
+    assert.equal(steam.filter(item => item.coverage === "supported").length, 6);
+    assert.equal(steam.filter(item => item.coverage === "experimental").length, 23);
     assert.equal(core.length, 17);
     assert.deepEqual(core.filter(item => item.coverage === "supported").map(item => item.id).sort(),
         ["mixologist", "silver-claw"]);
@@ -212,7 +213,8 @@ test("targets the final quest action when the recorded conversation has already 
     });
 });
 
-test("reads Warrior Within steps by their existing quest name", () => {
+test("reads Warrior Within steps without counting normal play as a successful repair", () => {
+    assert.equal(combinedResult("warrior-within"), "none");
     const text = save([quest("3".repeat(32), "!Silent Quest : Achievmeent WarriorWithin",
         [step(0), step(1, "Started", "Focus Synthetic")])]);
     const warrior = observation(text, "warrior-within");

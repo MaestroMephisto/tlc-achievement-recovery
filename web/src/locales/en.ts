@@ -287,7 +287,7 @@ export default {
         "warrior-within": {
             prerequisite: "",
             kind: "useAthra",
-            summary: "This objective needs only an in-game action.",
+            summary: "Try the Athra Surges on your original save first.",
             steps: "Use your original save. Equip a missing Athra Surge at a Wak-Wak tree and use it in the game. If the missing surge is unclear, try all ten base-game surges in turn.",
         },
     },

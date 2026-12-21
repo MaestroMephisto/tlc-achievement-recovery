@@ -287,7 +287,7 @@ export default {
         "warrior-within": {
             prerequisite: "",
             kind: "useAthra",
-            summary: "Für dieses Ziel genügt eine Aktion im Spiel.",
+            summary: "Probiere die Athra-Wogen zuerst im ursprünglichen Spielstand aus.",
             steps: "Verwende den ursprünglichen Spielstand. Rüste an einem Wak-Wak-Baum eine fehlende Athra-Woge aus und setze sie im Spiel ein. Ist unklar, welche fehlt, probiere alle zehn Wogen des Hauptspiels nacheinander aus.",
         },
     },

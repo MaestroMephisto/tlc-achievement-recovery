@@ -287,7 +287,7 @@ export default {
         "warrior-within": {
             prerequisite: "",
             kind: "useAthra",
-            summary: "Para este objetivo basta una acción en el juego.",
+            summary: "Prueba primero las Ondas de Athra en tu partida original.",
             steps: "Usa el guardado original. Equipa una Onda de Athra que falte en un árbol Wak-Wak y úsala en el juego. Si no está claro cuál falta, prueba las diez Ondas del juego base una por una.",
         },
     },

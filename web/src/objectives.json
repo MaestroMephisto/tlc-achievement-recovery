@@ -13,7 +13,7 @@
         { "id": "parallel-universe", "title": "Parallel Universe", "category": "steam-base", "coverage": "supported", "repairId": "parallel-universe", "nextStep": "see-card" },
         { "id": "honorable-end", "title": "An Honorable End", "category": "steam-base", "coverage": "supported", "repairId": "honorable-end", "nextStep": "see-card" },
         {
-            "id": "warrior-within", "title": "Warrior Within", "category": "steam-base", "coverage": "supported", "nextStep": "see-card",
+            "id": "warrior-within", "title": "Warrior Within", "category": "steam-base", "coverage": "experimental", "nextStep": "see-card",
             "profile": { "kind": "name-prefix", "quest": { "name": "!Silent Quest : Achievmeent WarriorWithin" }, "prefix": "Focus " }
         },
 
@@ -108,10 +108,6 @@
         "note": "One historical playthrough and a separate structural ZIP check. Source evidence stays in private storage."
     },
     "evidence": [
-        {
-            "id": "warrior-within-in-game", "trialId": "athra-use", "objectiveId": "warrior-within", "sourceType": "player-playthrough", "outcome": "succeeded",
-            "observation": "The player used the missing Athra Surge on the original save and received the achievement."
-        },
         {
             "id": "air-dancer-partial", "trialId": "air-partial", "objectiveId": "air-dancer", "sourceType": "player-playthrough", "outcome": "failed",
             "observation": "A first partial attempt changed the global counter and left the internal condition incomplete."

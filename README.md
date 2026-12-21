@@ -10,11 +10,11 @@ The website is offline. On the [HTML file page](offline/TLC-Recovery.html), clic
 
 I started the project after asking ChatGPT for help with achievements that stayed locked in my game. I investigated the save with its help, tested the steps in-game and published the tool so other players could try them with their own saves.
 
-In the original playthrough, manual recovery restored **seven achievements and two Ubisoft Connect Core challenges**. Warrior Within was recovered by using the missing Athra Surge in-game. The other eight procedures are available as repairs. The original Python script's output was compared with the manually successful files. This release's automated tests use synthetic data.
+I recovered **six achievements and two Ubisoft Connect Core challenges** using temporary, edited copies of my save. I unlocked Warrior Within during normal play by using an Athra Surge on my original save. The eight recovery procedures are available in the tool. The original Python script’s output was compared with the manually edited files that worked in-game. Automated tests use synthetic data.
 
-The original playthrough involved cross-device cloud transfers. Their role in the missing awards remains unknown.
+I transferred my save between devices using the in-game cloud. I don’t know whether those transfers contributed to the missing awards.
 
-The browser version in this checkout can generate test ZIPs for **all 29 base-game Steam achievements** when the active save contains the relevant records. Six have a previously successful ZIP procedure. The other 23 have experimental edits, including an alternative for Warrior Within if normal play fails. The 11 *Mask of Darkness* achievements remain read-only. Of the 17 Ubisoft Connect Core challenges, The Silver Claw and Mixologist have tested repairs. [Methods and limitations](docs/DIAGNOSTIC_CATALOG.md)
+The browser version in this checkout can generate test ZIPs for **all 29 base-game Steam achievements** when the active save contains the relevant records. Six have a previously successful ZIP procedure. The other 23 have experimental edits, including two alternatives for Warrior Within if normal play fails. The 11 *Mask of Darkness* achievements remain read-only. Of the 17 Ubisoft Connect Core challenges, The Silver Claw and Mixologist have tested repairs. [Methods and limitations](docs/DIAGNOSTIC_CATALOG.md)
 
 The investigation guides explain what the save records, why some attempts failed, and how to add a diagnostic. [Technical investigation in English](docs/SAVE_INVESTIGATION.md) · [Indagine tecnica in italiano](docs/INDAGINE_SALVATAGGI.md)
 
@@ -31,7 +31,7 @@ Both interfaces process the selected save locally. The [command line](#command-l
 
 Open `offline/TLC-Recovery.html` in a current browser. You can give another player just this file. The language menu offers English, Italian, French, German and Spanish. The experimental methods are available in the browser app. The desktop and command-line versions keep the eight established procedures.
 
-1. Quit the game, back up your entire `Saves` folder, and make a ZIP of one complete slot.
+1. Quit the game, [find your save](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), back up your entire `Saves` folder and ZIP one complete slot.
 2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Use the group filter to browse Steam base, DLC and Ubisoft Core.
 3. Check each award on its platform and mark it **Still locked** in Analyze. Select an established repair or choose one experimental method. If an event remains open, try completing it normally first. Missing or ambiguous records can prevent an edit.
 4. Review the selected objectives in **Repair**. The app shows the next in-game action for each repair.
@@ -81,7 +81,7 @@ On Linux or macOS, use `python3` in place of `py -3`. See the guides for game sa
 
 ## Italiano
 
-Strumento sperimentale per recuperare achievement già conseguiti e sfide Core di Ubisoft Connect. Lo script lavora offline su uno ZIP dello slot e produce uno ZIP separato per la prova. Conserva una copia integra di `Saves`, segui la [guida italiana](guides/Guida_IT.md) e ripristina lo slot originale dopo la verifica in gioco. Le modifiche manuali sono state provate in una partita su PC. Il ruolo della sincronizzazione cloud resta da accertare.
+Strumento sperimentale per recuperare achievement già conseguiti e sfide Core di Ubisoft Connect. Lo script lavora offline su uno ZIP dello slot e produce uno ZIP separato per la prova. Segui la [guida italiana per trovare il salvataggio anche con OneDrive](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup), conserva una copia integra di `Saves` e ripristina lo slot originale dopo la prova in gioco. Nella mia partita su PC ho recuperato **sei achievement e due sfide Core**. Il ruolo della sincronizzazione cloud resta da accertare.
 
 Il sito è offline. Apri [TLC-Recovery.html](offline/TLC-Recovery.html) su GitHub e premi **Download raw file** (↓). Apri il file scaricato nel browser, scegli lo ZIP del tuo slot e segna l’obiettivo come **Ancora bloccato**. Se il salvataggio contiene i dati necessari, puoi provare tutti e 29 gli achievement Steam base. Per 6 obiettivi c’è una procedura già riuscita con lo ZIP. Per gli altri 23 ci sono modifiche sperimentali, comprese due alternative per Spirito guerriero se l’uso normale dell’Onda non basta. [Come provare e riferire l’esito](guides/Guida_IT.md#altri-obiettivi-bloccati)
 

@@ -1,4 +1,4 @@
-# What we learned from the save files
+# What I learned from my save
 
 **English** · [Italiano](INDAGINE_SALVATAGGI.md)
 
@@ -34,7 +34,7 @@ The meaning of the other header and prefix bytes is unknown. A structurally vali
 
 Ubisoft Connect Core challenges also form their own namespace. A [public index](https://www.exophase.com/game/prince-of-persia-the-lost-crown-uplay/challenges/) lists 17, including objectives without Steam counterparts. The two tested Core repairs cover **The Silver Claw** and **Mixologist**. The Core group also includes *Wak Wak Tisane*, which requires *Mask of Darkness*. The player can check its Core status in Ubisoft Connect. [Core coverage and investigation notes](DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
-Platform progress is its own claim. In our case the challenge showed Mixologist at 2/3 although the save held all three efficiency upgrades. One **hypothesis** is that the account advances from individual events and had missed an earlier one. The accounting of individual events on the platform remains unknown.
+Platform progress is its own claim. In my case the challenge showed Mixologist at 2/3 although the save held all three efficiency upgrades. One **hypothesis** is that the account advances from individual events and had missed an earlier one. The accounting of individual events on the platform remains unknown.
 
 <a name="records"></a>
 ## Records that matter
@@ -80,7 +80,7 @@ This **synthetic fragment**, shortened from the schema, shows where the conditio
 
 Outcomes in the same trial are related observations.
 
-| Stage | Result | What it taught us |
+| Stage | Result | What I learned |
 | --- | --- | --- |
 | Partial counter changes | Air Dancer and Crystals failed | A global counter alone was insufficient |
 | Crystals condition and follow-up | Succeeded | Related steps needed rearming together |
@@ -94,7 +94,9 @@ Outcomes in the same trial are related observations.
 
 For **An Honorable End**, respawning the warriors duplicated insignias without granting the award. A rollback of quests, encounters and insignias, followed by the Tower of Silence fight, worked once. The result comes from the player’s report. A post-award snapshot is unavailable and the contribution of each change remains unknown.
 
-**Warrior Within** recorded one missing Athra ability, and using it on the original save through normal gameplay resolved it. The role of cloud transfers in any of these cases is unknown.
+For **Warrior Within**, I found one pending condition, `Focus Anti Air`. I had probably never used Shahbaz’ Spirit. I unlocked the achievement by using that surge on my original save, without any edits. I exclude it from the recovery count.
+
+I don’t know whether cloud transfers contributed to the other issues.
 
 For **Time Served**, a structural check produced a valid ZIP and preserved the death condition. The recovery playtest remains pending.
 

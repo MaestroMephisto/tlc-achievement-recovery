@@ -1,6 +1,6 @@
 # Investigating an objective outside the repair list
 
-The [English guide](../guides/Guide_EN.md) and [Italian guide](../guides/Guida_IT.md) list the eight previously successful edits and the normal gameplay fix for Warrior Within. In the browser, each base achievement also has a path to a test ZIP when the necessary records exist. Open one slot ZIP and mark the award **Still locked** in **Analyze**. Choose [one method](DIAGNOSTIC_CATALOG.md#test-zips-from-one-save), preview it in **Repair** and download the temporary ZIP. Restore your original after each test and start each variant from the original ZIP. You can manually share the small result JSON containing the objective, method and outcome. Keep your save and full comparison private.
+The [English guide](../guides/Guide_EN.md) and [Italian guide](../guides/Guida_IT.md) list the eight previously successful edits. They also explain how to identify an unused Athra Surge for Warrior Within. In the browser, each base achievement also has a path to a test ZIP when the necessary records exist. Open one slot ZIP and mark the award **Still locked** in **Analyze**. Choose [one method](DIAGNOSTIC_CATALOG.md#test-zips-from-one-save), preview it in **Repair** and download the temporary ZIP. Restore your original after each test and start each variant from the original ZIP. You can manually share the small result JSON containing the objective, method and outcome. Keep your save and full comparison private.
 
 ## Find the exact objective
 
