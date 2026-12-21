@@ -1,4 +1,5 @@
 {
+  "confirmAdvanced": "Acepto retroceder en la misión y retirar las nueve insignias solo en la copia de prueba.",
   "intro": "Analiza el ZIP de una partida. La primera pestaña contiene seis logros y dos desafíos Core. Para los otros 23 abre Pruebas experimentales.",
   "source": "ZIP original",
   "target": "ZIP de prueba",

@@ -119,7 +119,7 @@ Download [TLC-Recovery-Desktop.zip](https://github.com/MaestroMephisto/tlc-achie
 The desktop app starts in your system language if supported. In a non-English interface, use **Achievement names** to display the local Steam title, the English title or both. This helps if Ubisoft Connect shows English names. In the desktop app look under the language selector. In the browser look next to the category filter after opening a ZIP. Core challenge names stay in English.
 
 1. Choose your original slot archive under **Source ZIP** and click **Inspect save**. Check the award on its platform.
-2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**.
+2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**. Select **An Honorable End** on its own and confirm separately that the test copy can roll back the quest and remove all nine insignias.
 3. For the other 23 base achievements, open **Experimental**. For DLC achievements, open **DLC · Mask of Darkness**. In either tab, choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
 4. Check that **Test ZIP** points to a new file on a local drive that supports hard links, such as NTFS on Windows. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
 

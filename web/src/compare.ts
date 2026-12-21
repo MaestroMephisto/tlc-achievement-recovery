@@ -327,7 +327,11 @@ function nodePath(node: SaveNode): string {
     return id === undefined ? node.path : `${node.path}[${JSON.stringify(id)}]`;
 }
 
-function show(value: Scalar | undefined): string | null {
+function show(value: Scalar | undefined, other: Scalar | undefined): string | null {
+    // Keep ordinary labels readable. Quote strings when the JSON type changes.
+    if (typeof value === "string" && other !== undefined && typeof other !== "string") {
+        return JSON.stringify(value);
+    }
     return value === undefined ? null : String(value);
 }
 
@@ -366,7 +370,7 @@ export function compareSaves(left: unknown, right: unknown): Comparison {
                 changes.push({
                     category: field.category, key: fieldPath, field: fieldPath,
                     label: [...labels, field.label].join(" · "),
-                    before: show(first?.value), after: show(next?.value),
+                    before: show(first?.value, next?.value), after: show(next?.value, first?.value),
                 });
             }
             if (before?.children?.length || after?.children?.length) {

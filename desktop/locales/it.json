@@ -1,4 +1,5 @@
 {
+  "confirmAdvanced": "Accetto di riportare indietro la missione e rimuovere le nove insegne solo sulla copia di prova.",
   "intro": "Analizza lo ZIP di uno slot. La prima scheda contiene sei achievement e due sfide Core. Per gli altri 23 apri Prove sperimentali.",
   "source": "ZIP originale",
   "target": "ZIP di prova",

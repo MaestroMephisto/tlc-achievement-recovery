@@ -1,4 +1,4 @@
-"""Verify the public minimal dataset and compare the web engine with Python."""
+"""Compare both engines on synthetic saves and optional private local fixtures."""
 
 import contextlib
 import gzip

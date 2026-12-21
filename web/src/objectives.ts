@@ -128,6 +128,8 @@ export function validateCatalog(value: unknown): Catalog {
         member(objective.category, OBJECTIVE_CATEGORIES, "objective category");
         member(objective.coverage, COVERAGE, "coverage");
         member(objective.nextStep, NEXT_STEPS, "next step");
+        check(objective.coverage !== "supported" || objective.repairId !== undefined,
+            "A supported objective needs a repair");
         if (objective.repairId !== undefined) {
             check(objective.coverage === "supported" && objective.repairId === id,
                 "Only a supported objective may reference its own repair");

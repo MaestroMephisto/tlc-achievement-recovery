@@ -23,6 +23,8 @@ const reservedName = /^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³
 const decoder = new TextDecoder("utf-8", { fatal: true });
 const jsonDecoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 const encoder = new TextEncoder();
+// See docs/SAVE_INVESTIGATION.md#envelope. Two little-endian uint64 sizes
+// end the outer header. The inflated prefix ends with the uint32 JSON byte count.
 const header = 1074;
 const lengths = 1058;
 const jsonStart = 21;

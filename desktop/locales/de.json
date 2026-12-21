@@ -1,4 +1,5 @@
 {
+  "confirmAdvanced": "Ich stimme zu, die Quest zurückzusetzen und alle neun Abzeichen nur in der Testkopie zu entfernen.",
   "intro": "Prüfe die ZIP eines ganzen Spielstands. Der erste Reiter enthält sechs Erfolge und zwei Core-Herausforderungen. Die anderen 23 findest du unter Experimente.",
   "source": "Original-ZIP",
   "target": "Test-ZIP",

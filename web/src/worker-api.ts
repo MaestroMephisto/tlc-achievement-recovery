@@ -2,7 +2,7 @@ import { REPAIRS } from "./catalog";
 import { compareSaves } from "./compare";
 import { observeSave } from "./observations";
 import type { Results, WorkerRequest } from "./protocol";
-import { applyRepairs, diagnostic } from "./recovery";
+import { applyRepairs, diagnostic, RecoveryModel } from "./recovery";
 import { buildZip, openSlot, openSnapshot, packSave } from "./save-archive";
 import { check, SaveDocument } from "./save-json";
 import { applyTrial, availableTrials } from "./trials";
@@ -24,11 +24,12 @@ export async function executeJob(request: WorkerRequest): Promise<Results[keyof 
     }
     if (request.kind === "analyze") {
         const snapshot = await openSnapshot(slot, request.input.snapshot);
+        const model = new RecoveryModel(snapshot.text);
         return {
             slot: slot.slot, active: slot.active, snapshot: snapshot.timestamp,
-            objectives: diagnostic(snapshot.text),
-            observations: observeSave(snapshot.text),
-            trials: snapshot.timestamp === slot.active ? availableTrials(snapshot.text) : [],
+            objectives: diagnostic(model),
+            observations: observeSave(model.document),
+            trials: snapshot.timestamp === slot.active ? availableTrials(model) : [],
         };
     }
 

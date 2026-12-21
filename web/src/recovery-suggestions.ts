@@ -1,3 +1,4 @@
+import { baseLayout } from "./base-layout";
 import type { Observation, ObservedStep } from "./observations";
 
 type Suggestion =
@@ -5,10 +6,6 @@ type Suggestion =
     | { method: "counter"; targets: ObservedStep[]; stat: number; value: string; restartAt: number };
 
 const OUTSTANDING = new Set(["Started", "NotStarted", "Unavailable"]);
-export const BOSSES = new Set([
-    "fists-and-arrows", "king-of-kings", "snake-in-the-sand", "the-forest-trespasser",
-    "the-storm-master", "the-white-lion", "time-served", "the-end-of-time", "a-warriors-end",
-]);
 
 export function candidateProgress(observation: Observation | undefined) {
     if (observation?.status !== "observed") return;
@@ -33,7 +30,7 @@ export function suggestRecovery(observation: Observation | undefined): Suggestio
     const { prerequisites } = progress;
     const actions = steps.filter(step => step.role === "action");
     if (!actions.length || actions.some(step => step.state !== "Ended")) return;
-    if (BOSSES.has(objectiveId)) {
+    if (baseLayout(objectiveId)?.boss) {
         // The exact quest GUID alone does not establish that these are the death and award steps.
         if (prerequisites.length === 1 && /\bdeath\b/i.test(prerequisites[0].name ?? "")
             && actions.length === 1 && actions[0].name === "Achievement") {

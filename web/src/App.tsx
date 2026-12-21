@@ -199,9 +199,16 @@ function ComparisonResults({ compared, t }: { compared: Compared; t: Text }) {
                     <div className="table-scroll" tabIndex={0} role="region" aria-label={t.comparisonTable}>
                         <table>
                             <thead><tr><th>{t.category}</th><th>{t.recordKey}</th><th>{t.field}</th><th>{t.before}</th><th>{t.after}</th></tr></thead>
-                            <tbody>{shown.flatMap((group) => group.changes.map((change, index) => (
-                                <tr key={`${group.name}-${index}`}><td>{t[group.name]}</td><td><code>{change.key}</code></td><td>{change.field}</td><td>{change.before ?? t.absent}</td><td>{change.after ?? t.absent}</td></tr>
-                            )))}</tbody>
+                            <tbody>{shown.flatMap((group) => group.changes.map(change => {
+                                // Split the path only for display. Exports keep full paths in key and field.
+                                const split = change.field.lastIndexOf(".");
+                                return <tr key={change.key}>
+                                    <td>{t[group.name]}</td>
+                                    <td><code>{change.field.slice(0, split)}</code></td>
+                                    <td>{change.field.slice(split + 1)}</td>
+                                    <td>{change.before ?? t.absent}</td><td>{change.after ?? t.absent}</td>
+                                </tr>;
+                            }))}</tbody>
                         </table>
                     </div>
                 )}

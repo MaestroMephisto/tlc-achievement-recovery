@@ -36,12 +36,27 @@ function one(items: SaveObject[], matches: (item: SaveObject) => boolean, label:
     return found[0];
 }
 
-export function setState(element: SaveObject, state: string, wait = false, log = "NotStarted", count = 0) {
+function stateFields(element: SaveObject, state: string, wait = false, log = "NotStarted", count = 0) {
     const fields = {
         m_currentState: state, m_waitForCondition: wait, m_logInfoState: log, m_currentCount: count,
     };
     check(Object.keys(fields).every(key => Object.hasOwn(element, key)), "Unexpected quest element layout");
-    Object.assign(element, fields);
+    return fields;
+}
+
+export function setState(...args: Parameters<typeof stateFields>) {
+    Object.assign(args[0], stateFields(...args));
+}
+
+// Each check builds its own edits. Only an explicit repair mutates the parsed
+// objects, whose identities also identify their original JSON source ranges.
+class RepairPlan {
+    readonly edits: [SaveObject, SaveObject][] = [];
+    readonly targets: [SaveObject, string][] = [];
+
+    state(...args: Parameters<typeof stateFields>) {
+        this.edits.push([args[0], stateFields(...args)]);
+    }
 }
 
 export function elementMap(quest: SaveObject) {
@@ -110,7 +125,7 @@ export class RecoveryModel {
         return one(this.statistics, stat => stat.m_hashCodeStatData === hash, "stat " + hash);
     }
 
-    private counter(fix: keyof typeof COUNTERS) {
+    private counter(plan: RepairPlan, fix: keyof typeof COUNTERS) {
         // Both counters need to resume one step below the completed threshold.
         const [name, seq, hash, threshold] = COUNTERS[fix];
         const quest = this.quest(name);
@@ -121,42 +136,42 @@ export class RecoveryModel {
         check(numeric(stat.m_value) >= threshold, "Recorded counter below earned threshold " + threshold);
         for (const element of elements) {
             const id = element.m_saveID;
-            setState(element, id === 0 || id === 1 || id === seq ? "Started" : "Unavailable",
+            plan.state(element, id === 0 || id === 1 || id === seq ? "Started" : "Unavailable",
                 id === 1 || id === seq, id === 1 ? "Started" : "NotStarted", id === 1 ? threshold - 1 : 0);
         }
-        this.document.recordChange(quest, name);
-        stat.m_value = threshold - 1;
-        this.document.recordChange(stat, "stat " + hash + " -> " + (threshold - 1));
+        plan.edits.push([stat, { m_value: threshold - 1 }]);
+        plan.targets.push([quest, name], [stat, "stat " + hash + " -> " + (threshold - 1)]);
     }
 
-    private replayActions(name: string, firstAction = 2) {
+    private replayActions(plan: RepairPlan, name: string, firstAction = 2) {
         // Preserve the earned defeat and re-expose the first follow-up action to the game.
         const quest = this.quest(name);
         const elements = completeQuest(quest);
         check(endedSilent(quest, elements), "Expected completed silent quest");
         check(deathSequence(elements), "Unexpected enemy manager sequence");
-        check(elements.some(element => element.m_saveID === firstAction), "Missing action");
+        // The first three entries are the root, sequence and death condition.
+        check(elements.slice(3).some(element => element.m_saveID === firstAction), "Missing action");
         for (const [index, element] of elements.entries()) {
             const id = numeric(element.m_saveID);
-            if (index < 2) setState(element, "Started");
-            else if (id === firstAction) setState(element, "DataNotLoaded");
-            else if (index >= 3 && id > firstAction) setState(element, "Unavailable");
+            if (index < 2) plan.state(element, "Started");
+            else if (id === firstAction) plan.state(element, "DataNotLoaded");
+            else if (index >= 3 && id > firstAction) plan.state(element, "Unavailable");
         }
-        this.document.recordChange(quest, "replay " + name);
+        plan.targets.push([quest, "replay " + name]);
     }
 
-    private rearmDeath(name: string) {
+    private rearmDeath(plan: RepairPlan, name: string) {
         const quest = this.quest(name);
         const elements = completeQuest(quest);
         check(endedSilent(quest, elements) && deathSequence(elements), "Unexpected death sequence: " + name);
         for (const [index, element] of elements.entries()) {
-            setState(element, index < 3 ? "Started" : "Unavailable",
+            plan.state(element, index < 3 ? "Started" : "Unavailable",
                 index === 1 || index === 2, index === 2 ? "Started" : "NotStarted");
         }
-        this.document.recordChange(quest, "rearm " + name);
+        plan.targets.push([quest, "rearm " + name]);
     }
 
-    private resetSpawner(key: keyof typeof SPAWNERS) {
+    private resetSpawner(plan: RepairPlan, key: keyof typeof SPAWNERS) {
         const [name, id] = SPAWNERS[key];
         const scene = one(this.levels, level => level.m_sceneName === name, name);
         const entity = one(records(scene.m_entities, "scene entities"), item => item.m_objectGUID === id, "spawner " + id);
@@ -188,11 +203,9 @@ export class RecoveryModel {
             && counts.every(value => value === 1 || (value instanceof SaveFloat && value.value === 1))
             && Array.isArray(spawner.m_unitsData) && spawner.m_unitsData.length === 0,
         name + " is not a recorded one-enemy victory");
-        Object.assign(spawner, fields);
-        wave.m_isComplete = false;
-        activation.m_isActive = true;
-        activation.m_isComplete = false;
-        this.document.recordChange(entity, "respawn " + name);
+        plan.edits.push([spawner, fields], [wave, { m_isComplete: false }],
+            [activation, { m_isActive: true, m_isComplete: false }]);
+        plan.targets.push([entity, "respawn " + name]);
     }
 
     private inventory() {
@@ -203,7 +216,7 @@ export class RecoveryModel {
         return record(this.player.m_playerUpgradeProgressionData, "player upgrades");
     }
 
-    private potion() {
+    private potion(plan: RepairPlan) {
         // The last upgrade alone failed. Keep the three purchases and shop stock consistent.
         const upgrades = this.upgrades();
         check(numeric(upgrades.m_potionEffectUpgrades) === 3, "Potion efficiency is not already maxed");
@@ -219,22 +232,22 @@ export class RecoveryModel {
         const stock = POTIONS.map(item => one(stockItems, entry => entry.m_itemType === item, "shop " + item));
         check(owned.every(item => numeric(item.m_itemAmount) === 1)
             && stock.every(item => numeric(item.m_itemAmount) === 0), "Unexpected potion items or stock");
-        upgrades.m_potionEffectUpgrades = 0;
-        this.document.recordChange(upgrades, "potion efficiency 3 -> 0");
-        for (const item of owned) item.m_itemAmount = 0;
+        plan.edits.push([upgrades, { m_potionEffectUpgrades: 0 }]);
+        for (const item of owned) plan.edits.push([item, { m_itemAmount: 0 }]);
         const refund = [["Crystal", 1950], ["CollectorToken", 1]] as const;
         for (const [name, amount] of refund) {
             const item = one(items, entry => entry.m_itemType === name, name);
-            item.m_itemAmount = addInteger(item.m_itemAmount, amount);
+            plan.edits.push([item, { m_itemAmount: addInteger(item.m_itemAmount, amount) }]);
         }
-        inventory.m_newItems = array(inventory.m_newItems, "new inventory items")
+        const newItems = array(inventory.m_newItems, "new inventory items")
             .filter(name => typeof name !== "string" || !POTIONS.includes(name));
-        this.document.recordChange(inventory, "return three purchases and exact refund");
-        for (const item of stock) item.m_itemAmount = 1;
-        this.document.recordChange(vendor, "restore three Mage stock items");
+        plan.edits.push([inventory, { m_newItems: newItems }]);
+        for (const item of stock) plan.edits.push([item, { m_itemAmount: 1 }]);
+        plan.targets.push([upgrades, "potion efficiency 3 -> 0"],
+            [inventory, "return three purchases and exact refund"], [vendor, "restore three Mage stock items"]);
     }
 
-    private honorable() {
+    private honorable(plan: RepairPlan) {
         // The tested rollback coordinates quest states, restored encounters and insignias.
         const lost = this.quest(LW);
         completeQuest(lost);
@@ -249,39 +262,52 @@ export class RecoveryModel {
             && tags.every(entry => numeric(entry.m_itemAmount) >= 1),
         "This experimental repair requires all warriors AND the general already defeated");
         for (const [id, element] of byId) {
-            if (id === 0 || id === 32) setState(element, "Started");
-            else if (id === 5) setState(element, "DataNotLoaded");
-            else if (id > 4) setState(element, "Unavailable");
+            if (id === 0 || id === 32) plan.state(element, "Started");
+            else if (id === 5) plan.state(element, "DataNotLoaded");
+            else if (id > 4) plan.state(element, "Unavailable");
         }
-        this.document.recordChange(lost, "temporary rollback of Lost Warriors side quest");
+        plan.targets.push([lost, "temporary rollback of Lost Warriors side quest"]);
         const gate = this.quest(LW_ALL);
         const steps = completeQuest(gate);
         check(consecutive(elementMap(gate), 5) && steps.at(-1)?.m_elementName === "Check death all Lost Warrios",
             "Unexpected all-warriors gate");
         for (const step of steps) {
             const id = step.m_saveID;
-            setState(step, id === 0 || id === 4 ? "Started" : id === 1 ? "DataNotLoaded" : "Unavailable");
+            plan.state(step, id === 0 || id === 4 ? "Started" : id === 1 ? "DataNotLoaded" : "Unavailable");
         }
-        this.document.recordChange(gate, "rearm all-warriors gate");
-        this.replayActions(LW_FOREST, 4);
-        for (const name of WARRIORS) this.rearmDeath(name);
-        this.resetSpawner("depths");
-        this.resetSpawner("tower");
-        for (const tag of tags) tag.m_itemAmount = 0;
-        inventory.m_newItems = array(inventory.m_newItems, "new inventory items")
+        plan.targets.push([gate, "rearm all-warriors gate"]);
+        this.replayActions(plan, LW_FOREST, 4);
+        for (const name of WARRIORS) this.rearmDeath(plan, name);
+        this.resetSpawner(plan, "depths");
+        this.resetSpawner(plan, "tower");
+        for (const tag of tags) plan.edits.push([tag, { m_itemAmount: 0 }]);
+        const newItems = array(inventory.m_newItems, "new inventory items")
             .filter(name => typeof name !== "string" || !TAGS.has(name));
-        this.document.recordChange(inventory, "temporarily clear eight insignias and general's insignia");
+        plan.edits.push([inventory, { m_newItems: newItems }]);
+        plan.targets.push([inventory, "temporarily clear eight insignias and general's insignia"]);
+    }
+
+    private plan(fix: FixId) {
+        const plan = new RepairPlan();
+        switch (fix) {
+            case "air-dancer": case "shock-trooper": case "crystals": this.counter(plan, fix); break;
+            case "maneater": case "parallel-universe": this.replayActions(plan, BOSSES[fix]); break;
+            case "silver-claw": this.rearmDeath(plan, CRAB); this.resetSpawner(plan, "crab"); break;
+            case "mixologist": this.potion(plan); break;
+            case "honorable-end": this.honorable(plan); break;
+            default: throw new Error("Unknown repair");
+        }
+        return plan;
+    }
+
+    checkRepair(fix: FixId) {
+        for (const [target] of this.plan(fix).targets) this.document.uniqueTarget(target);
     }
 
     repair(fix: FixId) {
-        switch (fix) {
-            case "air-dancer": case "shock-trooper": case "crystals": this.counter(fix); break;
-            case "maneater": case "parallel-universe": this.replayActions(BOSSES[fix]); break;
-            case "silver-claw": this.rearmDeath(CRAB); this.resetSpawner("crab"); break;
-            case "mixologist": this.potion(); break;
-            case "honorable-end": this.honorable(); break;
-            default: throw new Error("Unknown repair");
-        }
+        const plan = this.plan(fix);
+        for (const [target, fields] of plan.edits) Object.assign(target, fields);
+        for (const [target, label] of plan.targets) this.document.recordChange(target, label);
     }
 
     progress(fix: FixId): Progress {
@@ -315,15 +341,15 @@ function format(value: SaveValue | undefined) {
     return String(value);
 }
 
-export function diagnostic(text: string): Objective[] {
-    const model = new RecoveryModel(text);
+export function diagnostic(source: string | RecoveryModel): Objective[] {
+    const model = typeof source === "string" ? new RecoveryModel(source) : source;
     const objectives: Objective[] = REPAIRS.map(option => {
         let progress: Progress | undefined;
         try {
             progress = model.progress(option.id);
         } catch { /* The repair guard supplies the reason when the record is unavailable. */ }
         try {
-            new RecoveryModel(text).repair(option.id);
+            model.checkRepair(option.id);
             return { ...option, progress, eligible: true };
         } catch (error) {
             return { ...option, progress, eligible: false, reason: errorMessage(error) };

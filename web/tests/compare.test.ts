@@ -118,6 +118,17 @@ test("reports only whitelisted progress fields and supports added and removed re
     assert.equal(new Set(changes.map(change => change.key)).size, changes.length);
 });
 
+test("keeps a type-only change legible in the comparison and its JSON export", () => {
+    const snapshot = (value: unknown) => save(scene("Manager", undefined, entity(1, stats(stat(42, value)))));
+    for (const value of [4, true, 9007199254740993n]) {
+        const [change] = compareSaves(snapshot(value), snapshot(String(value))).changes;
+        assert.equal(change.before, String(value));
+        assert.equal(change.after, JSON.stringify(String(value)));
+        assert.match(change.field, /\.m_value$/);
+        assert.equal(change.key, change.field);
+    }
+});
+
 test("pairs duplicate element IDs across reordering and gives changed fields unique keys", () => {
     function snapshot(...steps: object[]) {
         return save(scene("Manager", undefined, entity(undefined, quests(quest("Trial", undefined, ...steps)))));

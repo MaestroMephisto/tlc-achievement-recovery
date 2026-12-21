@@ -52,7 +52,8 @@ def prepare_trial(source, selection, source_hash, *, emit, output=None, preview=
     import tlc_trials
 
     save = recovery.Save(source)
-    recovery.require(save.source_hash == source_hash, "Source ZIP changed. Inspect the save again.")
+    if save.source_hash != source_hash:
+        raise recovery.SourceChangedError("Source ZIP changed. Inspect the save again.")
     changes = tlc_trials.apply_trial(save, *selection)
     signature = (selection, source_hash, hashlib.sha256(save.js).digest())
     if output is not None:
@@ -76,6 +77,7 @@ class RecoveryApp:
         self.source = tk.StringVar(window)
         self.destination = tk.StringVar(window)
         self.confirmed = tk.BooleanVar(window)
+        self.advanced_confirmed = tk.BooleanVar(window)
         self.risk = tk.BooleanVar(window)
         self.experimental = False
         self.dlc = False
@@ -85,6 +87,7 @@ class RecoveryApp:
         self.trials = []
         self.method_choices = []
         self.source_hash = None
+        self.invalidated_source = None
         self.preview = None
         self.status = tk.StringVar(window, self.tr["ready"])
         self.fixes = {fix: tk.BooleanVar(window) for fix in recovery.FIXES}
@@ -141,6 +144,12 @@ class RecoveryApp:
             self.fix_buttons[fix] = button
             self.inputs.append(button)
             selected.trace_add("write", self.reset_confirmation)
+
+        self.advanced_confirmation = self.label(repairs, "confirmAdvanced", ttk.Checkbutton,
+                                                variable=self.advanced_confirmed)
+        self.advanced_confirmation.grid(row=4, column=0, columnspan=2, sticky="w", pady=(4, 0))
+        self.inputs.append(self.advanced_confirmation)
+        self.advanced_confirmed.trace_add("write", self.refresh)
 
         self.trial_panels = []
         for caption in (self.tr["trials"], "DLC · Mask of Darkness"):
@@ -279,6 +288,7 @@ class RecoveryApp:
         return entry
 
     def reset_confirmation(self, *_):
+        self.advanced_confirmed.set(False)
         self.confirmed.set(False)
 
     def source_changed(self, *_):
@@ -331,7 +341,7 @@ class RecoveryApp:
 
     def method_changed(self, *_):
         self.preview = None
-        self.confirmed.set(False)
+        self.reset_confirmation()
         self.risk.set(False)
         self.suggest_output()
         self.show_report("")
@@ -411,23 +421,39 @@ class RecoveryApp:
         if chosen:
             self.destination.set(chosen)
 
+    def selected_repairs(self):
+        fixes = [fix for fix, selected in self.fixes.items() if selected.get()]
+        if "honorable-end" in fixes and (len(fixes) != 1 or not self.advanced_confirmed.get()):
+            return []
+        return fixes
+
     def refresh(self, *_):
         self.language_box.configure(state="readonly" if self.task is None else "disabled")
         self.name_box.configure(state="readonly" if self.task is None and self.tr.code != "en" else "disabled")
         can_inspect = self.task is None and bool(self.source.get())
         selection = self.trial_selection()
         reviewed = self.preview is not None and self.preview[:2] == (selection, self.source_hash)
-        can_repair = can_inspect and bool(self.destination.get()) and self.confirmed.get()
+        current = can_inspect and self.source.get() != self.invalidated_source
+        can_repair = current and bool(self.destination.get()) and self.confirmed.get()
         if self.experimental:
             can_repair = can_repair and reviewed and self.risk.get()
         else:
-            can_repair = can_repair and any(selected.get() for selected in self.fixes.values())
+            advanced = self.fixes["honorable-end"].get()
+            ordinary = any(value.get() for key, value in self.fixes.items() if key != "honorable-end")
+            for key, button in self.fix_buttons.items():
+                conflict = ordinary if key == "honorable-end" else advanced
+                button.state(["disabled" if self.task is not None or conflict else "!disabled"])
+            if advanced:
+                self.advanced_confirmation.grid()
+            else:
+                self.advanced_confirmation.grid_remove()
+            can_repair = can_repair and bool(self.selected_repairs())
         self.objective_box.configure(state="readonly" if can_inspect and self.trial_titles else "disabled")
         self.method_box.configure(state="readonly" if can_inspect and selection else "disabled")
         self.risk_box.state(["!disabled" if can_inspect and reviewed else "disabled"])
-        self.confirmation.state(["!disabled" if self.task is None and (not self.experimental or reviewed)
+        self.confirmation.state(["!disabled" if current and (not self.experimental or reviewed)
                                  else "disabled"])
-        self.preview_button.state(["!disabled" if can_inspect and selection else "disabled"])
+        self.preview_button.state(["!disabled" if current and selection else "disabled"])
         self.inspect_button.state(["!disabled" if can_inspect else "disabled"])
         self.repair_button.state(["!disabled" if can_repair else "disabled"])
 
@@ -446,6 +472,7 @@ class RecoveryApp:
         self.objective_box.set(title)
 
     def set_trials(self, result):
+        self.invalidated_source = None
         _, titles, self.trials, self.source_hash, self.dlc_records = result
         self.base_ids = list(titles.values())
         self.populate_titles(self.dlc_records if self.dlc else self.base_ids)
@@ -478,9 +505,11 @@ class RecoveryApp:
             self.risk.set(False)
             self.start(task, "preparing", "created", lambda tr, _: tr.instructions(trial=selection))
             return
-        fixes = [fix for fix, selected in self.fixes.items() if selected.get()]
+        fixes = self.selected_repairs()
+        if not fixes:
+            return
         task = partial(recovery.repair_archive, Path(self.source.get()), Path(self.destination.get()),
-                       fixes, confirm_earned=self.confirmed.get())
+                       fixes, confirm_earned=self.confirmed.get(), expected_hash=self.source_hash)
         self.start(task, "preparing", "created", lambda tr, _: tr.instructions(fixes))
 
     def start(self, operation, progress, success, instructions, on_success=None):
@@ -520,6 +549,10 @@ class RecoveryApp:
             widget.state(["!disabled"])
         if on_success and not failure:
             on_success(result)
+        if isinstance(failure, recovery.SourceChangedError):
+            # Clearing the stale results must not turn a failed check into an uninspected repair.
+            self.invalidated_source = self.source.get()
+            self.source_changed()
         self.last_report = (lines, failure, result, instructions)
         self.set_status("operationFailed" if failure else success)
         self.refresh()

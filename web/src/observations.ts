@@ -1,4 +1,5 @@
 // Read-only quest observations. Independent of repairs: no FixId, patches or eligibility.
+import { baseLayout } from "./base-layout";
 import { CATALOG } from "./objectives";
 import type { ObjectiveProfile, StepRole } from "./objectives";
 import { check, isRecord, records, SaveDocument } from "./save-json";
@@ -23,20 +24,15 @@ export type Observation = (Extract<Result, { status: "observed" }> & {
     statistic?: { id: number; value: string };
 }) | (Extract<Result, { status: "unknown" }> & { objectiveId: string });
 
-export const CANDIDATE_STATS: Readonly<Partial<Record<string, number>>> = {
-    "deadly-trap": -108326301,
-    "natural-resources": 374574128,
-};
-
 function only(items: SaveObject[], matches: (item: SaveObject) => boolean) {
     const found = items.filter(matches);
     check(found.length === 1, "Missing or ambiguous save record");
     return found[0];
 }
 
-function managerFrames(text: string): SaveObject[] | undefined {
+function managerFrames(source: string | SaveDocument): SaveObject[] | undefined {
     try {
-        const data = new SaveDocument(text).data;
+        const data = (typeof source === "string" ? new SaveDocument(source) : source).data;
         check(isRecord(data), "Expected save object");
         const manager = only(records(data.m_list, "scenes"), scene => scene.m_sceneName === "GameManager");
         const entity = only(records(manager.m_entities, "manager entities"),
@@ -53,7 +49,7 @@ function frameOf(frames: SaveObject[] | undefined, type: string) {
 }
 
 function candidateStat(frame: SaveObject | undefined, objectiveId: string) {
-    const id = CANDIDATE_STATS[objectiveId];
+    const id = baseLayout(objectiveId)?.stat;
     const entries = frame?.m_gameStatsSaves;
     if (id === undefined || !Array.isArray(entries)) return;
     const matches = entries.filter(entry => isRecord(entry) && entry.m_hashCodeStatData === id);
@@ -76,7 +72,8 @@ function observe(profile: ObjectiveProfile, quests: SaveObject[] | undefined): R
     if (profile.kind === "unmapped") return unknown("no-mapping");
     if (!quests) return unknown("unreadable");
 
-    // Candidate profiles match by persistent GUID only, never by a similar quest name.
+    // Step profiles use the GUID. Warrior Within uses the exact internal
+    // quest name before filtering its conditions by prefix.
     const matches = quests.filter(quest => profile.kind === "steps"
         ? quest.m_GUID === profile.quest.guid
         : quest.m_elementName === profile.quest.name);
@@ -113,8 +110,8 @@ function observe(profile: ObjectiveProfile, quests: SaveObject[] | undefined): R
     return { status: "observed", steps, rootState: typeof rootState === "string" ? rootState : undefined };
 }
 
-export function observeSave(text: string): Observation[] {
-    const frames = managerFrames(text);
+export function observeSave(source: string | SaveDocument): Observation[] {
+    const frames = managerFrames(source);
     const data = frameOf(frames, "QuestSaveDataFrame")?.m_Data;
     const items = Array.isArray(data) ? data.filter(item => item !== null) : undefined;
     const quests = items?.every(isRecord) ? items : undefined;

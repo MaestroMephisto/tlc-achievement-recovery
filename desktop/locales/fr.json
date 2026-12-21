@@ -1,4 +1,5 @@
 {
+  "confirmAdvanced": "J’accepte de revenir en arrière dans la quête et de retirer les neuf insignes uniquement sur la copie de test.",
   "intro": "Analysez le ZIP d’un emplacement. Le premier onglet propose six succès et deux défis Core. Pour les 23 autres, ouvrez Essais expérimentaux.",
   "source": "ZIP d’origine",
   "target": "ZIP de test",

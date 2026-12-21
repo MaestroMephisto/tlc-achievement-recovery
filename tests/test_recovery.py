@@ -101,6 +101,32 @@ def fixture():
 
 
 def incompatible_layouts():
+    for fix, name, action in (("maneater", recovery.BOSSES["maneater"], 2),
+                              ("honorable-end", recovery.LW_FOREST, 4)):
+        data = fixture()
+        quests = data["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"]
+        steps = next(q for q in quests if q["m_elementName"] == name)["m_questElementsFlatList"]
+        steps.remove(next(step for step in steps if step["m_saveID"] == action))
+        steps[1]["m_saveID"] = action
+        yield "container-" + fix, fix, "Missing action", data
+
+    for label, item, value, fix in (
+        ("currency", "Crystal", True, "mixologist"),
+        ("token", "CollectorToken", False, "mixologist"),
+        ("purchase", recovery.POTIONS[0], True, "mixologist"),
+        ("stock", recovery.POTIONS[0], False, "mixologist"),
+        ("insignia", min(recovery.TAGS), True, "honorable-end"),
+    ):
+        data = fixture()
+        player, mage = data["m_list"][1]["m_entities"]
+        if label == "stock":
+            items = mage["m_frames"][0]["m_dataList"][2]["m_inventoryStateInfoData"]["m_items"]
+        else:
+            progression = player["m_frames"][0]["m_dataList"][0]["m_progression"]
+            items = progression["m_playerInventoryProgressionData"]["m_inventory"]
+        next(row for row in items if row["m_itemType"] == item)["m_itemAmount"] = value
+        yield "boolean-" + label, fix, "Expected a numeric save value", data
+
     def crab_fixture():
         data = fixture()
         return data, data["m_list"][2]["m_entities"][0]["m_frames"]

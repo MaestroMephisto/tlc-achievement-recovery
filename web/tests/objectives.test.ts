@@ -110,6 +110,7 @@ test("rejects catalogs that overstate coverage or point nowhere", () => {
         catalog => { catalog.objectives.push(catalog.objectives[0]); },
         catalog => { catalog.objectives.find(item => item.id === "time-served")!.repairId = "time-served"; },
         catalog => { catalog.objectives.find(item => item.id === "time-served")!.coverage = "unknown"; },
+        catalog => { catalog.objectives.find(item => item.id === "remember-me")!.coverage = "supported"; },
         catalog => { catalog.evidence[0].objectiveId = "missing-objective"; },
         catalog => { catalog.evidence[0].trialId = "private save.zip"; },
         catalog => { catalog.scope.included = ["steam-base", "steam-base"]; },

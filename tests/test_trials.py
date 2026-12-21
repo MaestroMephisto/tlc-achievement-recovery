@@ -6,9 +6,11 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from test_recovery import element, fixture, quest, write_fixture
 import tlc_achievement_recovery as recovery
+import tlc_trials
 from tlc_objective_catalog import load_catalog
 from tlc_trials import apply_trial, available_trials
 
@@ -71,6 +73,11 @@ def dlc_quest(identifier):
 
 
 class TrialTests(unittest.TestCase):
+    def test_dlc_ignores_base_game_only_rules(self):
+        save = self.prepare(dlc_quest("total-recall"))
+        with patch.dict(tlc_trials._DLC["total-recall"], boss=True, stat=-108326301):
+            self.assertEqual(available_trials(save), [("total-recall", "replay")])
+
     def test_dlc_isolated_steps_and_rejections(self):
         cases = {
             "the-dead-die-twice": (30, 11, {"dlcAfterBoss": 12, "dlcQuestEnd": 16}),

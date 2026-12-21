@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.1
+
+- The desktop app asks you to inspect the ZIP again if it has changed since inspection. **An Honorable End** now requires its own test copy and a separate confirmation in both interfaces. All five guides explain the rollback.
+- The browser parses each snapshot once during analysis. **Compare** separates the record path from the field name and makes changes between text, numbers and booleans visible in the table and JSON report.
+- Both engines share the base-game quest layouts for experimental trials. Added checks for invalid item amounts, missing boss actions and ambiguous repair targets.
+- On the Steam PC build, all eight established procedures and two experimental variants (Warrior Within and The Dead Die Twice) produced copies that loaded and responded to input. Mixologist also showed the expected 1,950 extra crystals. These checks did not verify any new platform unlocks.
+
 ## v0.3.0
 
 - Added a versioned portable EXE and per-user MSI for Windows x64. Both include Python and Tkinter.

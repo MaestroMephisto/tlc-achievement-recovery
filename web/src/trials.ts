@@ -1,37 +1,11 @@
+import { baseLayout } from "./base-layout";
 import dlcLayouts from "./dlc-layouts.json";
 import { CATALOG } from "./objectives";
 import type { CatalogObjective } from "./objectives";
-import { CANDIDATE_STATS } from "./observations";
 import type { Trial } from "./protocol";
 import { elementMap, RecoveryModel, setState } from "./recovery";
-import { BOSSES } from "./recovery-suggestions";
 import { check } from "./save-json";
 import type { SaveObject } from "./save-json";
-
-// Sequence IDs and action names observed in completed base-game quests.
-// Only the flat, explicitly bounded part of a story quest may be replayed.
-interface Layout {
-    sequence: number;
-    action: string;
-    tail?: number; // last linear step, before any nested branches
-}
-const layouts: Record<string, Layout> = {
-    "a-warriors-end": { sequence: 32, action: "Achievement", tail: 13 },
-    "the-true-moon": { sequence: 33, action: "Achievement", tail: 32 },
-    "written-in-the-sand": { sequence: 101, action: "Achievement", tail: 33 },
-    "cyras-last-hope": { sequence: 3, action: "" },
-    "spectre-of-the-seas": { sequence: 3, action: "" },
-    "deadly-trap": { sequence: 5, action: "Stat_DeadlyTrap_KillNMYInSpikes" },
-    "natural-resources": { sequence: 5, action: "Stats_ShinyRocks_CollectOre_End" },
-    "betrayal": { sequence: 4, action: "Achievement_Betrayal_KillNMYWithWarpedOne" },
-    "blessing-of-shamshir": { sequence: 6, action: "ActionStats_SharpTool" },
-    "charitable-soul": { sequence: 13, action: "Stats_CharitableSoul_CompleteEverySideQuest" },
-    "elixir-of-gods": { sequence: 4, action: "Stats_Soltice_HoamaFragments" },
-    "glory-of-faravahar": { sequence: 4, action: "Stats_Wisdom_TheNecklaceFullyUpgraded" },
-    "tools-of-a-prophet": { sequence: 4, action: "Stat_Scholar_CollectAllStoneOfKnowledge" },
-    "tree-of-life": { sequence: 12, action: "Stats_TreeOfLife_SomaHead" },
-    "warrior-within": { sequence: 14, action: "Stat_WarriorWithin_UsedAllZoneAbiliies" },
-};
 
 interface Plan {
     trial: Trial;
@@ -45,20 +19,18 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
     const { id, profile } = objective;
     const dlc = objective.category === "steam-dlc" && Object.hasOwn(dlcLayouts, id)
         ? dlcLayouts[id as keyof typeof dlcLayouts] : undefined;
-    if ((!dlc && objective.category !== "steam-base") || !profile || profile.kind === "unmapped") return [];
+    const base = objective.category === "steam-base" ? baseLayout(id) : undefined;
+    const layout = dlc ?? base;
+    if (!layout || !profile || profile.kind === "unmapped") return [];
+    const { sequence } = layout;
     const warrior = id === "warrior-within";
     if (!warrior && profile.kind !== "steps") return [];
     const guid = profile.kind === "steps" ? profile.quest.guid : "7efa1c3aa35d06e4dadc41202128c94d";
     const matches = model.quests.filter(q => q.m_GUID === guid);
     if (matches.length !== 1) return [];
     const quest = matches[0];
-    const boss = BOSSES.has(id);
-    const layout: Layout | undefined = dlc ? { sequence: dlc.sequence, action: "" } : layouts[id] ?? (boss ? {
-        sequence: id === "fists-and-arrows" ? 12 : id === "the-white-lion" ? 10 : 4,
-        action: "Achievement",
-    } : undefined);
-    if (!layout) return [];
-    const { sequence, tail } = layout;
+    const boss = base?.boss;
+    const tail = base?.tail;
     const steps = elementMap(quest);
     const step = (key: number) => {
         const element = steps.get(key);
@@ -70,7 +42,7 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
     if (steps.size !== sequence + 1 || !String(named(sequence)).startsWith("ContentSequenceOf_")) return [];
     for (let key = 0; key <= sequence; key++) {
         const e = step(key);
-        if (typeof e.m_currentState !== "string" || typeof e.m_logInfoState !== "string"
+        if (typeof e.m_currentState !== "string" || !e.m_currentState || typeof e.m_logInfoState !== "string"
             || typeof e.m_waitForCondition !== "boolean" || !Number.isSafeInteger(e.m_currentCount)) return [];
     }
     const conditions = profile.kind === "steps"
@@ -78,23 +50,18 @@ function resolve(model: RecoveryModel, objective: CatalogObjective): Plan[] {
         : Array.from({ length: 10 }, (_, i) => i + 4);
     const action = profile.kind === "steps" ? profile.steps.find(s => s.role === "action")?.id : 2;
     if (!action || !conditions.length) return [];
+    const markers = dlc ? dlc.markers : base?.markers ?? {};
+    if (Object.entries(markers).some(([i, name]) => named(Number(i)) !== name)) return [];
     if (dlc) {
         if (quest.m_isSilent !== dlc.silent || quest.m_isAnAchievement !== dlc.achievement
             || (dlc.quest && quest.m_elementName !== dlc.quest)
-            || Object.entries(dlc.markers).some(([i, name]) => named(Number(i)) !== name)
             || named(sequence) !== "ContentSequenceOf_" + String(named(0))) return [];
-    } else if (named(action) !== layout.action) return [];
+    } else if (named(action) !== base?.action) return [];
     if (boss && (!/\bdeath\b/i.test(String(named(conditions[0]))) || (!tail && quest.m_isSilent !== true))) return [];
-    if (id === "a-warriors-end" && named(15) !== "CHECK ARDASHIR DEATH") return [];
-    if (id === "the-true-moon" && named(27) !== "Check End Conv TOW") return [];
-    if (id === "written-in-the-sand" && named(25) !== "UI Notif Quest End") return [];
-    if (warrior && (named(9) !== "Focus Anti Air" || !conditions.every(key => String(named(key)).startsWith("Focus ")))) return [];
-    const visit = id === "spectre-of-the-seas" || id === "cyras-last-hope";
-    if (visit && (quest.m_isSilent !== true || quest.m_elementName !== profile.quest.name
-        || named(1) !== (id === "cyras-last-hope" ? "trophie" : ""))) return [];
-    const hash = CANDIDATE_STATS[id];
-    if (hash !== undefined && named(4) !== (id === "deadly-trap"
-        ? "Stat_DeadlyTrap_KillNMYInSpikes" : "Stats_ShinyRocks_CollectOre_Loop")) return [];
+    if (warrior && !conditions.every(key => String(named(key)).startsWith("Focus "))) return [];
+    const visit = base?.visit;
+    if (visit && (quest.m_isSilent !== true || quest.m_elementName !== profile.quest.name)) return [];
+    const hash = base?.stat;
 
     // Build independent edits without mutating the model or trusting client-provided step IDs.
     const plans: Plan[] = [];
@@ -194,8 +161,8 @@ function plansFor(model: RecoveryModel, objective: CatalogObjective) {
     }
 }
 
-export function availableTrials(text: string): Trial[] {
-    const model = new RecoveryModel(text);
+export function availableTrials(source: string | RecoveryModel): Trial[] {
+    const model = typeof source === "string" ? new RecoveryModel(source) : source;
     return CATALOG.objectives.flatMap(objective => plansFor(model, objective).map(plan => plan.trial));
 }
 

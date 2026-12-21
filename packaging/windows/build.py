@@ -47,7 +47,7 @@ def portable(work):
         "--paths", ROOT, "--version-file", version_file,
     ]
     for pattern in ("desktop/art/*.png", "desktop/locales/*.json", "web/src/locales/shared/*.json",
-                    "web/src/art/steam-client.ico", "web/src/dlc-layouts.json",
+                    "web/src/art/steam-client.ico", "web/src/base-layouts.json", "web/src/dlc-layouts.json",
                     "web/src/objectives.json", "web/src/steam-titles.json"):
         files = sorted(ROOT.glob(pattern))
         if not files:

@@ -3,6 +3,7 @@ import test from "node:test";
 import { gzipSync } from "node:zlib";
 import { BlobWriter, Uint8ArrayReader, ZipReader, ZipWriter } from "@zip.js/zip.js/index-native.js";
 import type { FixId } from "../src/protocol";
+import { diagnostic, RecoveryModel } from "../src/recovery";
 import { buildZip, openSlot, openSnapshot, unpackSave } from "../src/save-archive";
 import { executeJob } from "../src/worker-api";
 
@@ -76,6 +77,39 @@ test("validates the framed save and keeps the full active pointer across snapsho
     const badLength = framedSave(37);
     new DataView(badLength.buffer).setBigUint64(1058, 2n ** 32n, true);
     await assert.rejects(() => unpackSave(badLength), /Invalid AlkSave header sizes/);
+});
+
+test("repeated diagnostics leave the shared model and its source records untouched", async () => {
+    const { text } = await unpackSave(framedSave(37));
+    const model = new RecoveryModel(text);
+    const before = diagnostic(model);
+    assert.deepEqual(diagnostic(text), before);
+    for (const { id, eligible, reason } of before.slice().reverse()) {
+        if (id === "warrior-within") continue;
+        if (eligible) {
+            model.checkRepair(id);
+            new RecoveryModel(text).repair(id);
+        } else {
+            assert.throws(() => model.checkRepair(id), { message: reason });
+            assert.throws(() => new RecoveryModel(text).repair(id), { message: reason });
+        }
+    }
+    assert.deepEqual(diagnostic(model), before);
+    assert.deepEqual(model.document.changes, []);
+    assert.equal(model.document.verifiedOutput(), text);
+    model.repair("air-dancer");
+    assert.match(model.document.verifiedOutput(), /"m_value":29/);
+});
+
+test("diagnostics reject an otherwise valid target repeated outside the statistics frame", async () => {
+    const { text } = await unpackSave(framedSave(37));
+    const data = JSON.parse(text);
+    data.unrelated = data.m_list[0].m_entities[0].m_frames[1].m_gameStatsSaves[0];
+    const model = new RecoveryModel(JSON.stringify(data));
+    const result = diagnostic(model).find(item => item.id === "air-dancer");
+    assert.equal(result?.eligible, false);
+    assert.match(result?.reason ?? "", /unique target record/);
+    assert.deepEqual(model.document.changes, []);
 });
 
 test("worker checks both confirmations and keeps advanced recovery isolated", async () => {

@@ -167,6 +167,8 @@ export class SaveDocument {
         return Object.is(node.value, value) ? original() : serialize(value);
     }
 
+    // Equal values may have different JSON spellings. Consume their original
+    // positions in order to retain each occurrence's spelling and spacing.
     private renderResizedArray(node: JsonNode, children: JsonNode[], items: SaveValue[]) {
         const originals = new Map<SaveValue, { positions: number[]; next: number }>();
         for (const [index, child] of children.entries()) {
@@ -209,13 +211,18 @@ export class SaveDocument {
         return parts.join("");
     }
 
-    recordChange(record: SaveObject, label: string) {
+    uniqueTarget(record: SaveObject) {
         const node = this.nodes.get(record);
         check(node, "Target record is absent from save JSON");
         const original = this.text.slice(node.start, node.end);
         const first = this.text.indexOf(original);
         check(first === node.start && this.text.indexOf(original, first + 1) === -1,
             "Cannot locate a unique target record");
+        return { node, original };
+    }
+
+    recordChange(record: SaveObject, label: string) {
+        const { node, original } = this.uniqueTarget(record);
         const replacement = this.render(node, record);
         check(replacement !== (this.patches.get(node)?.replacement ?? original), "No changes for repair record");
         this.patches.set(node, { node, replacement, label });

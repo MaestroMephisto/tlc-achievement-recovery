@@ -23,6 +23,8 @@ import zipfile
 import zlib
 from pathlib import Path, PurePosixPath
 
+# docs/SAVE_INVESTIGATION.md#envelope describes the three little-endian lengths.
+# Two uint64 sizes end the outer header. A uint32 ends the inflated prefix.
 HEADER = 1074
 LENGTHS = 1058
 JSON_START = 21
@@ -67,6 +69,9 @@ TAGS = {f"QuestItem_DogTagLostWarrior_{i:02d}" for i in range(1, 9)} | {
 class RecoveryError(Exception):
     pass
 
+class SourceChangedError(RecoveryError):
+    """The ZIP at the selected path no longer matches the inspected bytes."""
+
 SAVE_ERRORS = (RecoveryError, KeyError, IndexError, ValueError, TypeError, AttributeError,
                OSError, EOFError, OverflowError, RecursionError, zipfile.BadZipFile,
                struct.error, zlib.error)
@@ -81,6 +86,12 @@ def describe_save_error(error):
 def require(condition, message):
     if not condition:
         raise RecoveryError(message)
+
+def item_amount(item):
+    value = item["m_itemAmount"]
+    # JSON booleans compare equal to 0 and 1 in Python.
+    require(type(value) in (int, float), "Expected a numeric save value")
+    return value
 
 def one(seq, predicate, label):
     matches = [item for item in seq if item is not None and predicate(item)]
@@ -244,6 +255,8 @@ class Save:
         return quest_elements(self.quest(name))
 
     def change(self, previous, current, label):
+        # Preserve text outside the target. Count both compact encodings so
+        # a second match with escaped Unicode cannot make the patch ambiguous.
         before = encoded(previous)
         count = self.js.count(before)
         escape_unicode = False
@@ -296,7 +309,8 @@ class Save:
         require(es[1]["m_elementName"].startswith("ContentSequenceOf_") and
                 es[2]["m_saveID"] == 1 and "death" in es[2]["m_elementName"].lower(),
                 "Unexpected enemy manager sequence")
-        require(any(e["m_saveID"] == first_action for e in es), "Missing action")
+        # Root, sequence and death condition cannot stand in for an action.
+        require(any(e["m_saveID"] == first_action for e in es[3:]), "Missing action")
         old = copy.deepcopy(q)
         for index, e in enumerate(es):
             i = e["m_saveID"]
@@ -376,8 +390,12 @@ class Save:
         vendor = mage["m_frames"][0]["m_dataList"][2]["m_inventoryStateInfoData"]
         records = [one(inv["m_inventory"], lambda r: r["m_itemType"] == item, item) for item in POTIONS]
         stock = [one(vendor["m_items"], lambda r: r["m_itemType"] == item, f"shop {item}") for item in POTIONS]
-        require(all(r["m_itemAmount"] == 1 for r in records)
-                and all(r["m_itemAmount"] == 0 for r in stock), "Unexpected potion items or stock")
+        require(all(item_amount(r) == 1 for r in records)
+                and all(item_amount(r) == 0 for r in stock), "Unexpected potion items or stock")
+        refunds = []
+        for item, amount in (("Crystal", 1950), ("CollectorToken", 1)):
+            r = one(inv["m_inventory"], lambda r: r["m_itemType"] == item, item)
+            refunds.append((r, item_amount(r) + amount))
         # Refund the price of the three already-purchased upgrades exactly.
         old = copy.deepcopy(u)
         u["m_potionEffectUpgrades"] = 0
@@ -385,9 +403,8 @@ class Save:
         old = copy.deepcopy(inv)
         for r in records:
             r["m_itemAmount"] = 0
-        for item, amount in (("Crystal", 1950), ("CollectorToken", 1)):
-            r = one(inv["m_inventory"], lambda r: r["m_itemType"] == item, item)
-            r["m_itemAmount"] += amount
+        for r, amount in refunds:
+            r["m_itemAmount"] = amount
         inv["m_newItems"] = [i for i in inv["m_newItems"] if i not in POTIONS]
         self.change(old, inv, "return three purchases and exact refund")
         old = copy.deepcopy(vendor)
@@ -407,7 +424,7 @@ class Save:
         inv = self.player["m_playerInventoryProgressionData"]
         tags = [r for r in inv["m_inventory"] if r["m_itemType"] in TAGS]
         require(len(tags) == len(TAGS) and {r["m_itemType"] for r in tags} == TAGS
-                and all(r["m_itemAmount"] >= 1 for r in tags),
+                and all(item_amount(r) >= 1 for r in tags),
                 "This experimental repair requires all warriors AND the general already defeated")
         old = copy.deepcopy(q)
         for i, e in byid.items():
@@ -524,8 +541,8 @@ class Save:
                         actual = read_member(dst, dst.getinfo(info.filename))
                         require(actual == expected, "ZIP verification failed")
             require(patched != self.blob, "Active save did not change")
-            require(hashlib.sha256(read_snapshot(self.path)).digest() == self.source_hash,
-                    "Input changed unexpectedly")
+            if hashlib.sha256(read_snapshot(self.path)).digest() != self.source_hash:
+                raise SourceChangedError("Input changed unexpectedly")
             try:
                 os.link(staged, output)
             except FileExistsError as exc:
@@ -545,11 +562,13 @@ class Save:
 def inspect_archive(source, *, emit=print):
     return Save(source).inspect(emit=emit)
 
-def repair_archive(source, output, fixes, *, confirm_earned, emit=print):
+def repair_archive(source, output, fixes, *, confirm_earned, emit=print, expected_hash=None):
     require(confirm_earned, "Pass --confirm-earned only for objectives you already earned")
     require(fixes, "Select at least one repair")
     require(len(fixes) == len(set(fixes)), "Duplicate repair")
     save = Save(source)
+    if expected_hash is not None and save.source_hash != expected_hash:
+        raise SourceChangedError("Source ZIP changed. Inspect the save again.")
     for fix in fixes:
         save.repair(fix)
     save.write(output, emit=emit)

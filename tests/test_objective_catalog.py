@@ -38,6 +38,7 @@ class ObjectiveCatalogTests(unittest.TestCase):
             lambda c: c.update(schemaVersion=True),
             lambda c: self.entry(c, "time-served").update(repairId="time-served"),
             lambda c: self.entry(c, "time-served").update(coverage="unknown"),
+            lambda c: self.entry(c, "remember-me").update(coverage="supported"),
             lambda c: self.entry(c, "air-dancer").pop("repairId"),
             lambda c: c["evidence"][0].update(objectiveId="missing-objective"),
             lambda c: c["evidence"][0].update(trialId="private save.zip"),

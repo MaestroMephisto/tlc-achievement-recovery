@@ -342,6 +342,77 @@ class RecoveryAppTests(unittest.TestCase):
             self.assertEqual("Shahbaz’ Spirit" in report, state == "Started")
             self.assertEqual("original save" in report, state == "Started")
 
+    def test_verified_repair_rejects_another_valid_zip_after_inspection(self):
+        app = self.app
+        app.source.set(str(self.source))
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        app.fixes["air-dancer"].set(True)
+        app.confirmed.set(True)
+        other = fixture()
+        other["unrelated"] = "Another valid archive"
+        write_fixture(self.source, data=other)
+        destination = Path(app.destination.get())
+        app.repair_button.invoke()
+        self.assertIn("changed", self.wait_for_report())
+        self.assertFalse(destination.exists())
+        self.assertFalse(app.confirmed.get())
+        app.confirmed.set(True)
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        app.confirmed.set(True)
+        app.repair_button.invoke()
+        self.assertIn("Verified disposable test archive", self.wait_for_report())
+        self.assertEqual(Save(destination).data["unrelated"], "Another valid archive")
+
+    def test_honorable_end_is_exclusive_in_both_selection_orders(self):
+        app = self.app
+        app.source.set(str(self.source))
+        air = app.fix_buttons["air-dancer"]
+        advanced = app.fix_buttons["honorable-end"]
+        air.invoke()
+        self.assertTrue(advanced.instate(["disabled"]))
+        self.assertFalse(app.fix_buttons["crystals"].instate(["disabled"]))
+        air.invoke()
+        advanced.invoke()
+        self.assertTrue(air.instate(["disabled"]))
+        app.confirmed.set(True)
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.advanced_confirmation.invoke()
+        self.assertFalse(app.repair_button.instate(["disabled"]))
+        app.fixes["air-dancer"].set(True)
+        app.confirmed.set(True)
+        app.advanced_confirmed.set(True)
+        self.assertTrue(app.repair_button.instate(["disabled"]))
+        app.fixes["air-dancer"].set(False)
+        advanced.invoke()
+        self.assertFalse(app.advanced_confirmed.get())
+        self.assertFalse(air.instate(["disabled"]))
+
+    def test_invalid_dlc_state_does_not_break_other_reports(self):
+        from test_trials import dlc_quest
+        data = fixture()
+        invalid = dlc_quest("total-recall")
+        invalid["m_questElementsFlatList"][4]["m_currentState"] = None
+        quests = data["m_list"][0]["m_entities"][0]["m_frames"][0]["m_Data"]
+        quests.extend([invalid, dlc_quest("the-dead-die-twice")])
+        write_fixture(self.source, data=data)
+        app = self.app
+        app.source.set(str(self.source))
+        app.inspect_button.invoke()
+        self.wait_for_report()
+        app.tabs.select(2)
+        self.window.update()
+        app.objective_box.set(app.tr.names["total-recall"])
+        app.objective_changed()
+        self.assertIn(app.tr["dlcNoTest"], app.report.get("1.0", "end"))
+        self.assertTrue(app.preview_button.instate(["disabled"]))
+        app.objective_box.set(app.tr.names["the-dead-die-twice"])
+        app.objective_changed()
+        self.assertIn("Defeat Uvishka", app.report.get("1.0", "end"))
+        self.assertFalse(app.preview_button.instate(["disabled"]))
+
     def test_auto_name_skips_existing_files_and_supports_retry(self):
         first = self.source.with_name("synthetic save_TEST.zip")
         first.write_bytes(b"keep")

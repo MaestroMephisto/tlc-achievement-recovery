@@ -156,6 +156,9 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
   await expect(page.getByText("synthetic-base.zip / 101", { exact: true })).toBeVisible();
   await expect(changedCount.locator(".change-before")).toHaveText(/^Before\s*37$/);
   await expect(changedCount.locator(".change-after")).toHaveText(/^After\s*31$/);
+  const cells = page.locator("#panel-Compare table tbody tr").first().locator("td");
+  await expect(cells.nth(1)).toHaveText(/m_gameStatsSaves\["871282877"\]$/);
+  await expect(cells.nth(2)).toHaveText("m_value");
 
   const reportEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export full comparison" }).click();

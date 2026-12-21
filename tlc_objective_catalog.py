@@ -96,6 +96,8 @@ def validate_catalog(catalog):
         _member(objective.get("category"), CATEGORIES, "objective category")
         _member(objective.get("coverage"), COVERAGE, "coverage")
         _member(objective.get("nextStep"), NEXT_STEPS, "next step")
+        require(objective["coverage"] != "supported" or "repairId" in objective,
+                "A supported objective needs a repair")
         if "repairId" in objective:
             require(objective["coverage"] == "supported" and objective["repairId"] == identifier,
                     "Only a supported objective may reference its own repair")
