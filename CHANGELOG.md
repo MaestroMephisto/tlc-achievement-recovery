@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Clarified slot backups, cloud syncing and restoration in the guides and both apps. Updated terminology across the five languages.
 - Added the desktop Mask of Darkness tab and isolated DLC trials in both apps. The eleven entries include seven with candidate edits. No DLC unlock has been verified in game.
 
 - Localized the desktop interface and in-game instructions in five languages. The desktop and web apps can show local Steam titles, English titles or both without changing the interface language. Ubisoft Connect Core names stay in English.
@@ -17,8 +18,8 @@
 
 - Documented the tested save format and the recovery investigation in English and Italian, with a worked counter example, a timeline of successful and failed attempts, and a contributor workflow.
 
-- Open the active snapshot automatically and select individual verified repairs in Analyze after checking the corresponding platform award. Add a read-only research group for the 11 Mask of Darkness achievements.
-- Allow isolated, unverified test ZIPs for the 23 Steam base achievements outside the six established ZIP procedures. Show the planned changes, offer alternative methods when the records match, and export a minimal result report. DLC remains read-only.
+- Open the active snapshot automatically and select individual verified repairs in Analyze after checking the corresponding platform award. Show progress for the 11 Mask of Darkness achievements.
+- Allow isolated, unverified test ZIPs for the 23 Steam base achievements outside the six established ZIP procedures. Show the planned changes, offer alternative methods when the records match, and export a minimal result report.
 - Include the [portable browser app](offline/TLC-Recovery.html) in the repository. Players can use it offline. Site deployment now requires a separate manual action.
 
 ## v0.2.0

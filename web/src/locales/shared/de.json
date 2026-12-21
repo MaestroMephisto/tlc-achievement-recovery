@@ -16,9 +16,9 @@
     "analyzeButton": "Spielstand prüfen",
     "details": "Technische Details",
     "inGameHeading": "Was im Spiel zu tun ist",
-    "install": "Beende das Spiel. Entpacke die Test-ZIP separat. Verschiebe den aktuellen Spielstand an einen sicheren Ort und kopiere den vollständigen Testordner nach Saves. Halte die Testkopie aus der Cloud-Synchronisierung heraus.",
+    "install": "Beende das Spiel. Sichere das Original außerhalb der Spiel- und Cloud-Ordner. Entpacke die Test-ZIP separat. Verschiebe den aktuellen Slot aus Saves und kopiere den gesamten Testslot nach Saves. Synchronisiere ihn nicht mit der Cloud.",
     "loadTest": "Starte das Spiel und lade den Testspielstand.",
-    "restore": "Prüfe den Erfolg in Steam oder Ubisoft Connect. Beende das Spiel und stelle den ursprünglichen Spielstand wieder her, auch wenn der Erfolg noch gesperrt ist.",
+    "restore": "Prüfe Steam oder Ubisoft Connect und beende das Spiel. Verschiebe den Testslot immer aus Saves, bevor du den Originalordner zurückkopierst. Führe die Ordner nie zusammen. Prüfe, ob das Original lädt, bevor du die Cloud-Synchronisierung fortsetzt.",
     "analyzing": "Spielstand wird geprüft…",
     "analysisDone": "Prüfung abgeschlossen.",
     "preparing": "Test-ZIP wird vorbereitet…",
@@ -52,7 +52,7 @@
     "tree-of-life": "Sprich erneut mit einem Wak-Wak-Kopf. Beginne mit dem zuletzt gefundenen.",
     "cyras-last-hope": "Verlasse das letzte Lager der Kräuterkundigen im Hyrcanischen Wald und kehre zurück.",
     "spectre-of-the-seas": "Kehre vom Leuchtturm aus zum Geisterschiff zurück.",
-    "warrior-within": "Setze die noch ausstehenden Athra-Fähigkeiten ein."
+    "warrior-within": "Setze die noch ausstehenden Athra-Wogen ein."
   },
   "steps": {
     "air-dancer": "Schleudere einen schwachen Gegner in die Luft und besiege ihn mit einer Luftkombo. Wiederhole dies bei Bedarf mit einem weiteren Gegner.",

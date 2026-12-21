@@ -6,7 +6,7 @@
 
 ## Cómo surgió esta guía
 
-Ya había derrotado a la Mantícora y al Sargón alternativo. Al repasar los logros que me faltaban, vi que los de ambos jefes seguían bloqueados. Revisé el resto de los objetivos en Steam y Ubisoft Connect. Varios seguían bloqueados, algunos con el contador a cero.
+Ya había derrotado a la mantícora y al Sargon alternativo. Al repasar los logros que me faltaban, vi que los de ambos jefes seguían bloqueados. Revisé el resto de los objetivos en Steam y Ubisoft Connect. Varios seguían bloqueados, algunos con el contador a cero.
 
 Busqué en internet si le había pasado a alguien más. Encontré muchos [testimonios de otros jugadores](../docs/INVESTIGATING_OTHER_OBJECTIVES.md) y varias herramientas para analizar partidas guardadas. Yo quería volver a activar el evento que debía darme el logro en mi propia partida, sin empezar de cero. Ninguna de las herramientas que encontré me permitía hacerlo.
 
@@ -14,7 +14,7 @@ Solo entonces pedí ayuda a ChatGPT para entender qué había registrado el jueg
 
 Para otros objetivos tuve que repetir una acción o un combate. En total recuperé **seis logros y dos desafíos Core de Ubisoft Connect**. Tras las pruebas restauré mi partida original. Publiqué la herramienta y el código para que otros jugadores pudieran probarla con sus propias partidas.
 
-Jugué en un PC y un dispositivo portátil y transferí la partida mediante la nube del juego de Ubisoft. Desconozco si esas transferencias influyeron en el problema.
+Jugué en un PC y un PC de mano y transferí la partida mediante la nube del juego de Ubisoft. Desconozco si esas transferencias influyeron en el problema.
 
 Usa estos procedimientos solo si ya has cumplido los requisitos del objetivo. Probé en mi partida los ocho procedimientos de las tablas siguientes. Para otros casos, consulta los [pasos de diagnóstico en inglés](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
@@ -82,17 +82,18 @@ Abre [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievemen
 
 Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador.
 
-1. Abre el ZIP de una ranura. En **Analizar**, selecciona el juego base de Steam o los desafíos Core de Ubisoft Connect. Busca el objetivo y comprueba su estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
-2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
-3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
+1. Abre el ZIP de una ranura. En **Analizar**, abre **Mostrar objetivos** y elige **Juego base de Steam**, **Mask of Darkness (DLC de Steam)** o **Ubisoft Connect Core**. Comprueba el estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
+2. Para los procedimientos de las tablas, marca **Seleccionar para reparar** y pulsa **Revisar las reparaciones seleccionadas**. Si la casilla está desactivada, comprueba los requisitos de la ficha y desmarca las opciones incompatibles. Para una prueba experimental, elige un solo método en la ficha y pulsa **Reparar**.
+3. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, abre **Detalles técnicos** para revisar los cambios y elige **Descargar ZIP de prueba**.
+4. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
-Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para El alma del guerrero, prueba primero el poder de Athra que falta.
+Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para El alma del guerrero, prueba primero la Onda de Athra que falta.
 
 Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
 Tras analizar el ZIP, abre **DLC · Mask of Darkness** en la aplicación de escritorio o selecciona el DLC en el navegador. Siete de los once logros ofrecen pruebas experimentales si la secuencia correspondiente está completa. Los otros cuatro solo permiten investigar. No he verificado estas pruebas en el juego.
 
-Mi partida registra la derrota de Uvishka y el final de la misión. Si **Los muertos mueren dos veces** sigue bloqueado, puedes repetir el paso sin nombre tras el combate (n.º 12) o al final de la misión (n.º 16). No sé si alguno concede el logro. Revisa la vista previa, parte del ZIP original y restaura la partida tras cada prueba.
+En todas mis partidas ya había derrotado a Uvishka y terminado la misión. No tengo una partida anterior al combate para comparar. Si a ti **Los muertos mueren dos veces** te sigue apareciendo bloqueado, puedes repetir el paso sin nombre tras el combate (n.º 12) o al final de la misión (n.º 16). No sé si alguno concede el logro. Revisa la vista previa, parte del ZIP original y restaura la partida tras cada prueba.
 
 ### Con la aplicación de escritorio
 
@@ -102,8 +103,8 @@ La aplicación de escritorio usa el idioma del sistema si está disponible. Si U
 
 1. Elige el ZIP original de tu ranura en **ZIP original** y pulsa **Analizar partida**. Comprueba en la plataforma correspondiente si el objetivo sigue bloqueado.
 2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Métodos probados**.
-3. Para los otros 23 logros del juego base, abre **Pruebas experimentales**. Elige el logro en **Logro** y un solo método en **Método**. Pulsa **Vista previa** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
-4. Comprueba que **ZIP de prueba** tenga un nombre de archivo nuevo. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Crear ZIP de prueba** y sigue las instrucciones de **Informe**.
+3. Para los otros 23 logros del juego base, abre **Pruebas experimentales**. Para los del DLC, abre **DLC · Mask of Darkness**. En cualquiera de las dos pestañas, elige el logro en **Logro** y un solo método en **Método**. Pulsa **Vista previa** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
+4. Comprueba que **ZIP de prueba** tenga un nombre de archivo nuevo en una unidad local que admita enlaces físicos, como NTFS en Windows. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Crear ZIP de prueba** y sigue las instrucciones de **Informe**.
 
 Usa el navegador para comparar instantáneas o descargar el informe de resultados en formato JSON.
 
@@ -111,11 +112,11 @@ Usa el navegador para comparar instantáneas o descargar el informe de resultado
 
 `Ended` es un estado interno. Compáralo con la lista de logros y desafíos de tu plataforma. Para consultar el progreso general del juego, también puedes usar el [Save Game Completion Analyzer de GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/).
 
-### Cómo identificar el poder de Athra que falta
+### Cómo identificar la Onda de Athra que falta
 
-Para conseguir **El alma del guerrero** tienes que usar los diez poderes de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado ese poder. Lo equipé en un árbol Wak-Wak y lo usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
+Para conseguir **El alma del guerrero** tienes que usar las diez Ondas de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado esa Onda. La equipé en un árbol Wak-Wak y la usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
 
-Prueba los poderes que siguen pendientes en tu partida original. Si tienes dudas, usa los diez uno por uno.
+Prueba las Ondas que siguen pendientes en tu partida original. Si tienes dudas, usa las diez una por una.
 
 ## 3. Qué hacer en el juego
 
@@ -135,11 +136,11 @@ Carga la copia y espera a que el juego termine de cargar. La derrota de los jefe
 
 ### The Silver Claw (Ubisoft Core)
 
-Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con un poder de Athra y derrótalo. Tuve que hacer reaparecer al cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
+Viaja al punto de viaje rápido de **las Catacumbas, en las Profundidades**. Ve a la derecha y luego sube por el pasillo corto que lleva al cangrejo gigante. Rompe su pinza acorazada con una Onda de Athra y derrótalo. Tuve que hacer reaparecer al cangrejo y vencerlo otra vez. [Guía de la ubicación con imágenes](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
 ### Mixologist (Ubisoft Core)
 
-Usa esta reparación solo si ya has mejorado al máximo la **eficacia de las pociones**. La copia de prueba devuelve esa mejora al nivel cero, repone las existencias de la comerciante y devuelve 1.950 cristales del tiempo y una moneda de Jerjes.
+Usa esta reparación solo si ya has mejorado al máximo la **eficacia de las pociones**. La copia de prueba devuelve esa mejora al nivel cero, repone las existencias de la Maga y devuelve 1.950 cristales del tiempo y una moneda de Jerjes.
 
 Vuelve a comprar las tres mejoras a la Maga en el Refugio. Repetir solo la última compra no resolvió el desafío cuando se quedó en 2/3. Restaura el original después de la prueba.
 
@@ -156,10 +157,10 @@ Cuando hice reaparecer a los guerreros y los derroté de nuevo, solo obtuve insi
 ## 4. Carga la copia, comprueba el logro y restaura el original
 
 1. Con el juego cerrado, extrae el ZIP de prueba en una carpeta temporal.
-2. Mueve la carpeta de la ranura actual a un lugar seguro o cámbiale el nombre. Copia la carpeta completa de prueba `SaveSlotN` en `Saves`. Evita una carpeta anidada como `SaveSlot1/SaveSlot1`.
+2. Mueve la carpeta de la ranura actual a un lugar seguro fuera de `Saves` y de OneDrive. Copia la carpeta completa de prueba `SaveSlotN` en `Saves`. Evita una carpeta anidada como `SaveSlot1/SaveSlot1`.
 3. Inicia el juego con Steam y Ubisoft Connect conectados. Carga la ranura y realiza la acción que corresponda a la reparación.
 4. Comprueba el logro en la plataforma correspondiente. Los desafíos Core se consultan en Ubisoft Connect.
-5. Sal del juego por completo. Retira la ranura de prueba y restaura la copia original. Comprueba que se carga antes de volver a jugar o reanudar las transferencias por la nube.
+5. Sal del juego por completo. Mueve la carpeta de prueba fuera de `Saves` antes de volver a colocar la original. **No combines las carpetas.** Compara `lastSavedFolder.txt` con el de la copia de seguridad. Comprueba que se carga antes de volver a jugar o reanudar las transferencias por la nube.
 
 Restaura el original de inmediato si el juego no carga la copia de prueba o el logro sigue bloqueado.
 
@@ -180,7 +181,7 @@ El archivo `.AlkSave` activo del formato probado contiene una cabecera externa d
 
 Las estadísticas están en el bloque GameStats de GameManager. Los elementos de misión aparecen en `m_questElementsFlatList`. En las reparaciones con contador, el elemento 1 usa `m_currentCount`. El estado exterior de la misión `DataNotLoaded` suele conservarse.
 
-En los jefes se conserva la condición de derrota completada. Se reabre la secuencia principal y la acción siguiente queda pendiente con `DataNotLoaded`. Las posteriores quedan inactivas hasta que se ejecute esa acción. Para el cangrejo también hay que restaurar el estado de aparición. En Mixologist, las existencias de la comerciante deben coincidir con el estado del inventario y de las mejoras del jugador.
+En los jefes se conserva la condición de derrota completada. Se reabre la secuencia principal y la acción siguiente queda pendiente con `DataNotLoaded`. Las posteriores quedan inactivas hasta que se ejecute esa acción. Para el cangrejo también hay que restaurar el estado de aparición. En Mixologist, las existencias de la Maga deben coincidir con el estado del inventario y de las mejoras del jugador.
 
 Las dos versiones comprueban el JSON reconstruido y verifican que solo haya cambiado el contenido del archivo `.AlkSave` activo en el ZIP. La aplicación de escritorio también comprueba que el SHA-256 del archivo original siga intacto. Comprueba el logro y la ranura restaurada en el juego. [Código y pasos para investigar otros casos, en inglés](../docs/SAVE_INVESTIGATION.md#extend)
 

@@ -16,9 +16,9 @@
     "analyzeButton": "Analyser la sauvegarde",
     "details": "Détails techniques",
     "inGameHeading": "Que faire dans le jeu",
-    "install": "Fermez le jeu. Extrayez le ZIP de test séparément. Mettez l’emplacement actuel en sécurité et copiez le dossier de test complet dans Saves. Évitez de synchroniser la copie de test dans le cloud.",
+    "install": "Fermez le jeu. Gardez une copie intacte hors des dossiers du jeu et du cloud. Extrayez le ZIP de test à part. Déplacez le dossier actuel hors de Saves et copiez le dossier de test complet dans Saves. Évitez de le synchroniser avec le cloud.",
     "loadTest": "Lancez le jeu et chargez l’emplacement de test.",
-    "restore": "Vérifiez le succès dans Steam ou Ubisoft Connect. Fermez le jeu et restaurez l’emplacement d’origine, même si le succès est toujours verrouillé.",
+    "restore": "Vérifiez Steam ou Ubisoft Connect et fermez le jeu. Déplacez toujours le dossier de test hors de Saves avant de remettre le dossier d’origine. Ne fusionnez jamais les deux dossiers. Vérifiez que la sauvegarde d’origine se charge avant de reprendre la synchronisation.",
     "analyzing": "Analyse de la sauvegarde…",
     "analysisDone": "Analyse terminée.",
     "preparing": "Préparation du ZIP de test…",
@@ -32,13 +32,13 @@
     "achievementNames": "Noms des succès",
     "englishNames": "Anglais",
     "bothNames": "Les deux",
-    "namesHelp": "Si Ubisoft Connect affiche les succès en anglais, choisis Anglais ou Les deux. Les noms des défis Core restent en anglais.",
-    "dlcGeneral": "La défaite d’Uvishka est enregistrée. L’étape du succès reste inconnue. Utilise des copies séparées uniquement si le succès reste bloqué.",
-    "dlcRisk": "Étape du DLC non vérifiée. Vérifie le succès sur la plateforme avant de tester une copie séparée.",
-    "dlcObserve": "Aucune action isolée identifiée. Compare les sauvegardes avant et après l’événement dans le navigateur.",
-    "dlcNoTest": "Aucune séquence complète compatible ici. Vérifie la quête ou essaie une autre sauvegarde.",
+    "namesHelp": "Si Ubisoft Connect affiche les succès en anglais, choisissez Anglais ou Les deux. Les noms des défis Core restent en anglais.",
+    "dlcGeneral": "La défaite d’Uvishka est enregistrée. L’étape du succès reste inconnue. Utilisez des copies séparées uniquement si le succès reste bloqué.",
+    "dlcRisk": "Étape du DLC non vérifiée. Vérifiez le succès sur la plateforme avant de tester une copie séparée.",
+    "dlcObserve": "Aucune action isolée identifiée. Comparez les sauvegardes avant et après l’événement dans le navigateur.",
+    "dlcNoTest": "Aucune séquence complète compatible ici. Vérifiez la quête ou essayez une autre sauvegarde.",
     "dlcCount": "Mask of Darkness · {total} succès · {n} essais disponibles",
-    "catalogDlcHelp": "Les essais du DLC sont expérimentaux. Indique les succès déjà mérités mais encore verrouillés pour voir les options. Vérifie le déblocage sur la plateforme."
+    "catalogDlcHelp": "Les essais du DLC sont expérimentaux. Indiquez les succès déjà mérités mais encore verrouillés pour voir les options. Vérifiez le déblocage sur la plateforme."
   },
   "trialActions": {
     "deadly-trap": "Tuez un ennemi en le projetant sur des piques.",
@@ -52,7 +52,7 @@
     "tree-of-life": "Reparlez à une tête Wak-Wak en commençant par la dernière trouvée.",
     "cyras-last-hope": "Quittez puis rejoignez le dernier camp de l’herboriste dans la forêt hyrcanienne.",
     "spectre-of-the-seas": "Rejoignez le navire fantôme depuis le phare.",
-    "warrior-within": "Utilisez les pouvoirs d’Athra encore en attente."
+    "warrior-within": "Utilisez les éruptions d’Athra encore en attente."
   },
   "steps": {
     "air-dancer": "Projetez un ennemi faible en l’air et achevez-le avec un combo aérien. Si le succès reste verrouillé, recommencez avec un autre ennemi.",

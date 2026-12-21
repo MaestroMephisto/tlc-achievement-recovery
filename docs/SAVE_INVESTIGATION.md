@@ -113,7 +113,7 @@ The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death M
 
 The table shows `m_currentState`. For steps it rewrites here, [`setState`](../web/src/recovery.ts) also sets `m_waitForCondition` to `false`, `m_logInfoState` to `NotStarted` and `m_currentCount` to zero. The death condition stays intact. If the follow-up is already unavailable, both apps omit the redundant second variant.
 
-In the browser, mark the achievement **Still locked** in **Analyze**. On desktop, click **Inspect save** and choose **Time Served** under **Experimental**. Try `replay` first. Only if the award stays locked, start again with the **original ZIP** and try `sequence` if offered. Report whether the copy loaded, whether the Jailer stayed defeated and which platform registered the achievement. Restoring your save does not reset a platform award, so once it unlocks you can’t test the other variant independently on that account.
+In the browser, mark the achievement **Still locked** in **Analyze**. On desktop, click **Inspect save** and choose **Time Served** under **Experimental**. Try `replay` first. Only if the award stays locked, start again with the **original ZIP** and try `sequence` if offered. Report whether the copy loaded, whether the Jailer stayed defeated and which platform registered the achievement. Once the platform records the award, restoring a save should leave it unlocked. You can no longer test the other variant independently on that account.
 
 <a name="extend"></a>
 ## Adding a diagnostic
@@ -125,7 +125,7 @@ Start with a read-only observation and treat a repair as a separate step.
 3. **Reject guesses.** A similar name is insufficient. `Jailer Escape Management` is a different event from Time Served's death manager, and `MindBling` belongs to DLC. Require exactly one match and report unknown otherwise.
 4. **Describe the evidence.** An observation profile identifies the local records. The evidence entries hold provenance, trial IDs and outcomes. Add them to the shared catalog and document which fields to preserve. [Catalog contract](DIAGNOSTIC_CATALOG.md) · [Catalog JSON](../web/src/objectives.json)
 5. **Test with synthetic data.** Include a positive case, a negative or control case, and missing or duplicate records.
-6. **Test edits on a copy.** Experimental trials are available in the browser and on the desktop app’s **Experimental** tab. Verify that Python and TypeScript propose the same changes for each method on the same input.
+6. **Test edits on a copy.** Experimental trials are available in the browser and on the desktop app’s **Experimental** and **DLC · Mask of Darkness** tabs. Verify that Python and TypeScript propose the same changes for each method on the same input.
 7. **Verify outcomes separately.** Record file checks, game behavior and each platform's status.
 
 The [reporting guide](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) explains which details to send. For example, for **Deadly Trap** a useful comparison would follow one spike kill. Check the change to `m_currentCount` on step 1 and `m_value` on candidate statistic `-108326301`. Steps 2 and 4 share the same name in the expected layout, so include their IDs and states. If a record is missing, say so. Keep the underlying ZIP and full comparison private.
@@ -145,7 +145,7 @@ The [reporting guide](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) explains
 | [`recovery.ts`](../web/src/recovery.ts) | Browser repair rules |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Connects the browser operations |
 | [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Desktop controls and in-game instructions |
-| [`tlc_trials.py`](../tlc_trials.py) | Desktop experimental methods for the 23 base achievements |
+| [`tlc_trials.py`](../tlc_trials.py) | Desktop experimental methods for 23 base achievements and 7 DLC achievements |
 | [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Python reference engine shared by the desktop and command line |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Local validation and coverage report |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Python and TypeScript parity plus archive checks |

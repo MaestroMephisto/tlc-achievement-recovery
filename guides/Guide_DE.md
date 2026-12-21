@@ -14,7 +14,7 @@ Erst dann bat ich ChatGPT, mir bei der Untersuchung meines Spielstands zu helfen
 
 Für andere Ziele musste ich eine Aktion oder einen Kampf wiederholen. Insgesamt konnte ich **sechs Erfolge und zwei Core-Herausforderungen von Ubisoft Connect** nachholen. Nach den Tests stellte ich den ursprünglichen Spielstand wieder her. Ich habe das Programm und den Quellcode veröffentlicht, damit andere es mit ihrem eigenen Spielstand ausprobieren können.
 
-Ich spielte auf einem PC und einem Handheld und übertrug meinen Spielstand über Ubisofts spielinterne Cloud. Ob das eine Rolle gespielt hat, weiß ich nicht.
+Ich spielte auf einem PC und einem Handheld-PC und übertrug meinen Spielstand über Ubisofts spielinterne Cloud. Ob das eine Rolle gespielt hat, weiß ich nicht.
 
 Nutze diese Verfahren nur für Ziele, deren Voraussetzungen du bereits erfüllt hast. Die acht Verfahren in den Tabellen habe ich selbst im Spiel getestet. Für weitere Fälle gibt es [Tipps zur Fehlersuche auf Englisch](../docs/INVESTIGATING_OTHER_OBJECTIVES.md).
 
@@ -25,7 +25,7 @@ Nutze diese Verfahren nur für Ziele, deren Voraussetzungen du bereits erfüllt 
 | Schocksoldat | Den Zähler bei 19 reaktivieren und einen Gegner mit einem Gelegenheitsangriff besiegen. |
 | Der Menschenfresser | Die Aktionen nach dem Sieg über den Mantikor erneut auslösen. |
 | Paralleluniversum | Die Aktionen nach dem Sieg über den alternativen Sargon erneut auslösen. |
-| Ein ehrenvolles Ende | Die abgeschlossene Quest vorübergehend bis zum ersten verschollenen Krieger zurücksetzen und einen Krieger erneut besiegen. |
+| Ein ehrenvolles Ende | Die abgeschlossene Quest vorübergehend bis zum ersten Verlorenen Krieger zurücksetzen und einen Krieger erneut besiegen. |
 
 | Core-Herausforderung von Ubisoft Connect | Im Spiel erprobtes Vorgehen |
 |---|---|
@@ -82,17 +82,18 @@ Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des 
 
 Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Recovery.html) auf GitHub, klicke auf **Download raw file** (↓) und öffne die heruntergeladene Datei im Browser.
 
-1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle unter **Prüfen** das Steam-Hauptspiel oder die Core-Herausforderungen von Ubisoft Connect. Suche dein Ziel und überprüfe den Status auf der jeweiligen Plattform. Wähle **Noch gesperrt**, falls du die Anforderungen bereits erfüllt hast und die Auszeichnung fehlt.
-2. Wähle eine erprobte Reparatur oder einen einzelnen experimentellen Versuch. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen und wähle **Test-ZIP herunterladen**.
-3. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
+1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle in **Prüfen** unter **Ziele anzeigen** die Kategorie **Steam-Hauptspiel**, **Mask of Darkness (Steam-DLC)** oder **Ubisoft Connect Core**. Prüfe den Status auf der jeweiligen Plattform. Wähle **Noch gesperrt**, falls du die Anforderungen erfüllt hast und die Auszeichnung fehlt.
+2. Für ein Verfahren aus den Tabellen aktiviere **Für Reparatur auswählen** und klicke auf **Ausgewählte Reparaturen prüfen**. Ist das Kästchen ausgegraut, prüfe die Voraussetzungen auf der Karte und entferne unvereinbare Auswahlen. Für einen Versuch wähle eine einzelne experimentelle Methode auf der Karte und klicke auf **Reparieren**.
+3. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen unter **Technische Details** und wähle **Test-ZIP herunterladen**.
+4. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
 
-Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
+Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Woge aus.
 
 Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
 Öffne nach der Prüfung der ZIP auf dem Desktop **DLC · Mask of Darkness** oder wähle im Browser den DLC aus. Für sieben der elf Erfolge sind bei abgeschlossener Sequenz experimentelle Tests möglich. Die übrigen vier dienen nur der Untersuchung. Ich habe noch keinen dieser Tests im Spiel bestätigt.
 
-Mein Spielstand enthält den Sieg über Uvishka und die abgeschlossene Quest. Ist **Die Toten sterben zweimal** trotzdem gesperrt, kannst du den unbenannten Schritt nach dem Kampf (Nr. 12) oder am Questende (Nr. 16) erneut auslösen. Ob einer davon den Erfolg vergibt, ist unklar. Prüfe die Vorschau, beginne jeden Test mit der Original-ZIP und stelle danach die Sicherung wieder her.
+In allen meinen Spielständen war Uvishka bereits besiegt und die Quest abgeschlossen. Mir fehlt ein Spielstand von vor dem Kampf zum Vergleich. Ist **Die Toten sterben zweimal** bei dir noch gesperrt, kannst du den unbenannten Schritt nach dem Kampf (Nr. 12) oder am Questende (Nr. 16) erneut auslösen. Ob einer davon den Erfolg vergibt, ist unklar. Prüfe die Vorschau, beginne jeden Test mit der Original-ZIP und stelle danach die Sicherung wieder her.
 
 ### Mit der Desktop-Anwendung
 
@@ -102,8 +103,8 @@ Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wenn 
 
 1. Wähle unter **Original-ZIP** das Originalarchiv deines Spielstands und klicke auf **Spielstand prüfen**. Prüfe auf der jeweiligen Plattform, ob die Auszeichnung noch gesperrt ist.
 2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Erprobte Verfahren** aus.
-3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimente**. Wähle unter **Erfolg** den Erfolg und unter **Methode** eine einzelne Methode. Klicke auf **Vorschau** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
-4. Prüfe, ob unter **Test-ZIP** ein neuer Dateiname steht. Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Test-ZIP erstellen** und befolge die Anweisungen unter **Bericht**.
+3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimente**. Für DLC-Erfolge öffnest du **DLC · Mask of Darkness**. Wähle im jeweiligen Tab unter **Erfolg** den Erfolg und unter **Methode** eine einzelne Methode. Klicke auf **Vorschau** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
+4. Prüfe, ob unter **Test-ZIP** ein neuer Dateiname auf einem lokalen Laufwerk mit Unterstützung für Hardlinks steht (z. B. NTFS unter Windows). Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Test-ZIP erstellen** und befolge die Anweisungen unter **Bericht**.
 
 Im Browser kannst du außerdem Spielstände vergleichen und das Testergebnis als JSON-Datei herunterladen.
 
@@ -111,11 +112,11 @@ Im Browser kannst du außerdem Spielstände vergleichen und das Testergebnis als
 
 `Ended` ist ein interner Status. Vergleiche ihn mit der tatsächlichen Liste deiner Erfolge und Herausforderungen. Zur allgemeinen Fortschrittsanzeige kannst du auch den [Save Game Completion Analyzer von GMP / PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) verwenden.
 
-### Die fehlende Athra-Fähigkeit erkennen
+### Die fehlende Athra-Woge erkennen
 
-Für **Warrior Within** musst du alle zehn Athra-Fähigkeiten des Hauptspiels einsetzen. In meinem Spielstand war nur `Focus Anti Air` offen. Das entspricht **Shahbaz’ Spirit**. Vermutlich hatte ich diese Fähigkeit noch nie eingesetzt. Ich habe sie an einem Wak-Wak-Baum ausgerüstet und im Spiel eingesetzt. Dadurch wurde der Erfolg im unveränderten Originalspielstand freigeschaltet.
+Für **Warrior Within** musst du alle zehn Athra-Wogen des Hauptspiels einsetzen. In meinem Spielstand war nur `Focus Anti Air` offen. Das entspricht **Shahbaz’ Spirit**. Vermutlich hatte ich diese Woge noch nie eingesetzt. Ich habe sie an einem Wak-Wak-Baum ausgerüstet und im Spiel eingesetzt. Dadurch wurde der Erfolg im unveränderten Originalspielstand freigeschaltet.
 
-Probiere im ursprünglichen Spielstand zuerst die noch offenen Fähigkeiten aus. Wenn du unsicher bist, setze alle zehn der Reihe nach ein.
+Probiere im ursprünglichen Spielstand zuerst die noch offenen Athra-Wogen aus. Wenn du unsicher bist, setze alle zehn der Reihe nach ein.
 
 ## 3. Was du im Spiel tun musst
 
@@ -135,17 +136,17 @@ Lade die Testkopie und warte, bis das Spiel fertig geladen hat. Die bereits gesp
 
 ### The Silver Claw (Ubisoft Core)
 
-Reise zum Schnellreisepunkt **Katakomben in den Tiefen**. Gehe nach rechts und anschließend nach oben in den kurzen Gang zur Riesenkrabbe. Brich ihren gepanzerten Greifer mit einer Athra-Fähigkeit und besiege sie. Ich musste die Krabbe wieder erscheinen lassen und den Kampf erneut gewinnen. [Wegbeschreibung mit Bildern](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
+Reise zum Schnellreisepunkt **Katakomben in den Tiefen**. Gehe nach rechts und anschließend nach oben in den kurzen Gang zur Riesenkrabbe. Brich ihre gepanzerte Schere mit einer Athra-Woge und besiege sie. Ich musste die Krabbe wieder erscheinen lassen und den Kampf erneut gewinnen. [Wegbeschreibung mit Bildern](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
 ### Mixologist (Ubisoft Core)
 
-Verwende diese Reparatur nur, wenn die **Trankwirkung** bereits vollständig verbessert wurde. Die Testkopie setzt die Wirkung auf Stufe null zurück, füllt den Vorrat der Händlerin wieder auf und erstattet genau 1.950 Zeitkristalle sowie eine Xerxes-Münze.
+Verwende diese Reparatur nur, wenn die **Trankwirkung** bereits vollständig verbessert wurde. Die Testkopie setzt die Wirkung auf Stufe null zurück, füllt den Vorrat der Magierin wieder auf und erstattet genau 1.950 Zeitkristalle sowie eine Xerxes-Münze.
 
 Kaufe die drei Verbesserungen bei der Magierin im Zufluchtsort erneut. Als ich nur die letzte Stufe erneut kaufte, blieb mein Fortschritt bei 2/3. Stelle danach das Original wieder her.
 
 ### Ein ehrenvolles Ende
 
-Teste diese Reparatur einzeln und nur dann, wenn du alle acht verschollenen Krieger und ihren General bereits besiegt hast und der Spielstand ihre Abzeichen enthält. Die Testkopie setzt die Quest vorübergehend zurück und entfernt diese neun Abzeichen. Spiele die Geschichte auf dieser Kopie nicht weiter.
+Teste diese Reparatur einzeln und nur dann, wenn du alle acht Verlorenen Krieger und ihren General bereits besiegt hast und der Spielstand ihre Abzeichen enthält. Die Testkopie setzt die Quest vorübergehend zurück und entfernt diese neun Abzeichen. Spiele die Geschichte auf dieser Kopie nicht weiter.
 
 1. Lade die Kopie und prüfe, ob der Erfolg ausgelöst wird.
 2. Wenn nicht, besiege **einen** der wiederhergestellten Krieger in den Tiefen oder im Turm des Schweigens. Ich habe den Erfolg beim Krieger im Turm freigeschaltet.
@@ -156,10 +157,10 @@ Das bloße Wiederherstellen der Krieger brachte bei meinem Versuch doppelte Abze
 ## 4. Testspielstand laden, Ergebnis prüfen und Original wiederherstellen
 
 1. Beende das Spiel und entpacke das erzeugte ZIP in einen temporären Ordner.
-2. Verschiebe oder benenne deinen aktuellen Slot um und bewahre ihn sicher auf. Kopiere den vollständigen Testordner `SaveSlotN` in `Saves`. Vermeide eine Verschachtelung wie `SaveSlot1/SaveSlot1`.
+2. Verschiebe den aktuellen Slot aus `Saves` an einen sicheren Ort außerhalb von OneDrive. Kopiere den vollständigen Testordner `SaveSlotN` in `Saves`. Vermeide eine Verschachtelung wie `SaveSlot1/SaveSlot1`.
 3. Starte das Spiel mit angemeldetem Steam und Ubisoft Connect. Lade den Slot und führe die zur Reparatur passende Aktion aus.
 4. Überprüfe den tatsächlichen Erfolg bzw. die Core-Herausforderung auf der jeweiligen Plattform. Core-Herausforderungen findest du bei Ubisoft Connect.
-5. Beende das Spiel vollständig. Entferne den Testslot und stelle den gesicherten Originalslot wieder her. Prüfe, ob dieser geladen werden kann, bevor du regulär weiterspielst oder Cloud-Übertragungen fortsetzt.
+5. Beende das Spiel vollständig. Verschiebe den Testslot aus `Saves`, bevor du den Originalordner zurückkopierst. **Führe die Ordner nie zusammen.** Vergleiche `lastSavedFolder.txt` mit der Sicherung. Prüfe, ob dieser geladen werden kann, bevor du regulär weiterspielst oder Cloud-Übertragungen fortsetzt.
 
 Stelle das Original sofort wieder her, wenn das Spiel den Testslot nicht lädt oder die Auszeichnung ausbleibt.
 

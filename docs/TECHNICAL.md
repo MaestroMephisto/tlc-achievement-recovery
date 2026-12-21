@@ -11,7 +11,7 @@ The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and
 | Windows | `py -3 tlc_recovery_gui.py` | `py -3 -m tkinter` |
 | macOS or Linux | `python3 tlc_recovery_gui.py` | `python3 -m tkinter` |
 
-Use **Source ZIP** to select the original slot ZIP and click **Inspect save**. The **Repairs to replay** tab covers six base achievements and two Ubisoft Connect Core challenges. To try one of the other 23 base achievements, open **Experimental**, select **Achievement** and **Method**, then click **Preview**. Confirm that you met the requirements, the award is still locked, you have a backup and you accept the risk. Set **Test ZIP** to a new path and click **Create test ZIP**. Each experiment runs on its own.
+Use **Source ZIP** to select the original slot ZIP and click **Inspect save**. The **Repairs to replay** tab covers six base achievements and two Ubisoft Connect Core challenges. To try one of the other 23 base achievements, open **Experimental**. For DLC achievements, open **DLC · Mask of Darkness**. Seven of the eleven have experimental methods for compatible saves. In either tab, select **Achievement** and **Method**, then click **Preview**. Confirm that you met the requirements, the award is still locked, you have a backup and you accept the risk. Set **Test ZIP** to a new path on a local drive that supports hard links (such as NTFS) and click **Create test ZIP**. Each experiment runs on its own.
 
 Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation and also offers snapshot comparison and JSON result reports.
 

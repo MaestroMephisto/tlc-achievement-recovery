@@ -21,7 +21,7 @@
   "missing": "Entpacke das gesamte Projekt und prüfe den Spielstand erneut.",
   "unavailable": "Kein passender Test für diesen Erfolg im aktiven Spielstand. Versuche eine andere Sicherung.",
   "warning": "Im Spiel noch nicht bestätigt. Teste jeweils eine Methode mit der Original-ZIP.",
-  "athra": "Nutze zuerst alle zehn Athra-Kräfte im Original. Teste Änderungen nur, wenn der Erfolg gesperrt bleibt.",
+  "athra": "Nutze zuerst alle zehn Athra-Wogen im Original. Teste Änderungen nur, wenn der Erfolg gesperrt bleibt.",
   "stat": "Die globale Statistik könnte etwas anderes zählen. Prüfe die Vorschau.",
   "replay": "Nur die Vergabe oder die Statistikaktion wiederholen",
   "sequence": "Vergabe und nachfolgende Aktionen wiederholen",

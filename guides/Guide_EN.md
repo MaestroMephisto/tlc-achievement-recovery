@@ -86,9 +86,10 @@ Open [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievemen
 
 To work offline, open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser.
 
-1. Open a single-slot ZIP. In **Analyze**, select the Steam base game or Ubisoft Connect Core and find your objective. Check its status on the corresponding platform and choose **Still locked** if you met the requirements but the award is missing.
-2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
-3. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
+1. Open a single-slot ZIP. In **Analyze**, use **Show objectives** to choose **Steam base game**, **Mask of Darkness (Steam DLC)** or **Ubisoft Connect Core**. Check the award on its platform. Choose **Still locked** on the card only if you met the requirements and the award is missing.
+2. For a procedure in the tables, tick **Select for repair** and click **Review selected repairs**. If the box is disabled, check the card’s requirements and clear conflicting selections. For an experimental test, choose one method on the card and click **Repair**.
+3. In **Repair**, confirm the backup and any risks shown. Click **Preview repair**, open **Technical details** to review the changes and click **Download test ZIP**.
+4. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
 Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental. For Warrior Within, try using the missing surge first.
 
@@ -96,7 +97,7 @@ For **Time Served**, replay just the award step first. If it fails, try the vari
 
 For all 11 *Mask of Darkness* achievements, open **DLC · Mask of Darkness** on desktop after inspecting the ZIP, or choose the DLC in **Analyze** in the browser. Seven achievements have experimental tests when the required completed sequence is present. The other four are for investigation only. I haven’t verified any DLC recovery in the game.
 
-My save records Uvishka’s defeat and the end of **A Snake in the Grass**. If **The Dead Die Twice** is still locked after that fight, the tool can retry one unnamed step after the fight (#12) or one at quest end (#16). I don’t know whether either step grants the award. Preview one method at a time, always start from your original ZIP and restore your slot after each test.
+All my saves already record Uvishka’s defeat and the end of **A Snake in the Grass**. I have no earlier save to compare, so I can’t tell which step, if either, grants the award. If **The Dead Die Twice** is still locked for you, try the unnamed step after the fight (#12) or the one at quest end (#16). Preview one method at a time, start from your original ZIP and restore your slot after each test.
 
 ### Using the desktop app
 
@@ -106,8 +107,8 @@ The desktop app starts in your system language if supported. In a non-English in
 
 1. Choose your original slot archive under **Source ZIP** and click **Inspect save**. Check the award on its platform.
 2. For the six achievements and two Core challenges in the tables, select the objective under **Repairs to replay**.
-3. For the other 23 base achievements, open **Experimental** instead. Choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
-4. Check that **Test ZIP** points to a new file. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
+3. For the other 23 base achievements, open **Experimental**. For DLC achievements, open **DLC · Mask of Darkness**. In either tab, choose an **Achievement** and one **Method**. Click **Preview** and check the changes. Available methods depend on the records in your slot.
+4. Check that **Test ZIP** points to a new file on a local drive that supports hard links, such as NTFS on Windows. Confirm you met the requirements, the award is still locked and you have an untouched backup. For an experiment, also acknowledge the risk and agree to restore your backup. Click **Create test ZIP** and follow the instructions in **Report**.
 
 Use the browser to compare snapshots or download the JSON result report.
 
@@ -171,10 +172,10 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 ## 4. Install the test, verify, then restore
 
 1. With the game fully closed, extract the generated ZIP to a temporary directory.
-2. Rename or move your current local slot folder somewhere safe. Copy the complete test `SaveSlotN` folder into the correct `Saves` directory. Do not create a nested `SaveSlot1/SaveSlot1` folder.
+2. Move your current slot folder out of `Saves` to a safe place outside OneDrive. Copy the complete test `SaveSlotN` folder into the correct `Saves` directory. Do not create a nested `SaveSlot1/SaveSlot1` folder.
 3. Start the game with Steam and Ubisoft Connect signed in. Load the slot, and perform the action specified for that repair.
 4. Check the actual platform achievement or Core challenge. For a Steam achievement, verify it in both Steam and Ubisoft Connect if you use both. Core challenges are Ubisoft-specific.
-5. Exit the game completely. Remove the test slot and restore the original backed-up slot folder. Only after verifying the original loads correctly should you resume ordinary play and cloud transfers.
+5. Exit the game completely. Move the test slot out of `Saves` before putting the original folder back. **Never merge the two folders.** Check that `lastSavedFolder.txt` matches your backup and that the original slot loads before resuming normal play or cloud transfers.
 
 If the title does not load or the objective remains locked, restore your original immediately. Save edits are version-dependent, and there is no guarantee every account or progression state will behave as mine did.
 

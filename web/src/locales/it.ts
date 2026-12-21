@@ -83,7 +83,7 @@ export default {
         repairHelp: "Il recupero sperimentale usa l’istantanea attiva. Seleziona solo gli obiettivi già raggiunti che devi ancora recuperare.",
         available: "Riparazioni disponibili",
         advanced: "Riparazione avanzata",
-        advancedHelp: "Questa prova separata riporta indietro la missione dei Guerrieri perduti e rimuove le nove insegne registrate dalla copia di prova. Usala solo per verificare l’achievement, poi ripristina il backup.",
+        advancedHelp: "Questa prova separata riporta indietro la missione «I guerrieri smarriti» e rimuove le nove insegne registrate dalla copia di prova. Usala solo per verificare l’achievement, poi ripristina il backup.",
         clearOther: "Deseleziona le altre riparazioni per scegliere questa.",
         confirmAdvanced: "Ho capito che il ripristino della missione e la rimozione delle insegne valgono solo per questa prova temporanea.",
         confirmEarned: "Ho già raggiunto gli obiettivi selezionati e ho una copia intatta della cartella Saves.",

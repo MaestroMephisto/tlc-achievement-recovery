@@ -113,7 +113,7 @@ Il [catalogo](../web/src/objectives.json) associa `time-served` a `!Jailer Death
 
 La tabella mostra il campo `m_currentState`. Per i passaggi che modifica in queste due prove, [`setState`](../web/src/recovery.ts) imposta anche `m_waitForCondition` a `false`, `m_logInfoState` a `NotStarted` e `m_currentCount` a zero. La condizione di morte resta intatta. Se l’azione successiva è già `Unavailable`, il programma omette la seconda variante perché produrrebbe la stessa modifica.
 
-Nel browser seleziona **Ancora bloccato** in **Analizza**. Sul desktop scegli **Time Served** nella scheda **Experimental** dopo aver premuto **Inspect save**. Prova prima `replay`. Solo se l’achievement rimane bloccato, riparti dallo **ZIP originale** e prova `sequence` se disponibile. Segnala se lo slot si carica, se il Carceriere resta sconfitto e quale piattaforma assegna il premio. Ripristinare il salvataggio non azzera un achievement già registrato sulla piattaforma. Dopo lo sblocco non puoi più verificare l’altra variante in modo indipendente su quell’account.
+Nel browser seleziona **Ancora bloccato** in **Analizza**. Sul desktop scegli **Ora d'aria** (Time Served) nella scheda **Prove sperimentali** (Experimental) dopo aver premuto **Analizza salvataggio** (Inspect save). Prova prima `replay`. Solo se l’achievement rimane bloccato, riparti dallo **ZIP originale** e prova `sequence` se disponibile. Segnala se lo slot si carica, se il Carceriere resta sconfitto e quale piattaforma assegna il premio. Ripristinare il salvataggio non dovrebbe azzerare un achievement già registrato sulla piattaforma. Dopo lo sblocco non puoi più verificare l’altra variante in modo indipendente su quell’account.
 
 <a name="extend"></a>
 ## Aggiungere una diagnosi
@@ -125,7 +125,7 @@ Parti da un’osservazione in sola lettura. Valuta un’eventuale riparazione co
 3. **Scarta le congetture.** Un nome simile è insufficiente. `Jailer Escape Management` descrive un evento diverso dal gestore della morte di Time Served, e `MindBling` appartiene al DLC. Richiedi una sola corrispondenza, altrimenti segnala l'esito come sconosciuto.
 4. **Descrivi le prove.** Il profilo di osservazione individua i record locali. Le evidenze contengono provenienza, ID della prova ed esiti. Aggiungili al catalogo condiviso e annota quali campi preservare. [Contratto del catalogo](DIAGNOSTIC_CATALOG.md) · [Catalogo JSON](../web/src/objectives.json)
 5. **Collauda con dati sintetici.** Includi un caso positivo, un caso negativo o di controllo e record mancanti o duplicati.
-6. **Verifica la modifica su una copia.** Le prove sperimentali sono disponibili nel browser e nella scheda **Experimental** dell’app desktop. Per ogni metodo verifica che Python e TypeScript propongano le stesse modifiche a parità di dati.
+6. **Verifica la modifica su una copia.** Le prove sperimentali sono disponibili nel browser e nelle schede **Prove sperimentali** (Experimental) e **DLC · Mask of Darkness** dell’app desktop. Per ogni metodo verifica che Python e TypeScript propongano le stesse modifiche a parità di dati.
 7. **Verifica separatamente gli esiti.** Registra i controlli sul file, il comportamento del gioco e lo stato su ogni piattaforma.
 
 La [guida alle segnalazioni](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) spiega quali dati condividere. Per **Deadly Trap**, per esempio, sarebbe utile confrontare lo slot subito prima e dopo una sola uccisione sugli spuntoni. Controlla se cambiano `m_currentCount` nel passaggio 1 e `m_value` nella possibile statistica `-108326301`. I passaggi 2 e 4 hanno lo stesso nome nella struttura prevista, quindi riporta anche i loro ID e stati. Se un dato manca, segnalalo. Tieni privati lo ZIP e il confronto completo.
@@ -145,7 +145,7 @@ La [guida alle segnalazioni](INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) s
 | [`recovery.ts`](../web/src/recovery.ts) | Regole di riparazione nel browser |
 | [`worker-api.ts`](../web/src/worker-api.ts) | Collega le operazioni del browser |
 | [`tlc_recovery_gui.py`](../tlc_recovery_gui.py) | Interfaccia desktop e istruzioni per la prova in gioco |
-| [`tlc_trials.py`](../tlc_trials.py) | Metodi sperimentali per i 23 achievement base nell’app desktop |
+| [`tlc_trials.py`](../tlc_trials.py) | Metodi sperimentali per 23 achievement del gioco base e 7 del DLC nell’app desktop |
 | [`tlc_achievement_recovery.py`](../tlc_achievement_recovery.py) | Motore Python condiviso dall’interfaccia desktop e dalla riga di comando |
 | [`tlc_objective_catalog.py`](../tlc_objective_catalog.py) | Validazione locale e report di copertura |
 | [`tests/web_regression.py`](../tests/web_regression.py) | Parità Python e TypeScript e controlli sugli archivi |

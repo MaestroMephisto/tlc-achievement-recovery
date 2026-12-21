@@ -295,6 +295,8 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertIn("aerial combo", report)
         self.assertIn("yellow-flashing attack", report)
         self.assertIn("restore the original backed-up slot", report)
+        self.assertIn("move the test slot out of Saves first", report)
+        self.assertIn("Never merge the two folders", report)
         self.assertNotIn("Visit the Mage", report)
         self.assertEqual(Save(destination).elements("!AirDancer_KillNMEInTheAir")[1]["m_currentCount"], 29)
         self.assertEqual(self.source.read_bytes(), original)

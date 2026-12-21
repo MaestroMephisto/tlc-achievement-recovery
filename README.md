@@ -31,7 +31,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 | Interface | What you can do | What you need |
 |---|---|---|
 | [Desktop GUI in the project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) | Inspect the active save, use the eight established procedures or preview and try an experimental method. | Python 3.11–3.14 with Tkinter |
-| [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
+| [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game and seven Mask of Darkness achievements. | A current browser |
 
 Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
 
@@ -40,10 +40,10 @@ Both interfaces work locally. The game and the platform clients handle the award
 [Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) or launch `offline/TLC-Recovery.html` in a current browser. The app works in English, Italian, French, German and Spanish. You can give another player just the HTML file.
 
 1. Quit the game, [find your save](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), back up your entire `Saves` folder and ZIP one complete slot.
-2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Use the group filter to browse Steam base, DLC and Ubisoft Core.
-3. Check each award on its platform and mark it **Still locked** in Analyze. Select an established repair or choose one experimental method. If an event remains open, try completing it normally first. Missing or ambiguous records can prevent an edit.
+2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Choose the base game, DLC or Ubisoft Connect Core under **Show objectives**.
+3. Check each award on its platform and mark it **Still locked** in Analyze. For an established procedure, tick **Select for repair** and click **Review selected repairs**. For an experiment, choose a single method on the card and click **Repair**. If an event remains open, try completing it normally first. Missing or ambiguous records can prevent an edit.
 4. Review the selected objectives in **Repair**. The app shows the next in-game action for each repair.
-5. Preview the changes, download a separate test ZIP, then follow the on-screen steps to load the test slot, verify the award and restore the original. The [full guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) has more details.
+5. Click **Preview repair**, check **Technical details** and download a separate test ZIP. After checking the award, close the game and move the test slot out of `Saves` before restoring the original. Never merge the folders. The [full guide](guides/Guide_EN.md#4-install-the-test-verify-then-restore) has more details.
 6. If needed, choose another method from the **original ZIP**. An experiment may repeat other quest events or fail to load. After a trial you can download a small JSON result and [report what happened](docs/INVESTIGATING_OTHER_OBJECTIVES.md). Keep your saves private.
 
 ## Graphical interface
@@ -56,9 +56,9 @@ The desktop app starts in your system language if supported. In a non-English in
 
 1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
 2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.
-3. Use **Repairs to replay** for the six base achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**, select an **Achievement** and a **Method**, then click **Preview**. Read the changes under **Report**. A slot can offer different methods or none at all.
+3. Use **Repairs to replay** for the six base achievements and two Core challenges I recovered. For the other 23 base achievements, open **Experimental**. For the DLC, open **DLC · Mask of Darkness**. In either experimental tab, select an **Achievement** and a **Method**, then click **Preview**. Read the changes under **Report**. A slot can offer different methods or none at all.
 4. Choose a new filename under **Test ZIP** on a local drive that supports hard links. Confirm the requirements and backup. For an experimental method, also acknowledge the risks. Click **Create test ZIP**.
-5. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). Restore the original after testing, even if the award stays locked. Start each alternative from your original ZIP. Snapshot comparison and downloadable trial reports are available in the browser.
+5. Follow **Report** and the [installation and restoration steps](guides/Guide_EN.md#4-install-the-test-verify-then-restore). After testing, close the game and move the test slot out of `Saves` before restoring the original, even if the award stays locked. Start each alternative from your original ZIP. Snapshot comparison and downloadable trial reports are available in the browser.
 
 <a name="command-line"></a>
 
@@ -121,7 +121,7 @@ L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Conne
 
 Per gli 11 achievement del DLC apri **DLC · Mask of Darkness** sul desktop o seleziona il DLC in **Analizza** nel browser. Sette hanno prove sperimentali su slot compatibili. Nessuna è verificata in gioco.
 
-Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei che ho recuperato nella mia partita, sul desktop usa **Procedure verificate**. Per gli altri 23 fai clic su **Analizza salvataggio**, apri **Prove sperimentali** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
+Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei achievement e le due sfide Core che ho recuperato nella mia partita, sul desktop usa **Procedure verificate**. Per gli altri 23 achievement del gioco base fai clic su **Analizza salvataggio**, apri **Prove sperimentali** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
 
 ### Come funziona il recupero
 

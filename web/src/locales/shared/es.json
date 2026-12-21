@@ -16,9 +16,9 @@
     "analyzeButton": "Analizar guardado",
     "details": "Detalles técnicos",
     "inGameHeading": "Qué hacer en el juego",
-    "install": "Cierra el juego. Extrae el ZIP de prueba por separado. Guarda la ranura actual en un lugar seguro y copia la carpeta completa de prueba en Saves. Evita sincronizar la copia de prueba en la nube.",
+    "install": "Cierra el juego. Conserva una copia intacta fuera de las carpetas del juego y de la nube. Extrae el ZIP de prueba aparte. Mueve la ranura actual fuera de Saves y copia la carpeta completa de prueba en Saves. Evita sincronizarla con la nube.",
     "loadTest": "Inicia el juego y carga la ranura de prueba.",
-    "restore": "Comprueba el logro en Steam o Ubisoft Connect. Cierra el juego y restaura la ranura original aunque el logro siga bloqueado.",
+    "restore": "Comprueba Steam o Ubisoft Connect y cierra el juego. Mueve siempre la ranura de prueba fuera de Saves y luego restaura la ranura original. No combines las carpetas. Comprueba que se carga la partida original antes de reanudar la sincronización.",
     "analyzing": "Analizando guardado…",
     "analysisDone": "Análisis completado.",
     "preparing": "Preparando el ZIP de prueba…",
@@ -52,7 +52,7 @@
     "tree-of-life": "Habla de nuevo con una cabeza Wak-Wak, empezando por la última descubierta.",
     "cyras-last-hope": "Sal y vuelve al último campamento de la herborista en el bosque de Hircania.",
     "spectre-of-the-seas": "Regresa al barco fantasma desde el faro.",
-    "warrior-within": "Usa las habilidades de Athra pendientes."
+    "warrior-within": "Usa las Ondas de Athra pendientes."
   },
   "steps": {
     "air-dancer": "Lanza por los aires a un enemigo débil y remátalo con un combo aéreo. Si el logro sigue bloqueado, repite con otro enemigo.",

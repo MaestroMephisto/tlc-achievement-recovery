@@ -14,7 +14,7 @@ Solo allora ho chiesto a ChatGPT di aiutarmi a capire cosa avesse registrato il 
 
 Per altri obiettivi ho dovuto ripetere un’azione o un combattimento. In tutto ho recuperato **sei achievement e due sfide Core di Ubisoft Connect**. Dopo le prove ho ripristinato il salvataggio originale. Ho pubblicato lo strumento e il codice perché tu possa provarlo sulla tua partita. Se un tentativo fallisce, mi è utile saperlo.
 
-Giocavo su PC e su una console portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
+Giocavo su un PC e su un PC da gioco portatile e trasferivo la partita con il cloud interno di Ubisoft. Non so se questi trasferimenti abbiano contribuito al problema.
 
 Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti. Ho verificato in gioco le otto procedure delle due tabelle qui sotto. Per gli altri achievement del gioco base puoi provare le [varianti sperimentali](#altri-obiettivi-bloccati).
 
@@ -78,7 +78,7 @@ Su Windows usa la compressione ZIP di Esplora file, PowerShell 7 o 7-Zip. Il com
 
 All’interno di uno slot puoi trovare più cartelle `Save_…`. Il numero in `lastSavedFolder.txt` corrisponde alla parte dopo `Save_` nel nome della cartella che il gioco carica. La sola data di modifica può trarre in inganno.
 
-Durante i test usa un solo dispositivo. Tieni la copia sperimentale fuori dal cloud e lascia Steam e Ubisoft Connect connessi per registrare i trofei.
+Durante le prove usa un solo dispositivo. Non caricare la copia di prova nel cloud interno di Ubisoft. Se OneDrive sincronizza Documenti, sospendi la sincronizzazione prima di installare la copia e riprendila dopo aver verificato il ripristino dell’originale. Lascia Steam e Ubisoft Connect connessi per registrare gli achievement.
 
 ## 2. Analizzare lo slot e preparare una prova
 
@@ -86,15 +86,16 @@ Apri [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievemen
 
 Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser.
 
-1. Apri lo ZIP di uno slot. In **Analizza** scegli il gioco base Steam oppure le sfide Core di Ubisoft Connect. Cerca l’obiettivo, controlla il suo stato sulla piattaforma corrispondente e scegli **Ancora bloccato** se hai già soddisfatto i requisiti.
-2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.
-3. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
+1. Apri lo ZIP di uno slot. In **Analizza**, apri **Mostra obiettivi** e scegli **Gioco base Steam**, **Mask of Darkness (DLC Steam)** o **Ubisoft Connect Core**. Controlla lo stato sulla piattaforma. Se hai soddisfatto i requisiti e l’obiettivo manca, scegli **Ancora bloccato** sulla scheda.
+2. Per una procedura delle tabelle, spunta **Seleziona per riparare** e premi **Rivedi le riparazioni selezionate**. Se la casella è disattivata, controlla i requisiti sulla scheda e deseleziona eventuali prove incompatibili. Per un tentativo sperimentale, scegli un solo metodo sulla scheda e premi **Ripara**.
+3. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, apri **Dettagli tecnici** per controllare le modifiche e scegli **Scarica ZIP di prova**.
+4. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
 Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
 Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho verificato in gioco nessuno dei tentativi del DLC.
 
-Nel mio salvataggio risultano completati sia **Una serpe nell’erba** sia lo scontro con Uvishka. Per **Si muore solo due volte** puoi provare separatamente il passaggio 12 dopo lo scontro o il 16 a fine missione. Entrambi sono privi di nome. Non so se uno dei due assegni il premio. Riparti sempre dallo ZIP originale e ripristina lo slot dopo ogni prova.
+In tutti i miei salvataggi avevo già sconfitto Uvishka e completato **Una serpe nell’erba**. Mi manca una copia precedente allo scontro per capire quale passaggio, se ce n’è uno, assegni il premio. Se a te **Si muore solo due volte** risulta ancora bloccato, puoi provare separatamente il passaggio 12 dopo lo scontro o il 16 a fine missione. Entrambi sono privi di nome. Riparti sempre dallo ZIP originale e ripristina lo slot dopo ogni prova.
 
 ### Se preferisci l’interfaccia desktop
 
@@ -104,8 +105,8 @@ L’app desktop parte nella lingua del sistema, se disponibile. Se Ubisoft Conne
 
 1. Scegli lo ZIP originale dello slot in **ZIP originale** e premi **Analizza salvataggio**. Controlla sulla piattaforma se l’obiettivo è ancora bloccato.
 2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Procedure verificate**.
-3. Per gli altri 23 achievement base, apri invece **Prove sperimentali**. Scegli l’obiettivo in **Achievement** e un solo metodo in **Metodo**. Premi **Anteprima** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
-4. Verifica che **ZIP di prova** indichi un file nuovo. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
+3. Per gli altri 23 achievement base, apri **Prove sperimentali**. Per quelli del DLC apri **DLC · Mask of Darkness**. In entrambe le schede scegli l’obiettivo in **Achievement** e un solo metodo in **Metodo**. Premi **Anteprima** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
+4. Verifica che **ZIP di prova** indichi un file nuovo su un’unità locale che supporta i collegamenti fisici (hard link), come un disco NTFS su Windows. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
 
 Per confrontare le istantanee o scaricare il resoconto JSON della prova, usa il browser.
 
@@ -113,11 +114,11 @@ Per confrontare le istantanee o scaricare il resoconto JSON della prova, usa il 
 
 Il [Save Game Completion Analyzer di GMP/PoPRuns](https://popruns.github.io/pop-tlc/save-analyzer/) è utile per verificare la percentuale di completamento. Per gli achievement, confronta i dati dello slot con quello che vedi su Steam o Ubisoft Connect.
 
-Nel mio salvataggio il contatore interno di Danza in aria era a 31/30, quello di Soldato d’assalto a 20/20 e quello dei cristalli a 10015/10000. Le rispettive missioni risultavano `Ended`, ma i trofei erano ancora bloccati. Lo stato interno del gioco da solo non conferma lo sblocco sulla piattaforma.
+Nel mio salvataggio il contatore interno di Danza in aria era a 31/30, quello di Soldato d’assalto a 20/20 e quello dei cristalli a 10.015/10.000. Le rispettive missioni risultavano `Ended`, ma gli achievement erano ancora bloccati. Lo stato interno del gioco da solo non conferma lo sblocco sulla piattaforma.
 
 ### Come individuare un’Onda di Athra mancante
 
-Per **Spirito guerriero** (Warrior Within) devi usare tutte e dieci le Onde di Athra del gioco base. Nel mio salvataggio l’unica condizione ancora aperta era `Focus Anti Air`, che corrisponde a **Spirito di Shahbaz**. Probabilmente non avevo mai usato quell’Onda. L’ho equipaggiata a un albero Wak-Wak e l’ho usata in gioco. L’achievement si è sbloccato sul salvataggio originale, senza modifiche.
+Per **Spirito guerriero** (Warrior Within) devi usare tutte e dieci le Onde di Athra del gioco base. Nel mio salvataggio l’unica condizione ancora aperta era `Focus Anti Air`, che corrisponde a **Spirito di Shahbaz** (Shahbaz’ Spirit). Probabilmente non avevo mai usato quell’Onda. L’ho equipaggiata a un albero Wak-Wak e l’ho usata in gioco. L’achievement si è sbloccato sul salvataggio originale, senza modifiche.
 
 Controlla quali Onde risultano ancora da usare e provale sul tuo salvataggio originale. Se hai dubbi, usale tutte e dieci, una alla volta.
 
@@ -139,21 +140,21 @@ Al primo tentativo avevo modificato solo la statistica globale. La condizione de
 
 Carica la copia e attendi il caricamento completo. Nel mio caso entrambi gli achievement si sono sbloccati senza ripetere i combattimenti. Il gioco aveva già registrato la sconfitta dei nemici e la modifica ha riattivato le azioni successive.
 
-### The Silver Claw
+### The Silver Claw (sfida Core di Ubisoft Connect)
 
-Raggiungi le Catacombe nelle Profondità e affronta nuovamente il granchio gigante. Dal teletrasporto delle Catacombe vai verso destra, poi sali di un livello verso il corto corridoio. Rompi la chela corazzata con un'Onda di Athra e sconfiggilo.
+Raggiungi le Catacombe nelle Profondità e affronta nuovamente il granchio gigante. Dal punto di viaggio rapido delle Catacombe vai verso destra, poi sali di un livello verso il corto corridoio. Rompi la chela corazzata con un'Onda di Athra e sconfiggilo.
 
 [Guida con immagini della posizione](https://video-game-guide-walkthrough.supersoluce.com/solution/prince-of-persia-the-lost-crown-guide-walkthrough/achievements-trophies-and-hidden-challenges/the-silver-claw/).
 
-### Mixologist
+### Mixologist (sfida Core di Ubisoft Connect)
 
-Solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. La copia di prova ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce i 1.950 cristalli e la moneta di Serse spesi. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nella mia partita riacquistare soltanto l’ultimo non era bastato.
+Usa questa procedura solo se avevi già comprato tutti e tre i potenziamenti dell'efficacia delle pozioni. La copia di prova ne riporta il livello a zero, ripristina gli articoli nel negozio della Maga e restituisce i 1.950 cristalli e la moneta di Serse spesi. Vai dalla Maga al Rifugio e ricompra i tre potenziamenti. Nella mia partita riacquistare soltanto l’ultimo non era bastato.
 
 ### Una fine dignitosa — attenzione
 
-**Prova questa procedura da sola e solo se hai già completato la missione I guerrieri smarriti, generale compreso.** Vengono temporaneamente azzerate le insegne dei guerrieri e del generale e riportata indietro la missione. I due guerrieri delle Profondità e della Torre del Silenzio vengono fatti ricomparire.
+**Prova questa procedura da sola e solo se hai già completato la missione I guerrieri smarriti, sconfiggendo gli otto guerrieri e il generale.** Vengono temporaneamente azzerate le insegne dei guerrieri e del generale e riportata indietro la missione. I due guerrieri delle Profondità e della Torre del Silenzio vengono fatti ricomparire.
 
-Prova prima a caricare la copia. Se il trofeo non scatta, sconfiggi un solo guerriero. Io ho ottenuto l’achievement sconfiggendo quello della **Torre del Silenzio**.
+Prova prima a caricare la copia. Se l’achievement non scatta, sconfiggi un solo guerriero. Io ho ottenuto l’achievement sconfiggendo quello della **Torre del Silenzio**. **Non proseguire la storia su questa copia.** Ripristina l’originale subito dopo la verifica.
 
 Quando ho sconfitto di nuovo due guerrieri a missione già conclusa, ho ottenuto solo insegne duplicate. Il tentativo ha funzionato dopo aver riportato la missione allo stato precedente alla prima sconfitta. Non so quale condizione precisa abbia impedito lo sblocco iniziale.
 
@@ -163,12 +164,12 @@ Quando ho sconfitto di nuovo due guerrieri a missione già conclusa, ho ottenuto
 
 1. Chiudi completamente il gioco.
 2. Estrai lo ZIP di test in una cartella temporanea.
-3. Sposta al sicuro lo slot locale attuale, quindi copia lo slot di test nella cartella `Saves` corretta. Evita cartelle annidate del tipo `SaveSlot1/SaveSlot1`.
+3. Sposta la cartella dello slot attuale fuori da `Saves`, in un posto sicuro fuori da OneDrive, quindi copia lo slot di test nella cartella `Saves` corretta. Evita cartelle annidate del tipo `SaveSlot1/SaveSlot1`.
 4. Avvia il gioco, carica la partita, esegui l'azione richiesta e controlla la lista achievement sulle piattaforme. Le sfide Core sono esclusive di Ubisoft.
-5. Chiudi il gioco, rimuovi lo slot di test e ripristina il backup originale.
-6. Verifica che il salvataggio originale funzioni prima di continuare o trasferirlo nel cloud.
+5. Chiudi il gioco e sposta lo slot di prova fuori da `Saves` prima di rimettere al suo posto la cartella originale. **Non unire le due cartelle.**
+6. Controlla che `lastSavedFolder.txt` coincida con quello del backup e che lo slot originale si carichi prima di continuare a giocare o riattivare la sincronizzazione.
 
-Gli obiettivi già registrati dagli account non dovrebbero essere revocati ripristinando un salvataggio più vecchio. Se non hai fatto progressi che vuoi conservare durante i test, la scelta più prudente è tornare proprio al backup iniziale, mai modificato.
+Gli achievement già registrati sulla piattaforma dovrebbero restare sbloccati quando ripristini l’originale. Torna sempre al backup iniziale, anche se la prova non ha funzionato. I progressi fatti sulla copia di prova andranno persi.
 
 ## Altri obiettivi bloccati
 
