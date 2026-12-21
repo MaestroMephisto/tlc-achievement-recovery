@@ -9,6 +9,10 @@ const zipPackage = dirname(require.resolve("@zip.js/zip.js/index-native.js"));
 const fonts = ["cinzel", "dm-sans"].map(name =>
   readFileSync(join(import.meta.dirname, "node_modules/@fontsource-variable", name, "LICENSE"), "utf8").trim()
 );
+fonts.push(
+  "PrinceofPersia by Fereydoun Rostam (2010) — https://www.dafont.com/princeofpersia.font\n"
+  + "This font is for free distribution and should not be selled."
+);
 const zipLicense = readFileSync(join(zipPackage, "LICENSE"), "utf8").trim();
 
 export default defineConfig({

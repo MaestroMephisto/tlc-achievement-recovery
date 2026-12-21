@@ -1,4 +1,9 @@
 @font-face {
+    font-family: PrinceofPersia;
+    src: url("./art/PRINP___.ttf?inline") format("truetype");
+    font-display: swap;
+}
+@font-face {
     font-family: Cinzel;
     src: url("@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2?inline") format("woff2");
     font-weight: 400 900;
@@ -57,9 +62,14 @@ body {
     display: flex; align-items: center; gap: 9px;
 }
 .header-controls { gap: 26px; font-size: 14px; font-weight: 550; }
-.wordmark { font: 730 19px/1 var(--display); letter-spacing: .035em; text-transform: uppercase; color: #fff3da; gap: 12px; }
-.wordmark b { font-weight: inherit; color: var(--accent); }
-.brand-mark { width: 48px; height: 44px; background: url("./art/crown.svg?inline") center / contain no-repeat; }
+.wordmark {
+    font: 400 26px/1.4 PrinceofPersia, var(--display);
+    white-space: nowrap;
+    color: #fff3da;
+    gap: 14px;
+}
+.wordmark img { border-radius: 6px; outline: 1px solid #ffc765a3; }
+.wordmark b { font-weight: inherit; color: var(--accent); margin-left: .25em; }
 .local-indicator { color: #8eebdf; font-size: 13px; }
 .local-indicator .icon { width: 18px; }
 .guide-link { text-decoration: none; color: #e5ecf6; border-left: 1px solid var(--line); padding-left: 26px; min-height: 24px; }
@@ -90,22 +100,18 @@ body {
         linear-gradient(90deg, #070f1e 24%, #081427e0 35%, #0a162b99 49%, transparent 66%),
         var(--landscape) calc(50% + min(21vw, 355px)) top / auto 100% no-repeat;
 }
-.hero-text { padding-block: 34px 60px; }
+.hero-text { padding-block: 30px 56px; }
 .game-title {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    color: #ffcf83;
-    font-weight: 750;
-    font-size: 12px;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+    display: block;
+    width: clamp(200px, 17vw, 260px);
+    height: auto;
+    /* The Steam PNG includes transparent space above and below the title. */
+    margin-block: clamp(-31px, -2vw, -23px);
+    filter: drop-shadow(0 2px 6px #030816bf);
 }
-.game-title span { font-size: 8px; }
-.game-title::before { content: ""; height: 1px; width: 32px; background: #f8c679; }
 .hero h1 {
-    margin: 18px 0 16px;
-    font: 750 clamp(45px, 4.65vw, 76px)/1.01 var(--display);
+    margin: 20px 0 14px;
+    font: 750 clamp(44px, 4.3vw, 71px)/1.01 var(--display);
     letter-spacing: -.024em;
     text-transform: uppercase;
     color: #fffaf0;
@@ -317,10 +323,9 @@ th { color: var(--muted); }
     .hero::before {
         background-position: center, center, calc(50% + 24vw) top;
     }
-    .game-title { text-shadow: 0 1px 5px #020916; }
     .hero h1 { font-size: 4.9vw; }
     :lang(de) .hero h1 { font-size: 4.4vw; }
-    .game-title { font-size: 11px; gap: 8px; }
+    .game-title { width: 184px; margin-block: -21px; }
     .hero-text > p:last-child { max-width: 51%; }
     .comparison-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .comparison-controls button { justify-self: start; }
@@ -328,8 +333,8 @@ th { color: var(--muted); }
 @media (max-width: 760px) {
     .page-width { width: calc(100% - 36px); }
     .header-inner { min-height: 60px; }
-    .wordmark { font-size: 16px; gap: 7px; }
-    .brand-mark { width: 38px; height: 36px; }
+    .wordmark { font-size: 22px; gap: 10px; }
+    .wordmark img { width: 28px; height: 28px; }
     .guide-link span { display: none; }
     .guide-link { min-height: 40px; min-width: 30px; justify-content: center; }
     .header-controls { gap: 10px; }
@@ -337,7 +342,7 @@ th { color: var(--muted); }
     .source-section, .workspace-body { padding: 22px 19px; }
     .source-section h2, .workspace-body h2 { font-size: 21px; }
     .source-section p, .panel-description { font-size: 14px; }
-    .game-title::before { display: none; }
+    .game-title { width: 166px; margin-block: -18px; }
     .hero { min-height: 320px; }
     .hero h1 { font-size: 5.6vw; }
     :lang(de) .hero h1 { font-size: 5.1vw; }
@@ -360,8 +365,8 @@ th { color: var(--muted); }
             linear-gradient(90deg, #051128aa, transparent 70%),
             var(--landscape) calc(50% + 12vw) top / auto 66vw no-repeat;
     }
-    .hero-text { padding: 46vw 5px 52px; }
-    .game-title { font-size: clamp(9px, 2.45vw, 11px); letter-spacing: .14em; }
+    .hero-text { padding: 46vw 5px 50px; }
+    .game-title { width: min(45vw, 186px); margin-block: max(-5vw, -20px); }
     .hero h1, :lang(de) .hero h1 { font-size: min(8.7vw, 44px); margin-block: 12px; }
     :lang(de) .hero h1 { font-size: min(7.85vw, 41px); }
     .hero-text > p:last-child { max-width: none; font-size: 14px; }
@@ -369,7 +374,7 @@ th { color: var(--muted); }
     .header-inner { gap: 5px; }
     .language-control .language-select { padding: 6px; font-size: 13px; }
     .language-control .icon { display: none; }
-    .wordmark { font-size: clamp(13px, 3.8vw, 17px); letter-spacing: 0; }
+    .wordmark { font-size: clamp(18px, 5.4vw, 23px); }
     .file-control { gap: 11px; }
     .file-name { font-size: 13px; }
     .tab-bar button { font-size: 13px; padding: 8px 3px; flex-direction: column; min-height: 62px; }
@@ -378,8 +383,8 @@ th { color: var(--muted); }
     .source-section, .workspace-body { padding: 20px 14px; }
     .file-control { flex-direction: column; align-items: stretch; text-align: center; gap: 8px; }
     .file-name { padding: 0; }
-    .wordmark { display: inline-flex; gap: 4px; }
-    .wordmark b { display: block; }
+    .wordmark { font-size: clamp(14px, 5.1vw, 19px); gap: 7px; }
+    .wordmark img { width: 24px; height: 24px; }
     .header-controls { gap: 2px; }
     .source-section h2 { font-size: 19px; }
     .tab-bar button { font-size: 12px; overflow-wrap: anywhere; min-width: 0; }

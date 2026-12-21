@@ -17,7 +17,15 @@ test("the portable page makes a trial ZIP offline without a server", async ({ pa
   await expect(page.locator(".hero")).toBeVisible();
   await expect.poll(() => page.evaluate(() =>
     Array.from(document.fonts).filter(face => face.status === "loaded").map(face => face.family.replace(/["']/g, "")).sort()
-  )).toEqual(expect.arrayContaining(["Cinzel", "DM Sans"]));
+  )).toEqual(expect.arrayContaining(["Cinzel", "DM Sans", "PrinceofPersia"]));
+  const icon = await readFile(new URL("../src/art/steam-client.ico", import.meta.url));
+  const logo = await readFile(new URL("../src/art/steam-logo.png", import.meta.url));
+  const embeddedIcon = "data:image/x-icon;base64," + icon.toString("base64");
+  expect(await page.locator('link[rel="icon"]').getAttribute("href") === embeddedIcon).toBe(true);
+  expect(await page.locator(".wordmark img").getAttribute("src") === embeddedIcon).toBe(true);
+  const title = page.getByRole("img", { name: "Prince of Persia: The Lost Crown" });
+  expect(await title.getAttribute("src") === "data:image/png;base64," + logo.toString("base64")).toBe(true);
+  await expect(title).toHaveJSProperty("naturalWidth", 640);
   const background = await page.locator(".hero").evaluate(el => getComputedStyle(el, "::before").backgroundImage);
   const banner = await readFile(new URL("../src/art/steam-library-hero.jpg", import.meta.url));
   expect(background.includes("data:image/jpeg;base64," + banner.toString("base64"))).toBe(true);

@@ -7,6 +7,8 @@ import { REPAIRS } from "./catalog";
 import { compatibleSelection, eligibleFix } from "./objective-selection";
 import type { AwardStatus } from "./objective-selection";
 import Icon from "./Icon";
+import gameLogo from "./art/steam-logo.png?inline";
+import gameIcon from "./art/steam-client.ico?inline";
 import { ObjectiveCatalog } from "./ObjectiveCatalog";
 import type { Analysis, Category, Comparison, FixId, Preview, SlotInfo, SnapshotSource, Trial } from "./protocol";
 import { useSaveWorker } from "./worker-client";
@@ -398,7 +400,10 @@ export function App() {
             <a className="skip-link" href="#workspace">{t.skip}</a>
             <header className="site-header">
                 <div className="page-width header-inner">
-                    <div className="wordmark"><span className="brand-mark" aria-hidden="true" /><span>TLC <b>Recovery</b></span></div>
+                    <div className="wordmark">
+                        <img src={gameIcon} width="32" height="32" alt="" />
+                        <span>TLC <b>Recovery</b></span>
+                    </div>
                     <div className="header-controls">
                         <span className="local-indicator"><Icon name="local" />{t.local}</span>
                         <a className="guide-link" href={`https://github.com/MaestroMephisto/tlc-achievement-recovery/blob/main/guides/${LANGUAGES[language].guide}`}
@@ -424,7 +429,7 @@ export function App() {
             <main>
                 <section className="hero" aria-labelledby="app-title">
                     <div className="page-width hero-text">
-                        <p className="game-title">Prince of Persia <span aria-hidden="true">◆</span> The Lost Crown</p>
+                        <img className="game-title" src={gameLogo} width="640" height="360" alt="Prince of Persia: The Lost Crown" />
                         <h1 id="app-title">{firstWord} <span>{rest.join(" ")}</span></h1>
                         <p>{t.tagline}</p>
                     </div>
