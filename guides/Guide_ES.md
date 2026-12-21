@@ -36,6 +36,8 @@ Probé estos procedimientos en una sola partida de PC. La compatibilidad depende
 
 El catálogo incluye los 17 desafíos Core del índice público. Comprueba su progreso en Ubisoft Connect. [Cobertura Core en inglés](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
+Para **El alma del guerrero**, prueba primero las Ondas de Athra en tu partida original. Puedes usar las diez una por una o [comprobar cuáles te faltan](#cómo-identificar-la-onda-de-athra-que-falta).
+
 ## 1. Localiza la partida y haz una copia de seguridad
 
 1. Guarda en un árbol Wak-Wak, anota el número de la ranura y cierra el juego por completo.
@@ -86,8 +88,11 @@ Para trabajar sin conexión, descarga **TLC-Recovery.html** en **Assets** en la 
 
 1. Abre el ZIP de una ranura. En **Analizar**, abre **Mostrar objetivos** y elige **Juego base de Steam**, **Mask of Darkness (DLC de Steam)** o **Ubisoft Connect Core**. Comprueba el estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
 2. Para los procedimientos de las tablas, marca **Seleccionar para reparar** y pulsa **Revisar las reparaciones seleccionadas**. Si la casilla está desactivada, comprueba los requisitos de la ficha y desmarca las opciones incompatibles. Para una prueba experimental, elige un solo método en la ficha y pulsa **Reparar**.
+
+   Para **Un final honorable**, selecciona solo ese logro. En **Reparar**, confirma por separado que se revertirá el progreso de la misión y se retirarán las nueve insignias solo en la copia de prueba.
+
 3. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, abre **Detalles técnicos** para revisar los cambios y elige **Descargar ZIP de prueba**.
-4. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
+4. Sigue el [apartado 4](#4-carga-la-copia-comprueba-el-logro-y-restaura-el-original) para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
 <details>
 <summary>Captura del navegador · Bailarín aéreo</summary>
@@ -98,11 +103,11 @@ El contador de esta partida de ejemplo marca **37/30**. Elige **Sigue bloqueado*
 
 </details>
 
-Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para El alma del guerrero, prueba primero la Onda de Athra que falta.
+Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales.
 
 Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
-Tras analizar el ZIP, abre **DLC · Mask of Darkness** en la aplicación de escritorio o selecciona el DLC en el navegador. Siete de los once logros ofrecen pruebas experimentales si la secuencia correspondiente está completa. Los otros cuatro solo permiten investigar. No he verificado estas pruebas en el juego.
+Tras analizar el ZIP, abre **DLC · Mask of Darkness** en la aplicación de escritorio o selecciona el DLC en el navegador. Siete de los once logros ofrecen pruebas experimentales si la secuencia correspondiente está completa. Los otros cuatro solo permiten investigar. Todavía no he confirmado el desbloqueo de ningún logro del DLC con estos métodos.
 
 En todas mis partidas ya había derrotado a Uvishka y terminado la misión. No tengo una partida anterior al combate para comparar. Si a ti **Los muertos mueren dos veces** te sigue apareciendo bloqueado, puedes repetir el paso sin nombre tras el combate (n.º 12) o al final de la misión (n.º 16). No sé si alguno concede el logro. Revisa la vista previa, parte del ZIP original y restaura la partida tras cada prueba.
 
@@ -138,11 +143,15 @@ Usa el navegador para comparar instantáneas o descargar el informe de resultado
 
 Para conseguir **El alma del guerrero** tienes que usar las diez Ondas de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado esa Onda. La equipé en un árbol Wak-Wak y la usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
 
-Prueba las Ondas que siguen pendientes en tu partida original. Si tienes dudas, usa las diez una por una.
+Abre el [ZIP de la ranura](#1-localiza-la-partida-y-haz-una-copia-de-seguridad) en el navegador. En **Analizar**, busca **Ondas de Athra sin registrar** en la ficha de **El alma del guerrero**. Algunos nombres empiezan por `Focus`. Usa las Ondas indicadas en tu partida original.
+
+- Si acabas de usar una Onda y el logro sigue bloqueado, guarda la partida y cierra el juego. Haz otra copia de seguridad de toda la carpeta `Saves` fuera de la carpeta del juego y de OneDrive. Conserva también la copia anterior. Crea y analiza un **ZIP que incluya solo la ranura actualizada**.
+- Si la aplicación no puede leer tu progreso, analiza otra copia de seguridad.
+- Si no quedan condiciones pendientes y el logro sigue bloqueado tras usar las diez Ondas, comprueba que has seleccionado la instantánea activa. En la ficha del logro, elige **Sigue bloqueado** en **Logro en la plataforma** para ver si hay una [prueba experimental con una copia](#2-examina-tu-partida-y-prepara-una-prueba) disponible.
 
 ## 3. Qué hacer en el juego
 
-Crea el ZIP de prueba con una de las dos interfaces del apartado 2. Carga la copia siguiendo el apartado 4 y realiza la acción que corresponda. Para cada prueba parte del ZIP original y mantén ambos archivos en privado.
+Estas son las acciones que realicé en las copias de prueba para objetivos cuyos requisitos ya había cumplido. Si aún tienes que preparar la copia, consulta el [apartado 2](#2-examina-tu-partida-y-prepara-una-prueba). El [apartado 4](#4-carga-la-copia-comprueba-el-logro-y-restaura-el-original) explica cómo cargarla y restaurar el original. Para repetir una prueba con la misma partida, usa el ZIP original. Mantén ambos archivos en privado.
 
 ### Logros con contador
 
@@ -180,9 +189,9 @@ Cuando hice reaparecer a los guerreros y los derroté de nuevo, solo obtuve insi
 
 1. Con el juego cerrado, extrae el ZIP de prueba en una carpeta temporal.
 2. Mueve la carpeta de la ranura actual a un lugar seguro fuera de `Saves` y de OneDrive. Copia la carpeta completa de prueba `SaveSlotN` en `Saves`. Evita una carpeta anidada como `SaveSlot1/SaveSlot1`.
-3. Inicia el juego e intenta cargar la partida de prueba. Si no se carga, pasa directamente al paso 5. Si se carga, sigue las instrucciones del objetivo y repite la acción cuando se indique.
+3. Inicia el juego e intenta cargar la partida de prueba. Si no se carga, pasa directamente al paso 5. Sigue las instrucciones de **Vista previa de la reparación** en el navegador o de **Informe** en la aplicación de escritorio. El [apartado 3](#3-qué-hacer-en-el-juego) ofrece más detalles sobre los casos que probé.
 4. Comprueba el logro en la plataforma correspondiente. Los desafíos Core se consultan en Ubisoft Connect.
-5. Sea cual sea el resultado, cierra el juego. Mueve la carpeta de prueba fuera de `Saves` antes de volver a colocar la original. **No combines las carpetas.** Compara `lastSavedFolder.txt` con el de la copia de seguridad. Comprueba que se carga la partida original antes de seguir jugando o reanudar las transferencias a través de la nube.
+5. Sea cual sea el resultado, cierra el juego. Mueve la carpeta de prueba fuera de `Saves` antes de volver a colocar la original. **No combines las carpetas.** Compara `lastSavedFolder.txt` con el archivo de la misma ranura en la copia de seguridad que hiciste justo antes de la prueba. Comprueba que se carga la partida original antes de seguir jugando o reanudar las transferencias a través de la nube.
 
 Al restaurar la partida original se perderán los avances de la copia de prueba. Los logros que la plataforma ya haya registrado deberían seguir desbloqueados.
 

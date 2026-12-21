@@ -38,6 +38,8 @@ Use these procedures only for objectives whose requirements you already met. I t
 
 The catalog lists all 17 Core challenges in the public index. Check each challenge in Ubisoft Connect. [Core scope and coverage](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
+For **Warrior Within**, try the Athra Surges on your original save first. You can use all ten in turn or [check which ones you missed](#how-to-identify-a-missing-athra-surge).
+
 ## 1. Find your save and make a backup
 
 1. Save at a Wak-Wak tree, note the slot number and quit the game completely.
@@ -88,8 +90,11 @@ To work offline, download **TLC-Recovery.html** from **Assets** on the [latest r
 
 1. Open a single-slot ZIP. In **Analyze**, use **Show objectives** to choose **Steam base game**, **Mask of Darkness (Steam DLC)** or **Ubisoft Connect Core**. Check the award on its platform. Choose **Still locked** on the card only if you met the requirements and the award is missing.
 2. For a procedure in the tables, tick **Select for repair** and click **Review selected repairs**. If the box is disabled, check the card’s requirements and clear conflicting selections. For an experimental test, choose one method on the card and click **Repair**.
+
+   For **An Honorable End**, select this achievement on its own. In **Repair**, confirm separately that the test copy will roll back the quest and remove all nine insignias.
+
 3. In **Repair**, confirm the backup and any risks shown. Click **Preview repair**, open **Technical details** to review the changes and click **Download test ZIP**.
-4. Follow section 4 to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
+4. Follow [section 4](#4-install-the-test-verify-then-restore) to load the copy and restore your original. Other quest events may repeat or loading may fail. Start every new attempt from the original ZIP. **Compare** can inspect two snapshots or two ZIPs.
 
 <details>
 <summary>Browser screenshot · Air Dancer</summary>
@@ -100,11 +105,11 @@ The sample save shows **37/30**. Choose **Still locked** only if you’ve checke
 
 </details>
 
-Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental. For Warrior Within, try using the missing surge first.
+Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental.
 
 For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. In the browser, select the outcome after testing and click **Download result report** to share just the objective, method and outcome. Keep your save private.
 
-For all 11 *Mask of Darkness* achievements, open **DLC · Mask of Darkness** on desktop after inspecting the ZIP, or choose the DLC in **Analyze** in the browser. Seven achievements have experimental tests when the required completed sequence is present. The other four are for investigation only. I haven’t verified any DLC recovery in the game.
+For all 11 *Mask of Darkness* achievements, open **DLC · Mask of Darkness** on desktop after inspecting the ZIP, or choose the DLC in **Analyze** in the browser. Seven achievements have experimental tests when the required completed sequence is present. The other four are for investigation only. I haven’t confirmed any DLC achievement unlocks using these methods.
 
 All my saves already record Uvishka’s defeat and the end of **A Snake in the Grass**. I have no earlier save to compare, so I can’t tell which step, if either, grants the award. If **The Dead Die Twice** is still locked for you, try the unnamed step after the fight (#12) or the one at quest end (#16). Preview one method at a time, start from your original ZIP and restore your slot after each test.
 
@@ -142,11 +147,15 @@ An internal `Ended` state does **not** prove an award was registered on Steam or
 
 **Warrior Within** requires using all ten base-game Athra Surges. In my save, only `Focus Anti Air` was still open. It corresponds to **Shahbaz’ Spirit**, which I had probably never used. I equipped it at a Wak-Wak tree and used it in the game. The achievement unlocked on my original save without any edits.
 
-Try the surges still marked as pending on your original save. If you’re unsure which ones are missing, use all ten in turn.
+Open your [slot ZIP](#1-find-your-save-and-make-a-backup) in the browser. In **Analyze**, look for **Unrecorded Athra Surges** on the **Warrior Within** card. Some names start with `Focus`. Use the listed surges on your original save.
+
+- If you just used a surge and the achievement is still locked, save and quit the game. Make a fresh backup of the entire `Saves` folder outside the game folder and OneDrive. Keep the previous backup too. Create and analyze a **ZIP of the updated slot only**.
+- If the app can’t read your progress, analyze another backup.
+- If there are no pending conditions and the achievement is still locked after you’ve used all ten surges, make sure the active snapshot is selected. On the achievement card, set **Platform award** to **Still locked** to see whether an [experimental test on a copy](#2-inspect-your-slot-and-prepare-a-test) is available.
 
 ## 3. What to do in the game
 
-Use either interface in section 2 to prepare a test ZIP for the objective you already earned. Install the copy using section 4, then perform the relevant action below. Start each new test from the original ZIP and keep both archives private.
+These are the actions I took on test copies for objectives whose requirements I’d already met. If you still need to prepare a copy, see [section 2](#2-inspect-your-slot-and-prepare-a-test). [Section 4](#4-install-the-test-verify-then-restore) explains how to load it and restore your original. To retry a test on the same save, start from the original ZIP. Keep both archives private.
 
 ### A. Counter-based achievements
 
@@ -193,9 +202,9 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 
 1. With the game fully closed, extract the generated ZIP to a temporary directory.
 2. Move your current slot folder out of `Saves` to a safe place outside OneDrive. Copy the complete test `SaveSlotN` folder into the correct `Saves` directory. Do not create a nested `SaveSlot1/SaveSlot1` folder.
-3. Start the game and load the test slot. If it fails to load, go straight to step 5. Otherwise, follow the instructions for that objective, including any suggested retries.
+3. Start the game and load the test slot. If it fails to load, go straight to step 5. Follow the instructions in **Repair preview** in the browser or **Report** in the desktop app. For more detail on the cases I tested, see [section 3](#3-what-to-do-in-the-game).
 4. Check the actual platform achievement or Core challenge. For a Steam achievement, verify it in both Steam and Ubisoft Connect if you use both. Core challenges are Ubisoft-specific.
-5. Whatever the result, quit the game completely. Move the test slot folder out of `Saves` before putting the original folder back. **Never merge the two folders.** Check that `lastSavedFolder.txt` matches your backup and that the original slot loads before resuming normal play or cloud transfers.
+5. Whatever the result, quit the game completely. Move the test slot folder out of `Saves` before putting the original folder back. **Never merge the two folders.** Check that `lastSavedFolder.txt` matches the file for the same slot in the backup you made just before the test. Make sure the original slot loads before resuming normal play or cloud transfers.
 
 Progress made on the test copy will be lost when you restore the original. Achievements already registered by the platform should stay unlocked. Results may vary with the game version and your progress.
 

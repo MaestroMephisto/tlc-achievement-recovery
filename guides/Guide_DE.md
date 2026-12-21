@@ -36,6 +36,8 @@ Ich habe die Verfahren mit einem einzigen PC-Spielstand getestet. Die Kompatibil
 
 Der Katalog enthält die 17 öffentlich gelisteten Core-Herausforderungen. Prüfe ihren Fortschritt in Ubisoft Connect. [Core-Abdeckung auf Englisch](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
+Probiere für **Warrior Within** zuerst die Athra-Wogen im ursprünglichen Spielstand aus. Du kannst alle zehn nacheinander einsetzen oder [prüfen, welche dir fehlen](#die-fehlende-athra-woge-erkennen).
+
 ## 1. Spielstand finden und sichern
 
 1. Speichere an einem Wak-Wak-Baum, merke dir die Nummer des Spielstands und beende das Spiel vollständig.
@@ -86,8 +88,11 @@ Für die Offline-Nutzung lade **TLC-Recovery.html** unter **Assets** auf der [Se
 
 1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle in **Prüfen** unter **Ziele anzeigen** die Kategorie **Steam-Hauptspiel**, **Mask of Darkness (Steam-DLC)** oder **Ubisoft Connect Core**. Prüfe den Status auf der jeweiligen Plattform. Wähle **Noch gesperrt**, falls du die Anforderungen erfüllt hast und die Auszeichnung fehlt.
 2. Für ein Verfahren aus den Tabellen aktiviere **Für Reparatur auswählen** und klicke auf **Ausgewählte Reparaturen prüfen**. Ist das Kästchen ausgegraut, prüfe die Voraussetzungen auf der Karte und entferne unvereinbare Auswahlen. Für einen Versuch wähle eine einzelne experimentelle Methode auf der Karte und klicke auf **Reparieren**.
+
+   Wähle **Ein ehrenvolles Ende** einzeln aus. Bestätige unter **Reparieren** gesondert, dass die Quest in der Testkopie zurückgesetzt wird und alle neun Abzeichen entfernt werden.
+
 3. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen unter **Technische Details** und wähle **Test-ZIP herunterladen**.
-4. Folge Abschnitt 4, um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
+4. Folge [Abschnitt 4](#4-testspielstand-laden-ergebnis-prüfen-und-original-wiederherstellen), um die Kopie zu laden und das Original wiederherzustellen. Andere Ereignisse könnten sich wiederholen oder das Laden könnte fehlschlagen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.
 
 <details>
 <summary>Screenshot im Browser · Lufttänzer</summary>
@@ -98,11 +103,11 @@ Im Beispielspielstand steht der Zähler auf **37/30**. Wähle **Noch gesperrt** 
 
 </details>
 
-Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Woge aus.
+Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell.
 
 Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
-Öffne nach der Prüfung der ZIP auf dem Desktop **DLC · Mask of Darkness** oder wähle im Browser den DLC aus. Für sieben der elf Erfolge sind bei abgeschlossener Sequenz experimentelle Tests möglich. Die übrigen vier dienen nur der Untersuchung. Ich habe noch keinen dieser Tests im Spiel bestätigt.
+Öffne nach der Prüfung der ZIP auf dem Desktop **DLC · Mask of Darkness** oder wähle im Browser den DLC aus. Für sieben der elf Erfolge sind bei abgeschlossener Sequenz experimentelle Tests möglich. Die übrigen vier dienen nur der Untersuchung. Ich konnte noch nicht bestätigen, dass sich mit diesen Verfahren DLC-Erfolge freischalten lassen.
 
 In allen meinen Spielständen war Uvishka bereits besiegt und die Quest abgeschlossen. Mir fehlt ein Spielstand von vor dem Kampf zum Vergleich. Ist **Die Toten sterben zweimal** bei dir noch gesperrt, kannst du den unbenannten Schritt nach dem Kampf (Nr. 12) oder am Questende (Nr. 16) erneut auslösen. Ob einer davon den Erfolg vergibt, ist unklar. Prüfe die Vorschau, beginne jeden Test mit der Original-ZIP und stelle danach die Sicherung wieder her.
 
@@ -138,11 +143,15 @@ Im Browser kannst du außerdem Spielstände vergleichen und das Testergebnis als
 
 Für **Warrior Within** musst du alle zehn Athra-Wogen des Hauptspiels einsetzen. In meinem Spielstand war nur `Focus Anti Air` offen. Das entspricht **Shahbaz’ Spirit**. Vermutlich hatte ich diese Woge noch nie eingesetzt. Ich habe sie an einem Wak-Wak-Baum ausgerüstet und im Spiel eingesetzt. Dadurch wurde der Erfolg im unveränderten Originalspielstand freigeschaltet.
 
-Probiere im ursprünglichen Spielstand zuerst die noch offenen Athra-Wogen aus. Wenn du unsicher bist, setze alle zehn der Reihe nach ein.
+Öffne die [ZIP-Datei deines Spielstands](#1-spielstand-finden-und-sichern) im Browser. Suche unter **Prüfen** auf der Karte **Warrior Within** nach **Nicht erfasste Athra-Wogen**. Manche Namen beginnen mit `Focus`. Setze die aufgeführten Wogen im ursprünglichen Spielstand ein.
+
+- Wenn du gerade eine Woge eingesetzt hast und der Erfolg gesperrt bleibt, speichere und beende das Spiel. Sichere den gesamten Ordner `Saves` erneut außerhalb des Spielordners und von OneDrive. Behalte auch die bisherige Sicherung. Erstelle und prüfe eine **ZIP-Datei nur für den aktualisierten Spielstand**.
+- Kann die App deinen Fortschritt nicht lesen, prüfe eine andere Sicherung.
+- Gibt es keine offenen Bedingungen und ist der Erfolg trotz Einsatz aller zehn Wogen noch gesperrt? Prüfe, ob der aktive Speicherstand ausgewählt ist. Wähle auf der Erfolgskarte unter **Auszeichnung auf der Plattform** die Option **Noch gesperrt**. Dann siehst du, ob ein [experimenteller Test mit einer Kopie](#2-spielstand-prüfen-und-einen-test-vorbereiten) verfügbar ist.
 
 ## 3. Was du im Spiel tun musst
 
-Erstelle die Testdatei mit einer der beiden Oberflächen aus Abschnitt 2. Lade die Kopie wie in Abschnitt 4 beschrieben und führe dann die passende Aktion aus. Beginne jeden Versuch mit dem ursprünglichen ZIP-Archiv und halte beide Archive privat.
+Hier beschreibe ich, was ich in den Testkopien für bereits erfüllte Ziele getan habe. Falls du die Kopie noch vorbereiten musst, lies [Abschnitt 2](#2-spielstand-prüfen-und-einen-test-vorbereiten). [Abschnitt 4](#4-testspielstand-laden-ergebnis-prüfen-und-original-wiederherstellen) erklärt, wie du die Kopie lädst und das Original wiederherstellst. Verwende für weitere Versuche mit demselben Spielstand die ursprüngliche ZIP-Datei. Halte beide Archive privat.
 
 ### Zählerbasierte Erfolge
 
@@ -180,9 +189,9 @@ Das bloße Wiederherstellen der Krieger brachte bei meinem Versuch doppelte Abze
 
 1. Beende das Spiel und entpacke das erzeugte ZIP in einen temporären Ordner.
 2. Verschiebe den aktuellen Slot aus `Saves` an einen sicheren Ort außerhalb von OneDrive. Kopiere den vollständigen Testordner `SaveSlotN` in `Saves`. Vermeide eine Verschachtelung wie `SaveSlot1/SaveSlot1`.
-3. Starte das Spiel und lade den Testspielstand. Falls er sich nicht laden lässt, gehe direkt zu Schritt 5. Folge andernfalls der Anleitung für dein Ziel und wiederhole die Aktion, falls angegeben.
+3. Starte das Spiel und lade den Testspielstand. Falls er sich nicht laden lässt, gehe direkt zu Schritt 5. Folge der Anleitung in der **Reparaturvorschau** im Browser oder im **Bericht** der Desktop-App. Einzelheiten zu den erprobten Verfahren findest du in [Abschnitt 3](#3-was-du-im-spiel-tun-musst).
 4. Überprüfe den tatsächlichen Erfolg bzw. die Core-Herausforderung auf der jeweiligen Plattform. Core-Herausforderungen findest du bei Ubisoft Connect.
-5. Beende das Spiel unabhängig vom Ergebnis. Verschiebe den Testordner aus `Saves`, bevor du den Originalordner zurückkopierst. **Führe die Ordner nie zusammen.** Vergleiche `lastSavedFolder.txt` mit der Sicherung. Prüfe, ob sich der ursprüngliche Spielstand laden lässt, bevor du weiterspielst oder wieder Spielstände über die Cloud überträgst.
+5. Beende das Spiel unabhängig vom Ergebnis. Verschiebe den Testordner aus `Saves`, bevor du den Originalordner zurückkopierst. **Führe die Ordner nie zusammen.** Vergleiche `lastSavedFolder.txt` mit der Datei desselben Speicherplatzes in der Sicherung, die du unmittelbar vor dem Test erstellt hast. Prüfe, ob sich der ursprüngliche Spielstand laden lässt, bevor du weiterspielst oder wieder Spielstände über die Cloud überträgst.
 
 Beim Wiederherstellen des Originals gehen die Fortschritte aus der Testkopie verloren. Erfolge, die auf der Plattform bereits registriert sind, sollten freigeschaltet bleiben.
 

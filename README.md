@@ -4,6 +4,12 @@
 
 *Prince of Persia: The Lost Crown* · PC · Steam & Ubisoft Connect · Created by / Creato da [MaestroMephisto](https://github.com/MaestroMephisto)
 
+**[Open the web app / Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/)**
+
+Open a [ZIP of one save slot](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) to see the progress recorded in your save. Your save stays on your device.
+
+Apri lo [ZIP di uno slot](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup) per vedere i progressi registrati dal gioco. Il salvataggio resta sul tuo dispositivo.
+
 **GitHub guides / Guide su GitHub** · [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
 **Steam guides / Guide su Steam** · [English](https://steamcommunity.com/sharedfiles/filedetails/?id=3860466576) · [Italiano](https://steamcommunity.com/sharedfiles/filedetails/?id=3860487025)
@@ -40,9 +46,9 @@ After some trial and error I recovered **six achievements and two Ubisoft Connec
 
 | Objectives | What worked in my playthrough | What else you can try |
 |---|---|---|
-| 29 base-game Steam achievements | [Six procedures](guides/Guide_EN.md#how-this-started) | Experimental methods for the other 23, depending on the records in your save. |
+| 29 base-game Steam achievements | [Six procedures](guides/Guide_EN.md#objectives-i-recovered-using-edited-saves) | Experimental methods for the other 23, depending on the records in your save. |
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the requirements for the other 15 in the catalog and verify them in Ubisoft Connect. |
-| 11 *Mask of Darkness* achievements | No DLC method verified in game | Experimental methods for seven on compatible saves. The other four have information only. |
+| 11 *Mask of Darkness* achievements | No DLC unlock verified with these methods | Experimental methods for seven on compatible saves. The other four have information only. |
 
 [Coverage and experimental methods](docs/DIAGNOSTIC_CATALOG.md) · [Full investigation](docs/SAVE_INVESTIGATION.md)
 
@@ -53,6 +59,8 @@ Both apps work locally in English, Italian, German, Spanish and French. The brow
 If Ubisoft Connect shows English names, you can keep a different interface language and display the local Steam title, the English title or both. Look for the name selector below the desktop language menu or beside the category filter in **Analyze** after opening a ZIP. Core challenge names stay in English.
 
 **Before you start**, save at a Wak-Wak Tree and quit the game. [Find your slot](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), copy the entire `Saves` folder somewhere safe outside the game and OneDrive, then ZIP **one complete slot**, such as `SaveSlot1`. Include `lastSavedFolder.txt` and every `Save_…` subfolder.
+
+For **An Honorable End**, select this achievement on its own in either app. Confirm separately that the test copy will roll back the quest and remove all nine insignias.
 
 ### Web application
 
@@ -84,8 +92,10 @@ The file names include the version. The Windows packages are unsigned, so Window
 A test may repeat other quest events or fail to load. Use one device and keep Steam and Ubisoft Connect online. Do not upload the test slot to Ubisoft’s in-game cloud.
 
 1. With the game closed, extract the test ZIP into a temporary folder. Move your original slot somewhere safe outside `Saves` and OneDrive, then put the test slot in its place.
-2. Start the game and load the test slot. If it fails to load, go straight to step 3. Otherwise, follow the instructions for that objective, including any suggested retries, and check the result on the platform.
-3. Quit the game, move the test slot out of `Saves` and **restore the original without merging folders**, even if the award stayed locked. Check that the original loads before continuing. Progress made on the test copy will be lost. Start each new test from the original ZIP.
+2. Start the game and load the test slot. If it fails to load, go straight to step 3. Follow the instructions in **Repair preview** in the browser or **Report** in the desktop app. Check the result on the platform.
+3. Quit the game, move the test slot out of `Saves` and **restore the original without merging folders**, even if the award stayed locked. Check that `lastSavedFolder.txt` matches the file for the same slot in the backup you made just before the test. Make sure the original loads before continuing. Progress made on the test copy will be lost. For another test on the same save, start from the original ZIP.
+
+**If you’ve kept playing on the original slot**, save and quit the game. Make a fresh backup of the entire `Saves` folder outside the game folder and OneDrive. Keep the previous backup too. Create and analyze a ZIP of the updated slot only.
 
 [Full restoration instructions](guides/Guide_EN.md#4-install-the-test-verify-then-restore) · [Report a result](#help-investigate-a-missing-award) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
 
@@ -126,9 +136,9 @@ Dopo vari tentativi ho recuperato **sei achievement e due sfide Core di Ubisoft 
 
 | Obiettivi | Cosa ha funzionato nella mia partita | Cosa puoi provare negli altri casi |
 |---|---|---|
-| 29 achievement Steam del gioco base | [Sei procedure](guides/Guida_IT.md#perché-ho-creato-questo-strumento) | Per gli altri 23 ci sono metodi sperimentali, se lo slot contiene i dati necessari. |
+| 29 achievement Steam del gioco base | [Sei procedure](guides/Guida_IT.md#obiettivi-recuperati-con-copie-modificate) | Per gli altri 23 ci sono metodi sperimentali, se lo slot contiene i dati necessari. |
 | 17 sfide Core di Ubisoft Connect | The Silver Claw e Mixologist | Per le altre 15 consulta i requisiti nel catalogo e verifica i progressi su Ubisoft Connect. |
-| 11 achievement di *Mask of Darkness* | Nessun metodo verificato in gioco | Per sette ci sono prove sperimentali su slot compatibili. Per gli altri quattro trovi solo indicazioni. |
+| 11 achievement di *Mask of Darkness* | Nessuno sblocco del DLC confermato con questi metodi | Per sette ci sono prove sperimentali su slot compatibili. Per gli altri quattro trovi solo indicazioni. |
 
 ### Quale versione scegliere
 
@@ -137,6 +147,8 @@ Entrambe le app elaborano lo ZIP sul tuo dispositivo e sono disponibili in itali
 Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in italiano. In **Nomi achievement** scegli **Italiano**, **Inglese** o **Entrambi** per vedere, ad esempio, **Ora d'aria (Time Served)**. Sul desktop trovi il menu sotto **Lingua**. Nel browser compare in **Analizza** accanto al filtro degli obiettivi dopo aver aperto lo ZIP. I nomi delle sfide Core restano in inglese.
 
 **Prima di iniziare**, salva a un albero Wak-Wak e chiudi il gioco. [Trova lo slot e fai il backup](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup), anche se OneDrive sincronizza la cartella Documenti. Copia l’intera cartella `Saves` in un posto sicuro fuori dalla cartella del gioco e da OneDrive. Comprimi in ZIP **un solo slot completo**, per esempio `SaveSlot1`, con `lastSavedFolder.txt` e tutte le sottocartelle `Save_…`.
+
+Per **Una fine dignitosa** seleziona solo questo obiettivo, sia nel browser sia nell’app desktop. Conferma a parte che la missione verrà riportata indietro e le nove insegne verranno rimosse solo sulla copia di prova.
 
 ### Nel browser
 
@@ -168,8 +180,10 @@ I nomi dei file includono la versione. I pacchetti Windows non hanno una firma d
 La copia potrebbe far ripartire altri eventi o non caricarsi. Usa un solo dispositivo e lascia Steam e Ubisoft Connect connessi. Non caricare lo slot di prova nel cloud interno di Ubisoft.
 
 1. A gioco chiuso, estrai lo ZIP di prova in una cartella temporanea. Sposta lo slot originale in un posto sicuro fuori da `Saves` e da OneDrive, poi metti al suo posto lo slot di prova.
-2. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 3. Altrimenti segui le istruzioni per l’obiettivo, ripeti l’azione se indicato e controlla il risultato sulla piattaforma.
-3. Chiudi il gioco, sposta lo slot di prova fuori da `Saves` e **rimetti al suo posto l’originale senza unire le cartelle**, anche se l’achievement è rimasto bloccato. Verifica che la partita originale si carichi prima di continuare. I progressi fatti sulla copia di prova andranno persi. Per ogni nuova prova riparti dallo ZIP originale.
+2. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 3. Segui le istruzioni nell’**Anteprima della riparazione** sul sito o nel **Resoconto** dell’app desktop. Controlla l’esito sulla piattaforma.
+3. Chiudi il gioco, sposta lo slot di prova fuori da `Saves` e **rimetti al suo posto l’originale senza unire le cartelle**, anche se l’achievement è rimasto bloccato. Confronta `lastSavedFolder.txt` con il file dello stesso slot nel backup fatto subito prima della prova. Verifica che la partita originale si carichi prima di continuare. I progressi fatti sulla copia di prova andranno persi. Per ripetere la prova sullo stesso salvataggio riparti dallo ZIP originale.
+
+**Se hai continuato a giocare sulla partita originale**, salva e chiudi il gioco. Fai un nuovo backup dell’intera cartella `Saves` fuori dalla cartella del gioco e da OneDrive. Conserva anche il precedente. Crea e analizza uno ZIP del solo slot aggiornato.
 
 [Procedura completa di ripristino](guides/Guida_IT.md#4-caricare-il-file-modificato-e-ripristinare-quello-originale) · [Esempi di prove alternative](guides/Guida_IT.md#altri-obiettivi-bloccati)
 

@@ -18,6 +18,8 @@ Giocavo su un PC e su un PC da gioco portatile e trasferivo la partita con il cl
 
 Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti. Ho verificato in gioco le otto procedure delle due tabelle qui sotto. Per gli altri achievement del gioco base puoi provare le [varianti sperimentali](#altri-obiettivi-bloccati).
 
+### Obiettivi recuperati con copie modificate
+
 | Achievement | Metodo verificato |
 |---|---|
 | Tutto il tempo del mondo | Riattivare il contatore a 9.999 e ottenere cristalli. |
@@ -37,6 +39,8 @@ Le due sfide Core che ho recuperato si controllano direttamente in Ubisoft Conne
 **Limiti.** Ho provato queste procedure su una sola partita PC. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se il programma rifiuta una riparazione, conserva lo slot originale.
 
 L’indice pubblico comprende 17 sfide Core. Per le altre 15 puoi consultare i requisiti nel catalogo. [Copertura delle sfide Core, in inglese](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
+
+Per **Spirito guerriero** prova prima le Onde di Athra nella partita originale. Puoi usarle tutte e dieci, una alla volta, oppure [controllare quali ti mancano](#come-individuare-unonda-di-athra-mancante).
 
 ## 1. Trovare il salvataggio e fare il backup
 
@@ -88,8 +92,11 @@ Per lavorare offline, scarica **TLC-Recovery.html** dalla sezione **Assets** del
 
 1. Apri lo ZIP di uno slot. In **Analizza**, apri **Mostra obiettivi** e scegli **Gioco base Steam**, **Mask of Darkness (DLC Steam)** o **Ubisoft Connect Core**. Controlla lo stato sulla piattaforma. Se hai soddisfatto i requisiti e l’obiettivo manca, scegli **Ancora bloccato** sulla scheda.
 2. Per una procedura delle tabelle, spunta **Seleziona per riparare** e premi **Rivedi le riparazioni selezionate**. Se la casella è disattivata, controlla i requisiti sulla scheda e deseleziona eventuali prove incompatibili. Per un tentativo sperimentale, scegli un solo metodo sulla scheda e premi **Ripara**.
+
+   Per **Una fine dignitosa** seleziona solo questo obiettivo. In **Ripara** conferma a parte che la missione verrà riportata indietro e le nove insegne verranno rimosse solo sulla copia di prova.
+
 3. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, apri **Dettagli tecnici** per controllare le modifiche e scegli **Scarica ZIP di prova**.
-4. Segui il paragrafo 4 per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
+4. Segui la [sezione 4](#4-caricare-il-file-modificato-e-ripristinare-quello-originale) per caricare la copia e ripristinare l’originale. Per provare un altro metodo riparti dallo ZIP originale. **Confronta** permette di esaminare due istantanee o due ZIP.
 
 <details>
 <summary>Schermata del sito · Danza in aria</summary>
@@ -100,9 +107,9 @@ Il salvataggio di esempio segna **37/30**. Scegli **Ancora bloccato** solo se ha
 
 </details>
 
-Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
+Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
-Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho verificato in gioco nessuno dei tentativi del DLC.
+Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho ancora confermato lo sblocco di alcun achievement del DLC con questi metodi.
 
 In tutti i miei salvataggi avevo già sconfitto Uvishka e completato **Una serpe nell’erba**. Mi manca una copia precedente allo scontro per capire quale passaggio, se ce n’è uno, assegni il premio. Se a te **Si muore solo due volte** risulta ancora bloccato, puoi provare separatamente il passaggio 12 dopo lo scontro o il 16 a fine missione. Entrambi sono privi di nome. Riparti sempre dallo ZIP originale e ripristina lo slot dopo ogni prova.
 
@@ -140,11 +147,15 @@ Nel mio salvataggio il contatore interno di Danza in aria era a 31/30, quello di
 
 Per **Spirito guerriero** (Warrior Within) devi usare tutte e dieci le Onde di Athra del gioco base. Nel mio salvataggio l’unica condizione ancora aperta era `Focus Anti Air`, che corrisponde a **Spirito di Shahbaz** (Shahbaz’ Spirit). Probabilmente non avevo mai usato quell’Onda. L’ho equipaggiata a un albero Wak-Wak e l’ho usata in gioco. L’achievement si è sbloccato sul salvataggio originale, senza modifiche.
 
-Controlla quali Onde risultano ancora da usare e provale sul tuo salvataggio originale. Se hai dubbi, usale tutte e dieci, una alla volta.
+Apri lo [ZIP dello slot](#1-trovare-il-salvataggio-e-fare-il-backup) nel browser. In **Analizza**, sulla scheda di **Spirito guerriero**, cerca **Onde di Athra non registrate**. Alcune hanno nomi che iniziano per `Focus`. Usa le Onde indicate nella partita originale.
+
+- Se hai appena usato un’Onda e l’achievement resta bloccato, salva e chiudi il gioco. Fai un nuovo backup dell’intera cartella `Saves` fuori dalla cartella del gioco e da OneDrive. Conserva anche il backup precedente. Crea e analizza uno **ZIP del solo slot aggiornato**.
+- Se l’app non riesce a leggere i progressi, analizza un altro backup.
+- Se non risultano condizioni in sospeso e l’achievement resta bloccato dopo aver usato tutte e dieci le Onde, controlla di aver selezionato l’istantanea attiva. Sulla scheda dell’achievement imposta **Premio sulla piattaforma** su **Ancora bloccato** per vedere se è disponibile una [prova sperimentale su una copia](#altri-obiettivi-bloccati).
 
 ## 3. Cosa fare in gioco per ogni obiettivo
 
-Scegli l’obiettivo nell’interfaccia che preferisci e crea lo ZIP di prova come descritto al punto 2. Caricalo seguendo il punto 4, poi esegui l’azione corrispondente qui sotto. Per ogni nuovo tentativo riparti dallo ZIP originale. Conserva entrambi gli archivi in privato.
+Qui trovi le azioni da ripetere sulla copia per gli obiettivi di cui hai già soddisfatto i requisiti. Se devi ancora creare la copia, segui la [sezione 2](#2-analizzare-lo-slot-e-preparare-una-prova). La [sezione 4](#4-caricare-il-file-modificato-e-ripristinare-quello-originale) spiega come caricarla e ripristinare l’originale. Per ripetere una prova sullo stesso salvataggio, riparti dallo ZIP originale. Conserva entrambi gli archivi in privato.
 
 ### Contatori bloccati
 
@@ -185,21 +196,21 @@ Quando ho sconfitto di nuovo due guerrieri a missione già conclusa, ho ottenuto
 1. Chiudi completamente il gioco.
 2. Estrai lo ZIP di test in una cartella temporanea.
 3. Sposta la cartella dello slot attuale fuori da `Saves`, in un posto sicuro fuori da OneDrive, quindi copia lo slot di test nella cartella `Saves` corretta. Evita cartelle annidate del tipo `SaveSlot1/SaveSlot1`.
-4. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 5. Altrimenti segui le istruzioni per l’obiettivo, ripeti l’azione se indicato e verifica il risultato sulla piattaforma. Per le sfide Core controlla Ubisoft Connect.
+4. Avvia il gioco e carica lo slot di prova. Se non si carica, passa subito al punto 5. Segui le istruzioni nell’**Anteprima della riparazione** sul sito o nel **Resoconto** dell’app desktop. Per i casi verificati trovi altri dettagli nella [sezione 3](#3-cosa-fare-in-gioco-per-ogni-obiettivo). Verifica l’esito sulla piattaforma, poi passa al punto 5. Le sfide Core si controllano su Ubisoft Connect.
 5. Qualunque sia l’esito, chiudi il gioco e sposta lo slot di prova fuori da `Saves` prima di rimettere al suo posto la cartella originale. **Non unire le due cartelle.**
-6. Controlla che `lastSavedFolder.txt` coincida con quello del backup e che lo slot originale si carichi prima di continuare a giocare.
+6. Confronta `lastSavedFolder.txt` con il file dello stesso slot nel backup fatto subito prima della prova. Verifica che la partita originale si carichi prima di riprendere a giocare.
 
 I progressi fatti sulla copia di prova andranno persi. Gli achievement già registrati sulla piattaforma dovrebbero restare sbloccati quando ripristini l’originale.
 
 ## Altri obiettivi bloccati
 
-**Basta lo ZIP di uno slot.** Nell’app desktop usa la scheda **Prove sperimentali** come descritto al punto 2. Nel browser, in **Analizza**, segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
+**Basta lo ZIP di uno slot.** Nell’app desktop usa la scheda **Prove sperimentali** come descritto nella [sezione 2](#2-analizzare-lo-slot-e-preparare-una-prova). Nel browser, in **Analizza**, segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
 
 - Per **Ora d'aria**, prova prima a rieseguire solo il passaggio del premio. Se non basta, prova a rieseguire anche i passaggi successivi. La sconfitta del Carceriere resta registrata in entrambe le copie.
 - Per **Trappola mortale** puoi riportare a 4 la condizione e la possibile statistica globale, oppure solo la condizione. Lancia un nemico sugli spuntoni per ucciderlo. La terza variante prova a ripetere l’evento già registrato al caricamento.
 - Per **Sete di conoscenza** puoi rieseguire il passaggio della statistica o riaprire il controllo della collezione. Il collegamento con gli amuleti va verificato in partita.
 
-Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo il paragrafo 4. Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nel browser, nella schermata dell’anteprima, puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
+Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo la [sezione 4](#4-caricare-il-file-modificato-e-ripristinare-quello-originale). Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nel browser, nella schermata dell’anteprima, puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
 
 ### Controlli utili
 

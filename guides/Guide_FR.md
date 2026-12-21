@@ -36,6 +36,8 @@ J’ai testé ces procédures sur une seule partie PC. La compatibilité dépend
 
 Le catalogue reprend les 17 défis Core de l’index public. Vérifiez leur progression dans Ubisoft Connect. [Couverture Core en anglais](../docs/DIAGNOSTIC_CATALOG.md#ubisoft-connect-core)
 
+Pour **L'âme du guerrier**, essayez d’abord les éruptions d’Athra sur votre sauvegarde d’origine. Vous pouvez utiliser les dix l’une après l’autre ou [vérifier lesquelles vous manquent](#identifier-léruption-dathra-manquante).
+
 ## 1. Trouver la sauvegarde et en faire une copie
 
 1. Sauvegardez à un arbre Wak-Wak, notez le numéro de l’emplacement et quittez complètement le jeu.
@@ -86,8 +88,11 @@ Pour travailler hors ligne, téléchargez **TLC-Recovery.html** dans la rubrique
 
 1. Ouvrez le ZIP d’un emplacement. Dans **Analyser**, ouvrez **Afficher les objectifs** et choisissez **Jeu de base Steam**, **Mask of Darkness (DLC Steam)** ou **Ubisoft Connect Core**. Vérifiez le statut sur la plateforme concernée. Choisissez **Toujours verrouillé** si vous avez rempli les conditions et que la récompense manque.
 2. Pour une procédure des tableaux, cochez **Sélectionner pour la réparation**, puis cliquez sur **Examiner les réparations sélectionnées**. Si la case reste grisée, vérifiez les conditions de la fiche et désélectionnez les options incompatibles. Pour un essai expérimental, choisissez une seule méthode sur la fiche et cliquez sur **Réparer**.
+
+   Pour **Une fin honorable**, sélectionnez uniquement ce succès. Dans **Réparer**, confirmez séparément le retour à une étape antérieure de la quête et le retrait des neuf insignes sur la seule copie de test.
+
 3. Dans **Réparer**, confirmez la copie de sécurité et les risques indiqués. Cliquez sur **Afficher l’aperçu**, ouvrez **Détails techniques** pour vérifier les modifications puis choisissez **Télécharger le ZIP de test**.
-4. Suivez la section 4 pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repartez du ZIP original à chaque essai.
+4. Suivez la [section 4](#4-charger-la-copie-vérifier-le-succès-et-restaurer-loriginal) pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repartez du ZIP original à chaque essai.
 
 <details>
 <summary>Capture du navigateur · Danseur des airs</summary>
@@ -98,11 +103,11 @@ Le compteur de cette sauvegarde de démonstration indique **37/30**. Choisissez 
 
 </details>
 
-L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales. Pour L'âme du guerrier, essayez d’abord l’éruption d’Athra manquante.
+L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales.
 
 Pour **Détention**, relancez d’abord uniquement l’étape du succès. En cas d’échec, essayez la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indiquez le résultat et cliquez sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Gardez votre sauvegarde privée.
 
-Après l’analyse du ZIP, ouvrez **DLC · Mask of Darkness** sur ordinateur ou sélectionnez le DLC dans le navigateur. Sept des onze succès proposent des essais expérimentaux si la séquence correspondante est terminée. Les quatre autres restent en observation. Je n’ai vérifié aucun de ces essais en jeu.
+Après l’analyse du ZIP, ouvrez **DLC · Mask of Darkness** sur ordinateur ou sélectionnez le DLC dans le navigateur. Sept des onze succès proposent des essais expérimentaux si la séquence correspondante est terminée. Les quatre autres restent en observation. Je n’ai encore confirmé le déblocage d’aucun succès du DLC avec ces méthodes.
 
 Dans toutes mes sauvegardes, j’avais déjà vaincu Uvishka et terminé la quête. Je n’ai aucune sauvegarde antérieure au combat pour comparer. Si **On ne meurt que deux fois** reste verrouillé chez vous, vous pouvez relancer l’étape sans nom après le combat (n° 12) ou celle de fin de quête (n° 16). J’ignore si l’une des deux attribue le succès. Vérifiez l’aperçu, repartez du ZIP d’origine et restaurez votre sauvegarde après chaque essai.
 
@@ -138,11 +143,15 @@ Utilisez le navigateur pour comparer des instantanés ou télécharger le rappor
 
 Pour obtenir **L'âme du guerrier**, vous devez utiliser les dix éruptions d’Athra du jeu de base. Dans ma sauvegarde, seule la condition `Focus Anti Air` restait ouverte. Elle correspond à **Shahbaz’ Spirit**. Je n’avais probablement jamais utilisé cette éruption. Je l’ai équipée à un arbre Wak-Wak, puis utilisée en jeu. Le succès s’est débloqué sur ma sauvegarde d’origine, sans aucune modification.
 
-Essayez les éruptions encore en attente sur votre sauvegarde d’origine. En cas de doute, utilisez les dix l’une après l’autre.
+Ouvrez le [ZIP de votre emplacement](#1-trouver-la-sauvegarde-et-en-faire-une-copie) dans le navigateur. Dans **Analyser**, cherchez **Éruptions d’Athra non enregistrées** sur la fiche **L'âme du guerrier**. Certains noms commencent par `Focus`. Utilisez les éruptions indiquées sur votre sauvegarde d’origine.
+
+- Si vous venez d’utiliser une éruption et que le succès reste verrouillé, sauvegardez et quittez le jeu. Faites une nouvelle copie du dossier `Saves` complet en dehors du dossier du jeu et de OneDrive. Conservez aussi la copie précédente. Créez et analysez un **ZIP contenant uniquement l’emplacement mis à jour**.
+- Si l’application ne peut pas lire votre progression, analysez une autre sauvegarde.
+- Si aucune condition n’est en attente et que le succès reste verrouillé après l’utilisation des dix éruptions, vérifiez que l’instantané actif est sélectionné. Sur la fiche du succès, choisissez **Toujours verrouillé** sous **Succès sur la plateforme** pour voir si un [essai expérimental sur une copie](#2-examiner-la-sauvegarde-et-préparer-un-essai) est disponible.
 
 ## 3. Que faire en jeu ?
 
-Créez le ZIP de test avec l’une des deux interfaces de la section 2. Chargez la copie en suivant la section 4, puis effectuez l’action qui correspond à votre objectif. Repartez du ZIP d’origine à chaque essai et gardez les deux archives privées.
+Voici les actions que j’ai effectuées sur les copies de test pour les objectifs dont j’avais déjà rempli les conditions. Si vous devez encore préparer la copie, consultez la [section 2](#2-examiner-la-sauvegarde-et-préparer-un-essai). La [section 4](#4-charger-la-copie-vérifier-le-succès-et-restaurer-loriginal) explique comment la charger et restaurer l’original. Pour refaire un essai sur la même sauvegarde, repartez du ZIP d’origine. Gardez les deux archives privées.
 
 ### Succès à compteur
 
@@ -180,9 +189,9 @@ En faisant réapparaître les guerriers, j’ai d’abord obtenu des insignes en
 
 1. Fermez le jeu et extrayez le ZIP de test dans un dossier temporaire.
 2. Déplacez le dossier actuel en lieu sûr, hors de `Saves` et de OneDrive. Copiez le dossier de test `SaveSlotN` entier dans `Saves`. Évitez une arborescence comme `SaveSlot1/SaveSlot1`.
-3. Lancez le jeu et chargez la sauvegarde de test. Si le chargement échoue, passez directement à l’étape 5. Sinon, suivez les instructions de l’objectif et répétez l’action si la procédure le prévoit.
+3. Lancez le jeu et chargez la sauvegarde de test. Si le chargement échoue, passez directement à l’étape 5. Suivez les instructions de l’**Aperçu de la réparation** dans le navigateur ou du **Rapport** dans l’application de bureau. La [section 3](#3-que-faire-en-jeu-) détaille les cas que j’ai testés.
 4. Vérifiez la récompense sur la plateforme concernée. Les défis Core se trouvent dans Ubisoft Connect.
-5. Quel que soit le résultat, fermez le jeu. Déplacez le dossier de test hors de `Saves` avant de remettre le dossier d’origine. **Ne fusionnez jamais les deux dossiers.** Comparez `lastSavedFolder.txt` avec celui de la copie de secours. Vérifiez que le jeu charge la sauvegarde d’origine avant de reprendre votre partie ou les transferts par le cloud.
+5. Quel que soit le résultat, fermez le jeu. Déplacez le dossier de test hors de `Saves` avant de remettre le dossier d’origine. **Ne fusionnez jamais les deux dossiers.** Comparez `lastSavedFolder.txt` au fichier du même emplacement dans la copie de sauvegarde effectuée juste avant le test. Vérifiez que le jeu charge la sauvegarde d’origine avant de reprendre votre partie ou les transferts par le cloud.
 
 En restaurant la sauvegarde d’origine, vous perdrez les progrès réalisés sur la copie de test. Les succès déjà enregistrés par la plateforme devraient rester débloqués.
 
