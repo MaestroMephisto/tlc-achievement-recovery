@@ -9,6 +9,8 @@ from pathlib import Path
 import sys
 import traceback
 
+from tlc_language import LANGUAGES, Translation, initial_language, remember_language, sort_key
+
 try:
     import tkinter as tk
     from tkinter import filedialog, ttk
@@ -23,78 +25,6 @@ except ModuleNotFoundError as exc:
     recovery = None
 
 
-REPAIR_LABELS = {
-    "air-dancer": "Air Dancer",
-    "shock-trooper": "Shock Trooper",
-    "crystals": "All the Time in the World",
-    "maneater": "The Maneater",
-    "parallel-universe": "Parallel Universe",
-    "silver-claw": "The Silver Claw (Ubisoft Core)",
-    "mixologist": "Mixologist (Ubisoft Core)",
-    "honorable-end": "An Honorable End",
-}
-IN_GAME_STEPS = {
-    'air-dancer':
-        'Launch a weak enemy into the air and finish it with an aerial combo. Repeat with another enemy '
-        'if the achievement stays locked.',
-    'shock-trooper':
-        'Parry a yellow-flashing attack and make sure the follow-up opportunity attack kills the enemy.',
-    'crystals':
-        'Collect at least one Time Crystal. If the achievement stays locked, collect a few more to give '
-        'the game another chance to register it.',
-    'maneater':
-        'Let the test save finish loading, then check for the award. Loading was enough in the verified '
-        'test. The Manticore stays defeated.',
-    'parallel-universe':
-        'Let the test save finish loading, then check for the award. Loading was enough in the verified '
-        'test. Alternate Sargon stays defeated.',
-    'silver-claw':
-        'Use the Catacombs fast travel point in the Depths. Head right, then up into the short corridor '
-        'to the giant crab. Break its armored claw with an Athra Surge and defeat it. Check the Core '
-        'challenge in Ubisoft Connect.',
-    'mixologist':
-        'Visit the Mage in the Haven and buy all three potion-efficiency upgrades again. Look for '
-        'efficiency in the shop menu. Check the Core challenge in Ubisoft Connect.',
-    'honorable-end':
-        'Check the award after loading. If it stays locked, defeat one restored warrior in the Tower of '
-        'Silence or the Depths. The Tower of Silence was used in the successful test. Restore your '
-        'original immediately after the check.',
-}
-ZIP_TYPES = [("ZIP archive", "*.zip"), ("All files", "*")]
-METHOD_LABELS = {
-    "replay": "Replay only the award or statistics action",
-    "sequence": "Replay the award and the following actions",
-    "counter": "Set the quest count and possible global statistic to 4",
-    "condition": "Set only the quest count to 4",
-    "recheck": "Reopen the conditions for another check",
-    "surge": "Reopen only Shahbaz’s Spirit",
-    "visit": "Reopen the visit to the area",
-    "refresh": "Reload pending checks and preserve their counts",
-}
-TRIAL_ACTIONS = {
-    "deadly-trap": "Throw an enemy into spikes and kill it.",
-    "natural-resources": "Collect another ore. If none remain, try the event replay instead.",
-    "betrayal": "Kill an enemy using the Dimensional Claw.",
-    "blessing-of-shamshir": "Visit the forge and check both weapon upgrades. Buy a remaining upgrade if available.",
-    "charitable-soul": "Open the side quest log and revisit the last quest location.",
-    "elixir-of-gods": "Check your health at a Wak-Wak tree and collect a remaining petal if available.",
-    "glory-of-faravahar": "Change the equipped amulets at a Wak-Wak tree and check necklace capacity.",
-    "tools-of-a-prophet": "Open your collection at a Wak-Wak tree and equip a different amulet.",
-    "tree-of-life": "Speak to a Wak-Wak head again, starting with the last one you found.",
-    "cyras-last-hope": "Leave and return to the herbalist’s last camp in Hyrcanian Forest.",
-    "spectre-of-the-seas": "Return to the ghost ship from the lighthouse.",
-    "warrior-within": "Use the Athra Surges still marked as pending.",
-}
-
-
-def trial_action(objective, method):
-    if method in ("replay", "sequence"):
-        return "Let the slot finish loading. Check Steam, then revisit the event location if still locked."
-    if method == "surge":
-        return "Equip Shahbaz’s Spirit at a Wak-Wak tree and use it in combat."
-    return TRIAL_ACTIONS.get(objective, "Repeat the pending action in the game and check Steam.")
-
-
 def inspect_slot(source, *, emit):
     save = recovery.Save(source)
     pending = save.inspect(emit=emit)
@@ -105,11 +35,7 @@ def inspect_slot(source, *, emit):
         titles = {o["title"]: o["id"] for o in load_catalog()["objectives"]
                   if o["category"] == "steam-base" and o["coverage"] == "experimental"}
         pairs = tlc_trials.available_trials(save)
-        count = len({key for key, _ in pairs})
-        emit(f"Experimental: {len(pairs)} methods available for {count} of {len(titles)} "
-             "other base-game achievements. Open the Experimental tab to preview one.")
     except (ImportError, *recovery.SAVE_ERRORS) as exc:
-        emit("Experimental methods unavailable. Extract the complete project ZIP.")
         emit(recovery.describe_save_error(exc))
         titles, pairs = {}, []
     return pending, titles, pairs, save.source_hash
@@ -131,40 +57,12 @@ def prepare_trial(source, selection, source_hash, *, emit, output=None, preview=
     return signature
 
 
-def format_test_instructions(fixes, trial=None):
-    steps = [
-        "What to do in the game",
-        "",
-        "1. Close the game. Extract the test ZIP separately. Move the current slot somewhere safe "
-        "and put the complete test slot folder in Saves. Keep the test copy out of cloud saves.",
-        "2. Start the game, load the test slot and follow the steps below.",
-    ]
-    for fix in fixes:
-        steps.extend(("", REPAIR_LABELS[fix], IN_GAME_STEPS[fix]))
-    if trial:
-        title, selection = trial
-        steps.extend(("", title + " (experimental)", trial_action(*selection)))
-    steps.extend((
-        "",
-        "3. Check Steam or Ubisoft Connect. Close the game and restore the original backed-up "
-        "slot, even if the award is still locked.",
-    ))
-    return "\n".join(steps)
-
-
-def athra_hint(pending):
-    if not pending:
-        return ""
-    hint = "Warrior Within: use the original save. "
-    if "Focus Anti Air" in pending:
-        hint += "Equip Shahbaz' Spirit at a Wak-Wak tree and use it in the game. "
-    if set(pending) - {"Focus Anti Air"}:
-        hint += "Try the pending Athra Surges listed below. If unsure, try all ten base-game surges in turn."
-    return hint.strip()
-
-
 class RecoveryApp:
-    def __init__(self, window):
+    def __init__(self, window, language=None):
+        self.tr = Translation(language or initial_language())
+        self.labels = {}
+        self.last_report = None
+        self.status_key = "ready"
         self.window = window
         self.executor = ThreadPoolExecutor(max_workers=1)
         self.task = None
@@ -175,9 +73,10 @@ class RecoveryApp:
         self.experimental = False
         self.trial_titles = {}
         self.trials = []
+        self.method_choices = []
         self.source_hash = None
         self.preview = None
-        self.status = tk.StringVar(window, "Ready")
+        self.status = tk.StringVar(window, self.tr["ready"])
         self.fixes = {fix: tk.BooleanVar(window) for fix in recovery.FIXES}
         self.suggested_destination = ""
         self.inputs = []
@@ -192,67 +91,70 @@ class RecoveryApp:
         form.columnconfigure(0, weight=1)
         form.rowconfigure(5, weight=1)
 
-        ttk.Label(
-            form,
-            text=("Inspect one complete slot ZIP. The first tab covers six achievements and two Core challenges. "
-                  "For the other 23 base achievements, open Experimental."),
-            wraplength=670,
-        ).grid(row=0, column=0, sticky="w", pady=(0, 12))
+        header = ttk.Frame(form)
+        header.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        header.columnconfigure(0, weight=1)
+        self.intro = self.label(header, "intro", wraplength=480)
+        self.intro.grid(row=0, column=0, sticky="w", padx=(0, 10))
+        header.bind("<Configure>", lambda e: self.intro.configure(wraplength=max(350, e.width - 225)))
+        self.label(header, "language").grid(row=0, column=1, padx=(0, 6))
+        self.language_box = ttk.Combobox(header, state="readonly", width=11, values=list(LANGUAGES.values()))
+        self.language_box.set(LANGUAGES[self.tr.code])
+        self.language_box.grid(row=0, column=2)
+        self.language_box.bind("<<ComboboxSelected>>", self.change_language)
 
         paths = ttk.Frame(form)
         paths.grid(row=1, column=0, sticky="ew")
         paths.columnconfigure(1, weight=1)
-        self.source_entry = self.add_path(paths, 0, "Source ZIP", self.source, self.choose_source)
-        self.add_path(paths, 1, "Test ZIP", self.destination, self.choose_destination)
+        self.source_entry = self.add_path(paths, 0, "source", self.source, self.choose_source)
+        self.add_path(paths, 1, "target", self.destination, self.choose_destination)
 
         self.tabs = ttk.Notebook(form)
         self.tabs.grid(row=2, column=0, sticky="ew", pady=(10, 8))
         repairs = ttk.Frame(self.tabs, padding=10)
-        self.tabs.add(repairs, text="Repairs to replay")
+        self.tabs.add(repairs, text=self.tr["repairs"])
         repairs.columnconfigure((0, 1), weight=1)
+        self.fix_buttons = {}
         for index, (fix, selected) in enumerate(self.fixes.items()):
-            button = ttk.Checkbutton(repairs, text=REPAIR_LABELS[fix], variable=selected)
+            button = ttk.Checkbutton(repairs, text=self.tr.names[fix], variable=selected)
             button.grid(row=index // 2, column=index % 2, sticky="w", padx=(0, 12), pady=2)
+            self.fix_buttons[fix] = button
             self.inputs.append(button)
             selected.trace_add("write", self.reset_confirmation)
 
         panel = ttk.Frame(self.tabs, padding=10)
-        self.tabs.add(panel, text="Experimental")
+        self.tabs.add(panel, text=self.tr["trials"])
         panel.columnconfigure(1, weight=1)
-        ttk.Label(panel, text="Achievement").grid(row=0, column=0, sticky="w", padx=(0, 12))
+        self.label(panel, "achievement").grid(row=0, column=0, sticky="w", padx=(0, 12))
         self.objective_box = ttk.Combobox(panel, state="readonly", height=12)
         self.objective_box.grid(row=0, column=1, sticky="ew")
         self.objective_box.bind("<<ComboboxSelected>>", self.objective_changed)
-        ttk.Label(panel, text="Method").grid(row=1, column=0, sticky="w")
+        self.label(panel, "method").grid(row=1, column=0, sticky="w")
         self.method_box = ttk.Combobox(panel, state="readonly")
         self.method_box.grid(row=1, column=1, sticky="ew", pady=5)
         self.method_box.bind("<<ComboboxSelected>>", self.method_changed)
         self.hint = ttk.Label(panel, wraplength=630)
         self.hint.grid(row=2, column=0, columnspan=2, sticky="w")
-        self.risk_box = ttk.Checkbutton(panel, variable=self.risk,
-            text="I accept that this test can replay other events or prevent loading. I’ll restore my backup.")
+        self.risk_box = self.label(panel, "risk", ttk.Checkbutton, variable=self.risk)
         self.risk_box.grid(row=3, column=0, columnspan=2, sticky="w", pady=(4, 0))
         self.tabs.bind("<<NotebookTabChanged>>", self.tab_changed)
-        self.confirmation = ttk.Checkbutton(
-            form, text="I earned the selected objectives, they are still locked and I have an untouched backup.",
-            variable=self.confirmed,
-        )
+        self.confirmation = self.label(form, "confirm", ttk.Checkbutton, variable=self.confirmed)
         self.confirmation.grid(row=3, column=0, sticky="w", pady=(0, 8))
         self.inputs.append(self.confirmation)
 
         actions = ttk.Frame(form)
         actions.grid(row=4, column=0, sticky="ew", pady=(0, 8))
         actions.columnconfigure(3, weight=1)
-        self.inspect_button = ttk.Button(actions, text="Inspect save", command=self.start_inspect)
+        self.inspect_button = self.label(actions, "inspect", ttk.Button, command=self.start_inspect)
         self.inspect_button.grid(row=0, column=0, padx=(0, 8))
-        self.preview_button = ttk.Button(actions, text="Preview", command=self.start_preview)
+        self.preview_button = self.label(actions, "preview", ttk.Button, command=self.start_preview)
         self.preview_button.grid(row=0, column=1, padx=(0, 8))
         self.preview_button.grid_remove()
-        self.repair_button = ttk.Button(actions, text="Create test ZIP", command=self.start_repair)
+        self.repair_button = self.label(actions, "create", ttk.Button, command=self.start_repair)
         self.repair_button.grid(row=0, column=2)
         ttk.Label(actions, textvariable=self.status).grid(row=0, column=3, sticky="e")
 
-        report = ttk.LabelFrame(form, text="Report", padding=6)
+        report = self.label(form, "report", ttk.LabelFrame, padding=6)
         report.grid(row=5, column=0, sticky="nsew")
         report.columnconfigure(0, weight=1)
         report.rowconfigure(0, weight=1)
@@ -272,11 +174,48 @@ class RecoveryApp:
         self.refresh()
         self.source_entry.focus_set()
 
+    def label(self, parent, key, widget=ttk.Label, **options):
+        control = widget(parent, text=self.tr[key], **options)
+        self.labels[control] = key
+        return control
+
+    def change_language(self, *_):
+        if self.task is not None:
+            return
+        lang = next(code for code, name in LANGUAGES.items() if name == self.language_box.get())
+        if lang == self.tr.code:
+            return
+        try:
+            self.tr = Translation(lang)
+        except (OSError, ValueError, KeyError):
+            self.language_box.set(LANGUAGES[self.tr.code])
+            self.status.set(self.tr["missing"])
+            return
+        remember_language(lang)
+        for widget, key in self.labels.items():
+            widget.configure(text=self.tr[key])
+        self.tabs.tab(0, text=self.tr["repairs"])
+        self.tabs.tab(1, text=self.tr["trials"])
+        for fix, widget in self.fix_buttons.items():
+            widget.configure(text=self.tr.names[fix])
+        # Only the display strings change. Keep the IDs, user choices and reviewed bytes.
+        key = self.trial_titles.get(self.objective_box.get())
+        index = self.method_box.current()
+        self.populate_titles(self.trial_titles.values(), key)
+        self.populate_methods(index)
+        self.update_hint()
+        self.refresh()
+        self.render_report()
+
+    def set_status(self, key):
+        self.status_key = key
+        self.status.set(self.tr[key])
+
     def add_path(self, parent, row, label, value, browse):
-        ttk.Label(parent, text=label).grid(row=row, column=0, sticky="w", padx=(0, 12), pady=3)
+        self.label(parent, label).grid(row=row, column=0, sticky="w", padx=(0, 12), pady=3)
         entry = ttk.Entry(parent, textvariable=value, width=50)
         entry.grid(row=row, column=1, sticky="ew", pady=3)
-        button = ttk.Button(parent, text="Browse…", command=browse)
+        button = self.label(parent, "browse", ttk.Button, command=browse)
         button.grid(row=row, column=2, padx=(8, 0), pady=3)
         self.inputs.extend((entry, button))
         return entry
@@ -287,6 +226,7 @@ class RecoveryApp:
     def source_changed(self, *_):
         self.trial_titles = {}
         self.trials = []
+        self.method_choices = []
         self.source_hash = None
         self.objective_box.configure(values=())
         self.objective_box.set("")
@@ -308,15 +248,20 @@ class RecoveryApp:
     def trial_selection(self):
         if not self.experimental:
             return None
+        index = self.method_box.current()
+        return self.method_choices[index] if 0 <= index < len(self.method_choices) else None
+
+    def populate_methods(self, index=0):
         key = self.trial_titles.get(self.objective_box.get())
-        return next(((obj, method) for obj, method in self.trials
-                     if obj == key and METHOD_LABELS[method] == self.method_box.get()), None)
+        self.method_choices = [pair for pair in self.trials if pair[0] == key]
+        self.method_box.configure(values=[self.tr[m] for _, m in self.method_choices])
+        if self.method_choices:
+            self.method_box.current(max(index, 0))
+        else:
+            self.method_box.set("")
 
     def objective_changed(self, *_):
-        key = self.trial_titles.get(self.objective_box.get())
-        methods = [METHOD_LABELS[m] for obj, m in self.trials if obj == key]
-        self.method_box.configure(values=methods)
-        self.method_box.set(methods[0] if methods else "")
+        self.populate_methods()
         self.method_changed()
 
     def method_changed(self, *_):
@@ -325,25 +270,33 @@ class RecoveryApp:
         self.risk.set(False)
         self.suggest_output()
         self.show_report("")
-        self.status.set("Ready")
+        self.last_report = None
+        self.set_status("ready")
+        self.update_hint()
+        self.refresh()
+
+    def update_hint(self):
         selection = self.trial_selection()
         if self.source_hash is None:
-            hint = "Choose a Source ZIP and click Inspect save to find compatible tests."
+            hint = "choose"
         elif not self.trial_titles:
-            hint = "Experimental methods unavailable. Extract the complete project ZIP and inspect again."
+            hint = "missing"
         elif not selection:
-            hint = "No compatible test for this achievement in the active save. Try another backup."
+            hint = "unavailable"
         else:
             obj, method = selection
-            hint = "Unverified in game. Preview one method at a time, starting from the original ZIP."
+            hint = "warning"
             if obj == "warrior-within":
-                hint = "First try all ten Athra Surges on the original. Only test edits if still locked."
+                hint = "athra"
             elif obj == "cyras-last-hope":
-                hint = "This location may refer to another place. Its link to the camp is uncertain."
+                hint = "trialCyra"
             elif method == "counter":
-                hint = "The proposed global statistic might track something else. Check the preview."
-        self.hint.configure(text=hint)
-        self.refresh()
+                hint = "stat"
+        self.hint.configure(text=self.tr[hint])
+
+    @property
+    def zip_types(self):
+        return [("ZIP", "*.zip"), (self.tr["all"], "*")]
 
     def destination_changed(self, *_):
         self.suggested_destination = ""
@@ -367,21 +320,22 @@ class RecoveryApp:
         self.suggested_destination = name
 
     def choose_source(self):
-        path = filedialog.askopenfilename(parent=self.window, title="Open a save ZIP", filetypes=ZIP_TYPES)
+        path = filedialog.askopenfilename(parent=self.window, title=self.tr["open"], filetypes=self.zip_types)
         if path:
             self.source.set(path)
 
     def choose_destination(self):
         path = Path(self.destination.get())
         chosen = filedialog.asksaveasfilename(
-            parent=self.window, title="Choose a new test ZIP",
-            filetypes=ZIP_TYPES, defaultextension=".zip",
+            parent=self.window, title=self.tr["save"],
+            filetypes=self.zip_types, defaultextension=".zip",
             initialdir=str(path.parent), initialfile=path.name, confirmoverwrite=False,
         )
         if chosen:
             self.destination.set(chosen)
 
     def refresh(self, *_):
+        self.language_box.configure(state="readonly" if self.task is None else "disabled")
         can_inspect = self.task is None and bool(self.source.get())
         selection = self.trial_selection()
         reviewed = self.preview is not None and self.preview[:2] == (selection, self.source_hash)
@@ -401,16 +355,21 @@ class RecoveryApp:
 
     def start_inspect(self):
         self.source_changed()
-        self.start(partial(inspect_slot, Path(self.source.get())), "Inspecting save…",
-                   "Inspection complete.", lambda data: athra_hint(data[0]), self.set_trials)
+        self.start(partial(inspect_slot, Path(self.source.get())), "analyzing",
+                   "analysisDone", lambda tr, data: tr.inspection(data), self.set_trials)
 
-    def set_trials(self, result):
-        _, self.trial_titles, self.trials, self.source_hash = result
-        titles = sorted(self.trial_titles)
+    def populate_titles(self, ids, current=None):
+        self.trial_titles = {self.tr.names[key]: key for key in ids}
+        titles = sorted(self.trial_titles, key=sort_key)
         available = {obj for obj, _ in self.trials}
         self.objective_box.configure(values=titles)
-        self.objective_box.set(next((t for t in titles if self.trial_titles[t] in available),
-                                    titles[0] if titles else ""))
+        title = self.tr.names.get(current) or next(
+            (t for t in titles if self.trial_titles[t] in available), titles[0] if titles else "")
+        self.objective_box.set(title)
+
+    def set_trials(self, result):
+        _, titles, self.trials, self.source_hash = result
+        self.populate_titles(titles.values())
         self.objective_changed()
 
     def start_preview(self):
@@ -419,9 +378,7 @@ class RecoveryApp:
             return
         self.method_changed()
         task = partial(prepare_trial, Path(self.source.get()), selection, self.source_hash)
-        instructions = (f"{self.objective_box.get()} — {self.method_box.get()}\n"
-                        f"After loading: {trial_action(*selection)}")
-        self.start(task, "Checking changes…", "Preview ready.", instructions, self.set_preview)
+        self.start(task, "checking", "previewReady", lambda tr, _: tr.preview(selection), self.set_preview)
 
     def set_preview(self, signature):
         self.preview = signature
@@ -440,64 +397,68 @@ class RecoveryApp:
             self.preview = None
             self.confirmed.set(False)
             self.risk.set(False)
-            instructions = format_test_instructions((), (self.objective_box.get(), selection))
-            self.start(task, "Verifying test ZIP…", "Test ZIP ready.", instructions)
+            self.start(task, "preparing", "created", lambda tr, _: tr.instructions(trial=selection))
             return
         fixes = [fix for fix, selected in self.fixes.items() if selected.get()]
         task = partial(recovery.repair_archive, Path(self.source.get()), Path(self.destination.get()),
                        fixes, confirm_earned=self.confirmed.get())
-        self.start(task, "Verifying test ZIP…", "Test ZIP ready.", format_test_instructions(fixes))
+        self.start(task, "preparing", "created", lambda tr, _: tr.instructions(fixes))
 
     def start(self, operation, progress, success, instructions, on_success=None):
         if self.task is not None:
             return
-        self.status.set(progress)
+        self.set_status(progress)
         self.show_report("")
         for widget in self.inputs:
             widget.state(["disabled"])
         self.tabs.tab(1 - self.tabs.index("current"), state="disabled")
-        self.task = self.executor.submit(self.collect_result, operation, instructions)
+        self.task = self.executor.submit(self.collect_result, operation)
         self.refresh()
-        self.window.after(50, self.finish, success, on_success)
+        self.window.after(50, self.finish, success, on_success, instructions)
 
     @staticmethod
-    def collect_report(operation, instructions=""):
-        return RecoveryApp.collect_result(operation, instructions)[:2]
-
-    @staticmethod
-    def collect_result(operation, instructions):
+    def collect_result(operation):
         lines = []
-        failure = None
-        result = None
         try:
-            result = operation(emit=lines.append)
-            if callable(instructions):
-                instructions = instructions(result)
-        except recovery.SAVE_ERRORS as exc:
-            lines.append(f"Stopped: {recovery.describe_save_error(exc)}")
-            failure = "Could not complete the operation."
+            return lines, None, operation(emit=lines.append)
+        except (ImportError, *recovery.SAVE_ERRORS) as exc:
+            return lines, exc, None
         except Exception:
             traceback.print_exc()
-            lines.append("The operation ended unexpectedly. Check the source and destination before retrying.")
-            failure = "Unexpected error."
-        if not failure and instructions:
-            lines = [instructions, "", "Technical report", "", *lines]
-        return "\n".join(lines), failure, result
+            return lines, "unexpected", None
 
-    def finish(self, success, on_success):
+    def finish(self, success, on_success, instructions):
         if not self.task.done():
-            self.window.after(50, self.finish, success, on_success)
+            self.window.after(50, self.finish, success, on_success, instructions)
             return
-        report, failure, result = self.task.result()
+        lines, failure, result = self.task.result()
         self.task = None
         self.tabs.tab(1 - self.tabs.index("current"), state="normal")
         for widget in self.inputs:
             widget.state(["!disabled"])
         if on_success and not failure:
             on_success(result)
+        self.last_report = (lines, failure, result, instructions)
+        self.set_status("operationFailed" if failure else success)
         self.refresh()
-        self.show_report(report)
-        self.status.set(failure or success)
+        self.render_report()
+
+    def render_report(self):
+        self.set_status(self.status_key)
+        if self.last_report is None:
+            return
+        lines, failure, result, instructions = self.last_report
+        details = [self.tr.technical(line) for line in lines]
+        if failure == "unexpected":
+            body = self.tr["unexpected"]
+        elif failure:
+            body = self.tr.error(failure)
+            details.append(recovery.describe_save_error(failure))
+        else:
+            body = instructions(self.tr, result)
+        if any(details):
+            body += "\n\n" + self.tr["details"] + "\n\n" + "\n".join(filter(None, details))
+        self.show_report(body)
 
     def show_report(self, text):
         self.report.configure(state="normal")
@@ -508,7 +469,7 @@ class RecoveryApp:
 
     def close(self):
         if self.task is not None:
-            self.status.set("Wait for the current operation to finish.")
+            self.set_status("wait")
             return
         self.executor.shutdown(wait=False)
         self.window.destroy()
@@ -528,7 +489,14 @@ def main():
     except tk.TclError as exc:
         print(f"Could not open the graphical window: {exc}", file=sys.stderr)
         return 1
-    RecoveryApp(window)
+    try:
+        RecoveryApp(window)
+    except (OSError, KeyError, ValueError):
+        from tkinter import messagebox
+        window.withdraw()
+        messagebox.showerror("TLC Achievement Recovery", "Extract the full project ZIP including desktop/ and web/src/.")
+        window.destroy()
+        return 1
     window.mainloop()
     return 0
 

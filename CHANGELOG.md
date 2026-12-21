@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Localized the desktop interface and in-game instructions in five languages. The desktop and web apps now show the Steam achievement names for the selected language. Ubisoft Connect Core names stay in English.
+
 - Added the **Experimental** tab to the desktop app. Inspect a ZIP, choose a compatible method for one of the other 23 base achievements, review the changes and create a separate test copy. The desktop app checks the original and the preview again before writing. The CLI still covers the eight established procedures.
 - Added English, Italian, French, German and Spanish to the web interface, with a language preference stored in the browser.
 - Added a context-specific in-game checklist in the web repair workflow, including installation and restoration steps after preview. The desktop report lists the matching steps after creating a test ZIP.

@@ -48,7 +48,9 @@ Both interfaces work locally. The game and the platform clients handle the award
 
 ## Graphical interface
 
-[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open `tlc_recovery_gui.py` with Python 3.11–3.14 and Tkinter in the extracted folder. Keep the directory structure intact. The experimental methods need the Python modules and `web/src/objectives.json`. The older v0.2.0 desktop release has only the eight established procedures. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
+The desktop app starts in your system language if supported. Use **Language** to match Steam. Both apps show Steam achievement names in the selected language. Ubisoft Connect Core names stay in English. The desktop app remembers your choice on this computer.
+
+[Download the full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and extract it. Open `tlc_recovery_gui.py` with Python 3.11–3.14 and Tkinter in the extracted folder. Keep the directory structure intact. Keep all Python modules and the desktop and web resource folders together. The older v0.2.0 desktop release has only the eight established procedures. [Launch and setup help](docs/TECHNICAL.md#desktop-setup)
 
 1. Close the game, [back up the entire `Saves` folder](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) and ZIP one complete slot.
 2. Select **Source ZIP** and click **Inspect save**. Compare the report with your Steam or Ubisoft Connect account.
@@ -113,7 +115,9 @@ Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare 
 
 [Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova.
 
-Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei che ho recuperato nella mia partita, sul desktop usa **Repairs to replay**. Per gli altri 23 fai clic su **Inspect save**, apri **Experimental** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
+L’app desktop parte nella lingua del sistema, se disponibile. Usa **Lingua** per scegliere la stessa lingua di Steam. Entrambe le app mostrano i nomi degli achievement di Steam nella lingua selezionata. I nomi delle sfide Core di Ubisoft Connect restano in inglese.
+
+Se il salvataggio contiene i dati necessari, entrambe le versioni permettono di provare a recuperare tutti i 29 achievement del gioco base. Per i sei che ho recuperato nella mia partita, sul desktop usa **Procedure verificate**. Per gli altri 23 fai clic su **Analizza salvataggio**, apri **Prove sperimentali** e scegli l’achievement e il metodo da provare. Questi metodi non sono ancora verificati in gioco.
 
 ### Come funziona il recupero
 

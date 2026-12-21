@@ -20,12 +20,12 @@ Usa estos procedimientos solo si ya has cumplido los requisitos del objetivo. Pr
 
 | Logro | Método probado en el juego |
 |---|---|
-| All the Time in the World | Reactivar el contador en 9.999 y volver a recoger cristales del tiempo. |
-| Air Dancer | Reactivar el contador en 29 y derrotar a un enemigo en el aire. |
-| Shock Trooper | Reactivar el contador en 19 y derrotar a un enemigo con un ataque de oportunidad. |
-| The Maneater | Repetir las acciones posteriores a la derrota de la mantícora. |
-| Parallel Universe | Repetir las acciones posteriores a la derrota del Sargon alternativo. |
-| An Honorable End | Retroceder temporalmente la misión completada a la fase del primer guerrero perdido y volver a derrotar a uno. |
+| Todo el tiempo del mundo | Reactivar el contador en 9.999 y volver a recoger cristales del tiempo. |
+| Bailarín aéreo | Reactivar el contador en 29 y derrotar a un enemigo en el aire. |
+| Soldado de choque | Reactivar el contador en 19 y derrotar a un enemigo con un ataque de oportunidad. |
+| Devorahombres | Repetir las acciones posteriores a la derrota de la mantícora. |
+| Universo paralelo | Repetir las acciones posteriores a la derrota del Sargon alternativo. |
+| Un final honorable | Retroceder temporalmente la misión completada a la fase del primer guerrero perdido y volver a derrotar a uno. |
 
 | Desafío Core de Ubisoft Connect | Método probado en el juego |
 |---|---|
@@ -86,9 +86,9 @@ Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Rec
 2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.
 3. Sigue el apartado 4 para cargar la copia y restaurar el original. Pueden repetirse otros eventos o fallar la carga. Empieza cada prueba desde el ZIP original.
 
-Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para Warrior Within, prueba primero el poder de Athra que falta.
+Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales. Para El alma del guerrero, prueba primero el poder de Athra que falta.
 
-Para **Time Served**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
+Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 
 Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recuperación tras probarlos en el juego. El catálogo del navegador incluye los logros del DLC para investigarlos en modo de solo lectura.
 
@@ -96,10 +96,12 @@ Aún no he jugado a *Mask of Darkness*. Añadiré los procedimientos de recupera
 
 Descarga el [ZIP del proyecto completo](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) y extráelo conservando la estructura de carpetas. El paquete anterior v0.2.0 solo incluye los ocho procedimientos de las tablas. [Cómo abrir la aplicación de escritorio](../README.md#graphical-interface)
 
-1. Elige el ZIP original de tu ranura en **Source ZIP** y pulsa **Inspect save**. Comprueba en la plataforma correspondiente si el objetivo sigue bloqueado.
-2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Repairs to replay**.
-3. Para los otros 23 logros del juego base, abre **Experimental**. Elige el logro en **Achievement** y un solo método en **Method**. Pulsa **Preview** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
-4. Comprueba que **Test ZIP** tenga un nombre de archivo nuevo. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Create test ZIP** y sigue las instrucciones de **Report**.
+La aplicación de escritorio usa el idioma del sistema si está disponible. En **Idioma**, elige el que usas en Steam. Ambas aplicaciones muestran los nombres de los logros de Steam en ese idioma. Los desafíos Core de Ubisoft Connect conservan sus nombres en inglés.
+
+1. Elige el ZIP original de tu ranura en **ZIP original** y pulsa **Analizar partida**. Comprueba en la plataforma correspondiente si el objetivo sigue bloqueado.
+2. Para los seis logros y los dos desafíos Core de las tablas, elige el objetivo en **Métodos probados**.
+3. Para los otros 23 logros del juego base, abre **Pruebas experimentales**. Elige el logro en **Logro** y un solo método en **Método**. Pulsa **Vista previa** y revisa los cambios. Los métodos disponibles dependen de los datos de tu partida.
+4. Comprueba que **ZIP de prueba** tenga un nombre de archivo nuevo. Confirma que cumpliste los requisitos, que el objetivo sigue bloqueado y que conservas una copia de seguridad intacta. Si haces una prueba experimental, confirma también que aceptas el riesgo y que restaurarás la copia de seguridad. Pulsa **Crear ZIP de prueba** y sigue las instrucciones de **Informe**.
 
 Usa el navegador para comparar instantáneas, consultar el catálogo del DLC o descargar el informe de resultados en formato JSON.
 
@@ -109,7 +111,7 @@ Usa el navegador para comparar instantáneas, consultar el catálogo del DLC o d
 
 ### Cómo identificar el poder de Athra que falta
 
-Para conseguir **Warrior Within** tienes que usar los diez poderes de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado ese poder. Lo equipé en un árbol Wak-Wak y lo usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
+Para conseguir **El alma del guerrero** tienes que usar los diez poderes de Athra del juego base. En mi partida solo quedaba pendiente `Focus Anti Air`, que corresponde a **Shahbaz’ Spirit**. Probablemente nunca había usado ese poder. Lo equipé en un árbol Wak-Wak y lo usé en el juego. El logro se desbloqueó en mi partida original sin modificarla.
 
 Prueba los poderes que siguen pendientes en tu partida original. Si tienes dudas, usa los diez uno por uno.
 
@@ -119,13 +121,13 @@ Crea el ZIP de prueba con una de las dos interfaces del apartado 2. Carga la cop
 
 ### Logros con contador
 
-- **Air Dancer:** Lanza a un enemigo débil al aire y remátalo con un combo aéreo. Repite la acción si hace falta.
-- **Shock Trooper:** Para un ataque con destello amarillo y derrota al enemigo con el ataque de oportunidad que sigue.
-- **All the Time in the World:** Recoge más cristales del tiempo. A veces el logro se activa tras conseguir varios.
+- **Bailarín aéreo:** Lanza a un enemigo débil al aire y remátalo con un combo aéreo. Repite la acción si hace falta.
+- **Soldado de choque:** Para un ataque con destello amarillo y derrota al enemigo con el ataque de oportunidad que sigue.
+- **Todo el tiempo del mundo:** Recoge más cristales del tiempo. A veces el logro se activa tras conseguir varios.
 
-Seleccioné Air Dancer y Shock Trooper en la misma copia de prueba y conseguí ambos logros. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
+Seleccioné Bailarín aéreo y Soldado de choque en la misma copia de prueba y conseguí ambos logros. La condición oculta de la misión tiene un contador propio, `m_currentCount`. La reparación lo sitúa una unidad por debajo del umbral y reactiva los pasos asociados.
 
-### The Maneater y Parallel Universe
+### Devorahombres y Universo paralelo
 
 Carga la copia y espera a que el juego termine de cargar. La derrota de los jefes se conserva en la partida. Se vuelven a activar los pasos posteriores. En mi partida no hizo falta combatir de nuevo.
 
@@ -139,7 +141,7 @@ Usa esta reparación solo si ya has mejorado al máximo la **eficacia de las poc
 
 Vuelve a comprar las tres mejoras a la Maga en el Refugio. Repetir solo la última compra no resolvió el desafío cuando se quedó en 2/3. Restaura el original después de la prueba.
 
-### An Honorable End
+### Un final honorable
 
 Prueba esta reparación por separado y solo si ya derrotaste a los ocho guerreros perdidos y al general y tu partida contiene sus insignias. La copia de prueba retrocede temporalmente la misión y retira esas nueve insignias. Evita seguir la historia con esta copia.
 
@@ -167,12 +169,12 @@ El archivo `.AlkSave` activo del formato probado contiene una cabecera externa d
 
 | Objetivo | Misión interna | Hash de la estadística |
 |---|---|---:|
-| Air Dancer | `!AirDancer_KillNMEInTheAir` | 871282877 |
-| Shock Trooper | `!Fearless_DoOpportunityAttacks` | -1031447560 |
-| All the Time in the World | `!SpoilOfWar_EarnCrystals` | 459411207 |
-| Warrior Within | `!Silent Quest : Achievmeent WarriorWithin` | — |
-| The Maneater | `!MANTICORE MANAGEMENT` | — |
-| Parallel Universe | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
+| Bailarín aéreo | `!AirDancer_KillNMEInTheAir` | 871282877 |
+| Soldado de choque | `!Fearless_DoOpportunityAttacks` | -1031447560 |
+| Todo el tiempo del mundo | `!SpoilOfWar_EarnCrystals` | 459411207 |
+| El alma del guerrero | `!Silent Quest : Achievmeent WarriorWithin` | — |
+| Devorahombres | `!MANTICORE MANAGEMENT` | — |
+| Universo paralelo | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
 Las estadísticas están en el bloque GameStats de GameManager. Los elementos de misión aparecen en `m_questElementsFlatList`. En las reparaciones con contador, el elemento 1 usa `m_currentCount`. El estado exterior de la misión `DataNotLoaded` suele conservarse.
 

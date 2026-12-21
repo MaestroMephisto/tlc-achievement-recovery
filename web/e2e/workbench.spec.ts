@@ -61,6 +61,11 @@ test("analyzes, compares and repairs synthetic saves without data requests", asy
 
   const experimental = page.locator('[data-objective="time-served"]');
   await expect(experimental).toBeVisible();
+  await page.locator(".language-select").selectOption("it");
+  await expect(experimental.getByRole("heading")).toHaveText("Ora d'aria");
+  await expect(page.locator('[data-objective="air-dancer"] h5')).toHaveText("Danza in aria");
+  await expect(experimental.getByRole("combobox")).toHaveAccessibleName(/Ora d'aria/);
+  await page.locator(".language-select").selectOption("en");
   await expect(experimental).toContainText("Experimental");
   await experimental.getByText("Technical details", { exact: true }).click();
   await expect(experimental).toContainText("Quest record not found");

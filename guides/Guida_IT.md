@@ -23,7 +23,7 @@ Usa queste procedure solo per obiettivi di cui hai già soddisfatto i requisiti.
 | Tutto il tempo del mondo | Riattivare il contatore a 9.999 e ottenere cristalli. |
 | Danza in aria | Riattivare il contatore a 29, eliminare un nemico in aria. |
 | Soldato d'assalto | Riattivare il contatore a 19, uccidere con un attacco di opportunità. |
-| Il divoratore | Rieseguire l'evento successivo alla sconfitta della Manticora. |
+| Il Divoratore | Rieseguire l'evento successivo alla sconfitta della Manticora. |
 | Universo parallelo | Rieseguire l'evento successivo alla sconfitta di Sargon alternativo. |
 | Una fine dignitosa | Simulare lo stato della missione prima del primo guerriero e sconfiggerne uno. |
 
@@ -92,16 +92,18 @@ Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery
 
 Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. Per Spirito guerriero prova prima l’Onda mancante sullo slot originale. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
-Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo nel browser elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Total Recall*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
+Devo ancora giocare *Mask of Darkness*. Aggiungerò le procedure di recupero per il DLC dopo averle verificate in gioco. Per ora il catalogo nel browser elenca gli achievement del DLC per la ricerca in sola lettura. Per iniziare da *Atto di forza*, conserva due istantanee dello stesso slot subito prima e dopo aver raccolto un singolo frammento di memoria.
 
 ### Se preferisci l’interfaccia desktop
 
 Scarica lo [ZIP completo del progetto](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) ed estrailo mantenendo la struttura delle cartelle. La vecchia versione v0.2.0 comprende solo le otto procedure delle tabelle iniziali. [Come avviare l’app desktop](../README.md#graphical-interface)
 
-1. Scegli lo ZIP originale dello slot in **Source ZIP** e premi **Inspect save**. Controlla sulla piattaforma se l’obiettivo è ancora bloccato.
-2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Repairs to replay**.
-3. Per gli altri 23 achievement base, apri invece **Experimental**. Scegli l’obiettivo in **Achievement** e un solo metodo in **Method**. Premi **Preview** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
-4. Verifica che **Test ZIP** indichi un file nuovo. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Create test ZIP** e segui le istruzioni in **Report**.
+L’app desktop parte nella lingua del sistema, se disponibile. Usa **Lingua** per scegliere la stessa lingua di Steam. Entrambe le app mostrano i nomi degli achievement di Steam nella lingua selezionata. I nomi delle sfide Core di Ubisoft Connect restano in inglese.
+
+1. Scegli lo ZIP originale dello slot in **ZIP originale** e premi **Analizza salvataggio**. Controlla sulla piattaforma se l’obiettivo è ancora bloccato.
+2. Per uno dei sei achievement o delle due sfide Core delle tabelle, seleziona l’obiettivo nella scheda **Procedure verificate**.
+3. Per gli altri 23 achievement base, apri invece **Prove sperimentali**. Scegli l’obiettivo in **Achievement** e un solo metodo in **Metodo**. Premi **Anteprima** e controlla le modifiche. I metodi disponibili dipendono dai dati del tuo slot.
+4. Verifica che **ZIP di prova** indichi un file nuovo. Conferma di aver soddisfatto i requisiti, che l’obiettivo è ancora bloccato e che hai un backup intatto. Per una prova sperimentale accetta anche il rischio e impegnati a ripristinare il backup. Premi **Crea ZIP di prova** e segui le istruzioni in **Resoconto**.
 
 Per confrontare le istantanee, consultare il catalogo del DLC o scaricare il resoconto JSON della prova, usa il browser.
 
@@ -131,7 +133,7 @@ Se il primo tentativo non basta, ripeti l’azione. Io ho selezionato Danza in a
 
 Al primo tentativo avevo modificato solo la statistica globale. La condizione della missione aveva un contatore separato, `m_currentCount`. Per far ripartire il conteggio ho dovuto aggiornare anche quel campo e riattivare i passaggi successivi. [I due tentativi con i cristalli](../docs/INDAGINE_SALVATAGGI.md#crystals)
 
-### Il divoratore e Universo parallelo
+### Il Divoratore e Universo parallelo
 
 Carica la copia e attendi il caricamento completo. Nel mio caso entrambi gli achievement si sono sbloccati senza ripetere i combattimenti. Il gioco aveva già registrato la sconfitta dei nemici e la modifica ha riattivato le azioni successive.
 
@@ -168,11 +170,11 @@ Gli obiettivi già registrati dagli account non dovrebbero essere revocati ripri
 
 ## Altri obiettivi bloccati
 
-**Basta lo ZIP di uno slot.** Nell’app desktop usa la scheda **Experimental** come descritto al punto 2. Nel browser, in **Analizza**, segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
+**Basta lo ZIP di uno slot.** Nell’app desktop usa la scheda **Prove sperimentali** come descritto al punto 2. Nel browser, in **Analizza**, segna l’achievement già guadagnato come **Ancora bloccato**. Seleziona un metodo nella scheda e premi **Ripara**. Conferma il backup e il rischio, controlla l’anteprima e scarica lo ZIP. Il nome identifica obiettivo e metodo. Se il programma non riconosce i passaggi necessari o trova duplicati, verifica i dettagli tecnici e prova un backup vicino all’evento.
 
-- Per **Time Served**, prova prima a rieseguire solo il passaggio del premio. Se non basta, prova a rieseguire anche i passaggi successivi. La sconfitta del Carceriere resta registrata in entrambe le copie.
-- Per **Deadly Trap** puoi riportare a 4 la condizione e la possibile statistica globale, oppure solo la condizione. Lancia un nemico sugli spuntoni per ucciderlo. La terza variante prova a ripetere l’evento già registrato al caricamento.
-- Per **Tools of a Prophet** puoi rieseguire il passaggio della statistica o riaprire il controllo della collezione. Il collegamento con gli amuleti va verificato in partita.
+- Per **Ora d'aria**, prova prima a rieseguire solo il passaggio del premio. Se non basta, prova a rieseguire anche i passaggi successivi. La sconfitta del Carceriere resta registrata in entrambe le copie.
+- Per **Trappola mortale** puoi riportare a 4 la condizione e la possibile statistica globale, oppure solo la condizione. Lancia un nemico sugli spuntoni per ucciderlo. La terza variante prova a ripetere l’evento già registrato al caricamento.
+- Per **Sete di conoscenza** puoi rieseguire il passaggio della statistica o riaprire il controllo della collezione. Il collegamento con gli amuleti va verificato in partita.
 
 Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristina sempre lo slot originale** seguendo il paragrafo 4. Per il tentativo successivo riparti dallo stesso ZIP originale, senza sovrapporre le prove. Nel browser, nella schermata dell’anteprima, puoi segnare l’esito e scegliere **Scarica resoconto**. Il JSON contiene solo obiettivo, metodo ed esito. Puoi allegarlo a una segnalazione senza condividere la partita.
 

@@ -20,12 +20,12 @@ Nutze diese Verfahren nur für Ziele, deren Voraussetzungen du bereits erfüllt 
 
 | Erfolg | Im Spiel erprobtes Vorgehen |
 |---|---|
-| All the Time in the World | Den abgeschlossenen Zähler bei 9.999 reaktivieren und erneut Zeitkristalle sammeln. |
-| Air Dancer | Den Zähler bei 29 reaktivieren und einen Gegner in der Luft besiegen. |
-| Shock Trooper | Den Zähler bei 19 reaktivieren und einen Gegner mit einem Gelegenheitsangriff besiegen. |
-| The Maneater | Die Aktionen nach dem Sieg über den Mantikor erneut auslösen. |
-| Parallel Universe | Die Aktionen nach dem Sieg über den alternativen Sargon erneut auslösen. |
-| An Honorable End | Die abgeschlossene Quest vorübergehend bis zum ersten verschollenen Krieger zurücksetzen und einen Krieger erneut besiegen. |
+| Alle Zeit der Welt | Den abgeschlossenen Zähler bei 9.999 reaktivieren und erneut Zeitkristalle sammeln. |
+| Lufttänzer | Den Zähler bei 29 reaktivieren und einen Gegner in der Luft besiegen. |
+| Schocksoldat | Den Zähler bei 19 reaktivieren und einen Gegner mit einem Gelegenheitsangriff besiegen. |
+| Der Menschenfresser | Die Aktionen nach dem Sieg über den Mantikor erneut auslösen. |
+| Paralleluniversum | Die Aktionen nach dem Sieg über den alternativen Sargon erneut auslösen. |
+| Ein ehrenvolles Ende | Die abgeschlossene Quest vorübergehend bis zum ersten verschollenen Krieger zurücksetzen und einen Krieger erneut besiegen. |
 
 | Core-Herausforderung von Ubisoft Connect | Im Spiel erprobtes Vorgehen |
 |---|---|
@@ -88,7 +88,7 @@ Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Rec
 
 Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell. Probiere bei Warrior Within zuerst die fehlende Athra-Fähigkeit aus.
 
-Probiere bei **Time Served** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
+Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 
 Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstellung folgen nach Tests im Spiel. Der Katalog im Browser führt die DLC-Erfolge für Untersuchungen in schreibgeschützter Form auf.
 
@@ -96,10 +96,12 @@ Ich habe *Mask of Darkness* noch nicht gespielt. Die Verfahren zur Wiederherstel
 
 Lade das [gesamte Projekt als ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) herunter und behalte beim Entpacken die Ordnerstruktur bei. Das ältere Paket v0.2.0 enthält nur die acht Verfahren aus den Tabellen oben. [Desktop-Anwendung starten](../README.md#graphical-interface)
 
-1. Wähle unter **Source ZIP** das Originalarchiv deines Spielstands und klicke auf **Inspect save**. Prüfe auf der jeweiligen Plattform, ob die Auszeichnung noch gesperrt ist.
-2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Repairs to replay** aus.
-3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimental**. Wähle unter **Achievement** den Erfolg und unter **Method** eine einzelne Methode. Klicke auf **Preview** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
-4. Prüfe, ob unter **Test ZIP** ein neuer Dateiname steht. Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Create test ZIP** und befolge die Anweisungen unter **Report**.
+Die Desktop-App übernimmt die Systemsprache, falls sie unterstützt wird. Wähle unter **Sprache** die Sprache, die du in Steam verwendest. Beide Apps zeigen die Steam-Erfolge in dieser Sprache an. Die Namen der Core-Herausforderungen von Ubisoft Connect bleiben auf Englisch.
+
+1. Wähle unter **Original-ZIP** das Originalarchiv deines Spielstands und klicke auf **Spielstand prüfen**. Prüfe auf der jeweiligen Plattform, ob die Auszeichnung noch gesperrt ist.
+2. Für die sechs Erfolge und zwei Core-Herausforderungen aus den Tabellen wählst du dein Ziel unter **Erprobte Verfahren** aus.
+3. Für die übrigen 23 Erfolge des Hauptspiels öffnest du **Experimente**. Wähle unter **Erfolg** den Erfolg und unter **Methode** eine einzelne Methode. Klicke auf **Vorschau** und prüfe die Änderungen. Die verfügbaren Methoden hängen von deinem Spielstand ab.
+4. Prüfe, ob unter **Test-ZIP** ein neuer Dateiname steht. Bestätige, dass du die Voraussetzungen erfüllt hast, die Auszeichnung noch gesperrt ist und du eine unveränderte Sicherung hast. Bestätige bei einem Experiment außerdem, dass du das Risiko akzeptierst und die Sicherung danach wiederherstellst. Klicke auf **Test-ZIP erstellen** und befolge die Anweisungen unter **Bericht**.
 
 Im Browser kannst du außerdem Spielstände vergleichen, den DLC-Katalog einsehen und das Testergebnis als JSON-Datei herunterladen.
 
@@ -119,13 +121,13 @@ Erstelle die Testdatei mit einer der beiden Oberflächen aus Abschnitt 2. Lade d
 
 ### Zählerbasierte Erfolge
 
-- **Air Dancer:** Befördere einen schwachen Gegner in die Luft und besiege ihn mit einer Luftkombo. Wiederhole die Aktion bei Bedarf.
-- **Shock Trooper:** Pariere einen gelb aufleuchtenden Angriff und besiege den Gegner mit dem folgenden Gelegenheitsangriff.
-- **All the Time in the World:** Sammle erneut Zeitkristalle. Unter Umständen wird der Erfolg erst nach mehreren Kristallen ausgelöst.
+- **Lufttänzer:** Befördere einen schwachen Gegner in die Luft und besiege ihn mit einer Luftkombo. Wiederhole die Aktion bei Bedarf.
+- **Schocksoldat:** Pariere einen gelb aufleuchtenden Angriff und besiege den Gegner mit dem folgenden Gelegenheitsangriff.
+- **Alle Zeit der Welt:** Sammle erneut Zeitkristalle. Unter Umständen wird der Erfolg erst nach mehreren Kristallen ausgelöst.
 
-Ich habe Air Dancer und Shock Trooper in derselben Testkopie ausgewählt und beide Erfolge erhalten. Die versteckte Questbedingung hat mit `m_currentCount` einen eigenen Zähler. Die Reparatur setzt ihn auf einen Wert knapp unter der Schwelle zurück und reaktiviert die zugehörigen Schritte.
+Ich habe Lufttänzer und Schocksoldat in derselben Testkopie ausgewählt und beide Erfolge erhalten. Die versteckte Questbedingung hat mit `m_currentCount` einen eigenen Zähler. Die Reparatur setzt ihn auf einen Wert knapp unter der Schwelle zurück und reaktiviert die zugehörigen Schritte.
 
-### The Maneater und Parallel Universe
+### Der Menschenfresser und Paralleluniversum
 
 Lade die Testkopie und warte, bis das Spiel fertig geladen hat. Die bereits gespeicherten Siege bleiben erhalten. Die Reparatur stellt die nachfolgenden Aktionen zur erneuten Ausführung bereit. In meinem Durchlauf musste ich die Bosse nicht erneut bekämpfen.
 
@@ -139,7 +141,7 @@ Verwende diese Reparatur nur, wenn die **Trankwirkung** bereits vollständig ver
 
 Kaufe die drei Verbesserungen bei der Magierin im Zufluchtsort erneut. Als ich nur die letzte Stufe erneut kaufte, blieb mein Fortschritt bei 2/3. Stelle danach das Original wieder her.
 
-### An Honorable End
+### Ein ehrenvolles Ende
 
 Teste diese Reparatur einzeln und nur dann, wenn du alle acht verschollenen Krieger und ihren General bereits besiegt hast und der Spielstand ihre Abzeichen enthält. Die Testkopie setzt die Quest vorübergehend zurück und entfernt diese neun Abzeichen. Spiele die Geschichte auf dieser Kopie nicht weiter.
 
@@ -167,12 +169,12 @@ Die aktive `.AlkSave`-Datei im erprobten Format besteht aus einem 1.074 Byte lan
 
 | Ziel | Interne Quest | Statistik-Hash |
 |---|---|---:|
-| Air Dancer | `!AirDancer_KillNMEInTheAir` | 871282877 |
-| Shock Trooper | `!Fearless_DoOpportunityAttacks` | -1031447560 |
-| All the Time in the World | `!SpoilOfWar_EarnCrystals` | 459411207 |
+| Lufttänzer | `!AirDancer_KillNMEInTheAir` | 871282877 |
+| Schocksoldat | `!Fearless_DoOpportunityAttacks` | -1031447560 |
+| Alle Zeit der Welt | `!SpoilOfWar_EarnCrystals` | 459411207 |
 | Warrior Within | `!Silent Quest : Achievmeent WarriorWithin` | — |
-| The Maneater | `!MANTICORE MANAGEMENT` | — |
-| Parallel Universe | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
+| Der Menschenfresser | `!MANTICORE MANAGEMENT` | — |
+| Paralleluniversum | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
 Die Statistiken liegen im GameStats-Frame des GameManager. Quest-Elemente stehen in `m_questElementsFlatList`. Bei Zählerreparaturen verwendet Element 1 `m_currentCount`. Der äußere Queststatus `DataNotLoaded` bleibt dabei üblicherweise erhalten.
 

@@ -7,7 +7,6 @@ import { REPAIRS } from "./catalog";
 import { compatibleSelection, eligibleFix } from "./objective-selection";
 import type { AwardStatus } from "./objective-selection";
 import { ObjectiveCatalog } from "./ObjectiveCatalog";
-import { CATALOG } from "./objectives";
 import type { Analysis, Category, Comparison, FixId, Preview, SlotInfo, SnapshotSource, Trial } from "./protocol";
 import { useSaveWorker } from "./worker-client";
 
@@ -127,13 +126,13 @@ function InGamePlan({ fixes, trial, dictionary, install }: {
             <ul className="action-list">
                 {trial && <li>
                     <span className="tag">{t.coverageExperimental}</span>
-                    <strong>{CATALOG.objectives.find(o => o.id === trial.objectiveId)?.title}</strong>
+                    <strong>{dictionary.titleFor(trial.objectiveId)}</strong>
                     <p>{trialSteps(trial, dictionary)}</p>
                 </li>}
                 {REPAIRS.filter(({ id }) => fixes.includes(id)).map(({ id, title }) => (
                     <li key={id}>
                         <span className="tag">{t[repairs[id].kind]}</span>
-                        <strong>{title}</strong>
+                        <strong>{dictionary.titleFor(id, title)}</strong>
                         <p>{repairs[id].steps}</p>
                     </li>
                 ))}
@@ -519,10 +518,10 @@ export function App() {
                                     <p className="snapshot-name">{analysis.slot} / {analysis.active} · {t.active}</p>
                                     <h3>{t.reviewSelection}</h3>
                                     <ul className="repair-changes">
-                                        {trial && <li><strong>{CATALOG.objectives.find(o => o.id === trial.objectiveId)?.title}</strong>
+                                        {trial && <li><strong>{dictionary.titleFor(trial.objectiveId)}</strong>
                                             {" · "}{dictionary.methods[trial.method]}</li>}
                                         {REPAIRS.filter(repair => fixes.includes(repair.id)).map(repair => (
-                                            <li key={repair.id}><strong>{repair.title}</strong> · {repairs[repair.id].summary}</li>
+                                            <li key={repair.id}><strong>{dictionary.titleFor(repair.id, repair.title)}</strong> · {repairs[repair.id].summary}</li>
                                         ))}
                                     </ul>
                                     {advancedSelected && <div className="advanced">

@@ -20,12 +20,12 @@ Utilise ces procédures uniquement si tu as déjà rempli les conditions de l’
 
 | Succès | Méthode essayée en jeu |
 |---|---|
-| All the Time in the World | Réactiver le compteur à 9 999, puis ramasser de nouveaux cristaux du temps. |
-| Air Dancer | Réactiver le compteur à 29, puis éliminer un ennemi en l’air. |
-| Shock Trooper | Réactiver le compteur à 19, puis éliminer un ennemi avec une attaque d’opportunité. |
-| The Maneater | Relancer les actions qui suivent la victoire contre la manticore. |
-| Parallel Universe | Relancer les actions qui suivent la victoire contre le Sargon alternatif. |
-| An Honorable End | Ramener temporairement la quête terminée à l’étape du premier guerrier perdu, puis en vaincre un à nouveau. |
+| Tout le temps du monde | Réactiver le compteur à 9 999, puis ramasser de nouveaux cristaux du temps. |
+| Danseur des airs | Réactiver le compteur à 29, puis éliminer un ennemi en l’air. |
+| Troupe de choc | Réactiver le compteur à 19, puis éliminer un ennemi avec une attaque d’opportunité. |
+| La Mangeuse d'hommes | Relancer les actions qui suivent la victoire contre la manticore. |
+| Univers parallèle | Relancer les actions qui suivent la victoire contre le Sargon alternatif. |
+| Une fin honorable | Ramener temporairement la quête terminée à l’étape du premier guerrier perdu, puis en vaincre un à nouveau. |
 
 | Défi Core d’Ubisoft Connect | Méthode essayée en jeu |
 |---|---|
@@ -86,9 +86,9 @@ Si tu préfères travailler hors ligne, ouvre [TLC-Recovery.html](../offline/TLC
 2. Sélectionne une réparation éprouvée ou une seule méthode expérimentale. Dans **Réparer**, confirme la copie de sécurité et les risques indiqués. Clique sur **Afficher l’aperçu**, vérifie les changements puis choisis **Télécharger le ZIP de test**.
 3. Suis la section 4 pour charger la copie et restaurer l’original. D’autres événements peuvent se répéter et le chargement peut échouer. Repars du ZIP original à chaque essai.
 
-L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales. Pour Warrior Within, essaie d’abord le pouvoir d’Athra manquant.
+L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales. Pour L'âme du guerrier, essaie d’abord le pouvoir d’Athra manquant.
 
-Pour **Time Served**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
+Pour **Détention**, relance d’abord uniquement l’étape du succès. En cas d’échec, essaie la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indique le résultat et clique sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Garde ta sauvegarde privée.
 
 Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures de récupération après les avoir essayées en jeu. Le catalogue du navigateur recense les succès du DLC pour les étudier en lecture seule.
 
@@ -96,10 +96,12 @@ Je n’ai pas encore joué à *Mask of Darkness*. J’ajouterai les procédures 
 
 Télécharge [le projet complet au format ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) et décompresse-le en conservant l’arborescence des dossiers. L’ancienne version v0.2.0 ne propose que les huit procédures des tableaux ci-dessus. [Lancer l’application de bureau](../README.md#graphical-interface)
 
-1. Choisis le ZIP d’origine de ton emplacement dans **Source ZIP** et clique sur **Inspect save**. Vérifie sur la plateforme concernée si l’objectif est toujours verrouillé.
-2. Pour les six succès et les deux défis Core des tableaux, choisis ton objectif dans **Repairs to replay**.
-3. Pour les 23 autres succès du jeu de base, ouvre **Experimental**. Choisis le succès dans **Achievement** et une seule méthode dans **Method**. Clique sur **Preview** et vérifie les changements. Les méthodes disponibles dépendent des données de ta sauvegarde.
-4. Vérifie que le nom de fichier dans **Test ZIP** est nouveau. Confirme que tu as rempli les conditions, que l’objectif est toujours verrouillé et que tu as une copie de secours intacte. Pour un essai expérimental, confirme aussi que tu acceptes le risque et que tu restaureras ta copie de secours. Clique sur **Create test ZIP** et suis les instructions de **Report**.
+L’application de bureau utilise la langue du système si elle est disponible. Dans **Langue**, choisis la même langue que sur Steam. Les deux applications affichent les noms des succès Steam dans cette langue. Les noms des défis Core d’Ubisoft Connect restent en anglais.
+
+1. Choisis le ZIP d’origine de ton emplacement dans **ZIP d’origine** et clique sur **Analyser la sauvegarde**. Vérifie sur la plateforme concernée si l’objectif est toujours verrouillé.
+2. Pour les six succès et les deux défis Core des tableaux, choisis ton objectif dans **Procédures testées**.
+3. Pour les 23 autres succès du jeu de base, ouvre **Essais expérimentaux**. Choisis le succès dans **Succès** et une seule méthode dans **Méthode**. Clique sur **Aperçu** et vérifie les changements. Les méthodes disponibles dépendent des données de ta sauvegarde.
+4. Vérifie que le nom de fichier dans **ZIP de test** est nouveau. Confirme que tu as rempli les conditions, que l’objectif est toujours verrouillé et que tu as une copie de secours intacte. Pour un essai expérimental, confirme aussi que tu acceptes le risque et que tu restaureras ta copie de secours. Clique sur **Créer le ZIP de test** et suis les instructions de **Rapport**.
 
 Utilise le navigateur pour comparer des instantanés, consulter le catalogue du DLC ou télécharger le rapport de résultat au format JSON.
 
@@ -109,7 +111,7 @@ Utilise le navigateur pour comparer des instantanés, consulter le catalogue du 
 
 ### Identifier le pouvoir d’Athra manquant
 
-Pour obtenir **Warrior Within**, tu dois utiliser les dix pouvoirs d’Athra du jeu de base. Dans ma sauvegarde, seule la condition `Focus Anti Air` restait ouverte. Elle correspond à **Shahbaz’ Spirit**. Je n’avais probablement jamais utilisé ce pouvoir. Je l’ai équipé à un arbre Wak-Wak, puis utilisé en jeu. Le succès s’est débloqué sur ma sauvegarde d’origine, sans aucune modification.
+Pour obtenir **L'âme du guerrier**, tu dois utiliser les dix pouvoirs d’Athra du jeu de base. Dans ma sauvegarde, seule la condition `Focus Anti Air` restait ouverte. Elle correspond à **Shahbaz’ Spirit**. Je n’avais probablement jamais utilisé ce pouvoir. Je l’ai équipé à un arbre Wak-Wak, puis utilisé en jeu. Le succès s’est débloqué sur ma sauvegarde d’origine, sans aucune modification.
 
 Essaie les pouvoirs encore en attente sur ta sauvegarde d’origine. En cas de doute, utilise les dix l’un après l’autre.
 
@@ -119,13 +121,13 @@ Crée le ZIP de test avec l’une des deux interfaces de la section 2. Charge la
 
 ### Succès à compteur
 
-- **Air Dancer :** Projette un ennemi faible en l’air et achève-le avec un enchaînement aérien. Répète l’action au besoin.
-- **Shock Trooper :** Pare une attaque signalée par un éclair jaune et élimine l’ennemi avec l’attaque d’opportunité qui suit.
-- **All the Time in the World :** Ramasse à nouveau des cristaux du temps. Plusieurs cristaux sont parfois nécessaires pour déclencher le succès.
+- **Danseur des airs :** Projette un ennemi faible en l’air et achève-le avec un enchaînement aérien. Répète l’action au besoin.
+- **Troupe de choc :** Pare une attaque signalée par un éclair jaune et élimine l’ennemi avec l’attaque d’opportunité qui suit.
+- **Tout le temps du monde :** Ramasse à nouveau des cristaux du temps. Plusieurs cristaux sont parfois nécessaires pour déclencher le succès.
 
-J’ai sélectionné Air Dancer et Shock Trooper sur la même copie de test et obtenu les deux succès. La condition de quête cachée possède son propre compteur, `m_currentCount`. La réparation le ramène à une unité sous le seuil et réactive les étapes associées.
+J’ai sélectionné Danseur des airs et Troupe de choc sur la même copie de test et obtenu les deux succès. La condition de quête cachée possède son propre compteur, `m_currentCount`. La réparation le ramène à une unité sous le seuil et réactive les étapes associées.
 
-### The Maneater et Parallel Universe
+### La Mangeuse d'hommes et Univers parallèle
 
 Charge la copie de test et laisse le chargement se terminer. La victoire contre chaque boss reste enregistrée et les actions suivantes sont réactivées. Je n’ai pas eu à recommencer les combats.
 
@@ -139,7 +141,7 @@ Utilise cette réparation seulement si tu as déjà amélioré l’**efficacité
 
 Rachète les trois améliorations auprès de la Mage au Refuge. Dans mon cas, répéter le dernier achat seul ne suffisait pas à faire avancer le défi bloqué à 2/3. Restaure l’original après l’essai.
 
-### An Honorable End
+### Une fin honorable
 
 Essaie cette réparation séparément et uniquement si tu as déjà vaincu les huit guerriers perdus et le général et si la sauvegarde contient leurs insignes. La copie de test ramène temporairement la quête à une étape antérieure et retire ces neuf insignes. Évite de continuer l’histoire sur cette copie.
 
@@ -167,12 +169,12 @@ Dans le format essayé, le fichier actif `.AlkSave` contient un en-tête de 1 07
 
 | Objectif | Quête interne | Hachage de la statistique |
 |---|---|---:|
-| Air Dancer | `!AirDancer_KillNMEInTheAir` | 871282877 |
-| Shock Trooper | `!Fearless_DoOpportunityAttacks` | -1031447560 |
-| All the Time in the World | `!SpoilOfWar_EarnCrystals` | 459411207 |
-| Warrior Within | `!Silent Quest : Achievmeent WarriorWithin` | — |
-| The Maneater | `!MANTICORE MANAGEMENT` | — |
-| Parallel Universe | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
+| Danseur des airs | `!AirDancer_KillNMEInTheAir` | 871282877 |
+| Troupe de choc | `!Fearless_DoOpportunityAttacks` | -1031447560 |
+| Tout le temps du monde | `!SpoilOfWar_EarnCrystals` | 459411207 |
+| L'âme du guerrier | `!Silent Quest : Achievmeent WarriorWithin` | — |
+| La Mangeuse d'hommes | `!MANTICORE MANAGEMENT` | — |
+| Univers parallèle | `!QUEST1002_Silent_Achievement_CorruptedSargon` | — |
 
 Les statistiques se trouvent dans le bloc GameStats de GameManager. Les éléments de quête figurent dans `m_questElementsFlatList`. Pour les réparations à compteur, l’élément d’identifiant 1 utilise `m_currentCount`. L’état extérieur `DataNotLoaded` de la quête est généralement conservé.
 

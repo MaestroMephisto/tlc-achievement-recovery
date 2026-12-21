@@ -1,0 +1,322 @@
+{
+  "air-dancer": {
+    "api": "POP_TLC_29",
+    "en": "Air Dancer",
+    "it": "Danza in aria",
+    "fr": "Danseur des airs",
+    "de": "Lufttänzer",
+    "es": "Bailarín aéreo"
+  },
+  "shock-trooper": {
+    "api": "POP_TLC_26",
+    "en": "Shock Trooper",
+    "it": "Soldato d'assalto",
+    "fr": "Troupe de choc",
+    "de": "Schocksoldat",
+    "es": "Soldado de choque"
+  },
+  "crystals": {
+    "api": "POP_TLC_28",
+    "en": "All the Time in the World",
+    "it": "Tutto il tempo del mondo",
+    "fr": "Tout le temps du monde",
+    "de": "Alle Zeit der Welt",
+    "es": "Todo el tiempo del mundo"
+  },
+  "maneater": {
+    "api": "POP_TLC_1",
+    "en": "The Maneater",
+    "it": "Il Divoratore",
+    "fr": "La Mangeuse d'hommes",
+    "de": "Der Menschenfresser",
+    "es": "Devorahombres"
+  },
+  "parallel-universe": {
+    "api": "POP_TLC_11",
+    "en": "Parallel Universe",
+    "it": "Universo parallelo",
+    "fr": "Univers parallèle",
+    "de": "Paralleluniversum",
+    "es": "Universo paralelo"
+  },
+  "honorable-end": {
+    "api": "POP_TLC_27",
+    "en": "An Honorable End",
+    "it": "Una fine dignitosa",
+    "fr": "Une fin honorable",
+    "de": "Ein ehrenvolles Ende",
+    "es": "Un final honorable"
+  },
+  "warrior-within": {
+    "api": "POP_TLC_12",
+    "en": "Warrior Within",
+    "it": "Spirito guerriero",
+    "fr": "L'âme du guerrier",
+    "de": "Warrior Within",
+    "es": "El alma del guerrero"
+  },
+  "betrayal": {
+    "api": "POP_TLC_24",
+    "en": "Betrayal",
+    "it": "Tradimento",
+    "fr": "Trahison",
+    "de": "Verrat",
+    "es": "Traición"
+  },
+  "blessing-of-shamshir": {
+    "api": "POP_TLC_14",
+    "en": "Blessing of Shamshir",
+    "it": "Benedizione di Shamshir",
+    "fr": "Bénédiction de Shamshir",
+    "de": "Segen von Shamshir",
+    "es": "La bendición del shamshir"
+  },
+  "charitable-soul": {
+    "api": "POP_TLC_23",
+    "en": "Charitable Soul",
+    "it": "Benefattore",
+    "fr": "Âme charitable",
+    "de": "Großzügige Seele",
+    "es": "Alma caritativa"
+  },
+  "cyras-last-hope": {
+    "api": "POP_TLC_17",
+    "en": "Cyra's Last Hope",
+    "it": "Ultima speranza di Cyra",
+    "fr": "Le dernier espoir pour Cyra",
+    "de": "Cyras letzte Hoffnung",
+    "es": "La última esperanza de Cyra"
+  },
+  "deadly-trap": {
+    "api": "POP_TLC_30",
+    "en": "Deadly Trap",
+    "it": "Trappola mortale",
+    "fr": "Piège mortel",
+    "de": "Tödliche Falle",
+    "es": "Trampa mortal"
+  },
+  "elixir-of-gods": {
+    "api": "POP_TLC_16",
+    "en": "Elixir of Gods",
+    "it": "Elisir degli dei",
+    "fr": "Élixir des dieux",
+    "de": "Elixier der Götter",
+    "es": "El elixir de los dioses"
+  },
+  "the-end-of-time": {
+    "api": "POP_TLC_8",
+    "en": "The End of Time",
+    "it": "La fine dei tempi",
+    "fr": "La fin des temps",
+    "de": "Das Ende der Zeit",
+    "es": "El fin de los tiempos"
+  },
+  "fists-and-arrows": {
+    "api": "POP_TLC_4",
+    "en": "Fists & Arrows",
+    "it": "Pugni e frecce",
+    "fr": "Poings et flèches",
+    "de": "Fäuste und Pfeile",
+    "es": "Puños y flechas"
+  },
+  "the-forest-trespasser": {
+    "api": "POP_TLC_2",
+    "en": "The Forest Trespasser",
+    "it": "La foresta insidiosa",
+    "fr": "L'intrus dans la forêt",
+    "de": "Eindringling des Waldes",
+    "es": "La intrusa del bosque"
+  },
+  "glory-of-faravahar": {
+    "api": "POP_TLC_13",
+    "en": "Glory of Faravahar",
+    "it": "Gloria di Faravahar",
+    "fr": "Gloire de Faravahar",
+    "de": "Ruhm von Faravahar",
+    "es": "La gloria del faravahar"
+  },
+  "king-of-kings": {
+    "api": "POP_TLC_7",
+    "en": "King of Kings",
+    "it": "Re dei re",
+    "fr": "Roi des rois",
+    "de": "König aller Könige",
+    "es": "Rey de reyes"
+  },
+  "natural-resources": {
+    "api": "POP_TLC_25",
+    "en": "Natural Resources",
+    "it": "Risorse naturali",
+    "fr": "Ressources naturelles",
+    "de": "Natürliches Vorkommen",
+    "es": "Recursos naturales"
+  },
+  "snake-in-the-sand": {
+    "api": "POP_TLC_3",
+    "en": "Snake in the Sand",
+    "it": "Serpe nella sabbia",
+    "fr": "Un serpent dans le sable",
+    "de": "Eine Schlange im Sand",
+    "es": "Una serpiente en la arena"
+  },
+  "spectre-of-the-seas": {
+    "api": "POP_TLC_20",
+    "en": "Spectre of the Seas",
+    "it": "Spettro dei mari",
+    "fr": "Spectre des mers",
+    "de": "Gespenst des Meeres",
+    "es": "El espectro de los mares"
+  },
+  "the-storm-master": {
+    "api": "POP_TLC_5",
+    "en": "The Storm Master",
+    "it": "Maestro delle tempeste",
+    "fr": "Maître des tempêtes",
+    "de": "Der Sturmmeister",
+    "es": "El Señor de la Tormenta"
+  },
+  "time-served": {
+    "api": "POP_TLC_10",
+    "en": "Time Served",
+    "it": "Ora d'aria",
+    "fr": "Détention",
+    "de": "Gediente Zeit",
+    "es": "Condena cumplida"
+  },
+  "tools-of-a-prophet": {
+    "api": "POP_TLC_15",
+    "en": "Tools of a Prophet",
+    "it": "Sete di conoscenza",
+    "fr": "Les outils d'un prophète",
+    "de": "Werkzeuge eines Propheten",
+    "es": "Los útiles de un profeta"
+  },
+  "tree-of-life": {
+    "api": "POP_TLC_19",
+    "en": "Tree of Life",
+    "it": "Albero della vita",
+    "fr": "Arbre de vie",
+    "de": "Baum des Lebens",
+    "es": "El árbol de la vida"
+  },
+  "the-true-moon": {
+    "api": "POP_TLC_22",
+    "en": "The True Moon",
+    "it": "La luna vera",
+    "fr": "La vraie lune",
+    "de": "Der wahre Mond",
+    "es": "La auténtica Luna"
+  },
+  "a-warriors-end": {
+    "api": "POP_TLC_9",
+    "en": "A Warrior's End",
+    "it": "La fine di un guerriero",
+    "fr": "La fin d'un guerrier",
+    "de": "Ende eines Kriegers",
+    "es": "El fin de un guerrero"
+  },
+  "the-white-lion": {
+    "api": "POP_TLC_6",
+    "en": "The White Lion",
+    "it": "Il Leone bianco",
+    "fr": "Le Lion Blanc",
+    "de": "Der Weiße Löwe",
+    "es": "El León Blanco"
+  },
+  "written-in-the-sand": {
+    "api": "POP_TLC_18",
+    "en": "Written in the Sand",
+    "it": "Scritto nella sabbia",
+    "fr": "Écrit dans le sable",
+    "de": "Geschrieben im Sand",
+    "es": "Escrito en la arena"
+  },
+  "the-dead-die-twice": {
+    "api": "POP_TLC_31",
+    "en": "The Dead Die Twice",
+    "it": "Si muore solo due volte",
+    "fr": "On ne meurt que deux fois",
+    "de": "Die Toten sterben zweimal",
+    "es": "Los muertos mueren dos veces"
+  },
+  "remember-me": {
+    "api": "POP_TLC_32",
+    "en": "Remember Me",
+    "it": "Ricordo di me",
+    "fr": "En souvenir de moi",
+    "de": "An mich erinnern",
+    "es": "Recuérdame"
+  },
+  "remember-you": {
+    "api": "POP_TLC_33",
+    "en": "Remember You",
+    "it": "Ricordo di te",
+    "fr": "En souvenir de toi",
+    "de": "An dich erinnern",
+    "es": "Recuérdate"
+  },
+  "remember-us": {
+    "api": "POP_TLC_34",
+    "en": "Remember Us",
+    "it": "Ricordo di noi",
+    "fr": "En souvenir de nous",
+    "de": "An uns erinnern",
+    "es": "Recuérdanos"
+  },
+  "broken-mask": {
+    "api": "POP_TLC_35",
+    "en": "Broken Mask",
+    "it": "Maschera infranta",
+    "fr": "Masque brisé",
+    "de": "Zerbrochene Maske",
+    "es": "Máscara rota"
+  },
+  "total-recall": {
+    "api": "POP_TLC_36",
+    "en": "Total Recall",
+    "it": "Atto di forza",
+    "fr": "Total Recall",
+    "de": "Totale Erinnerung",
+    "es": "Recuerdo completo"
+  },
+  "health-is-wealth": {
+    "api": "POP_TLC_37",
+    "en": "Health Is Wealth",
+    "it": "La salute è preziosa",
+    "fr": "Tant qu'on a la santé",
+    "de": "Gesundheit ist Reichtum",
+    "es": "La salud es lo primero"
+  },
+  "thoughtful-accessories": {
+    "api": "POP_TLC_38",
+    "en": "Thoughtful Accessories",
+    "it": "Accessori riflessivi",
+    "fr": "Accessoires bien pensés",
+    "de": "Durchdachte Accessoires",
+    "es": "Regalos considerados"
+  },
+  "cut-the-power": {
+    "api": "POP_TLC_39",
+    "en": "Cut the Power",
+    "it": "Senza energia",
+    "fr": "Black-out",
+    "de": "Schalte den Strom ab",
+    "es": "Corta la corriente"
+  },
+  "two-birds-with-one-saw": {
+    "api": "POP_TLC_40",
+    "en": "Two Birds with One Saw",
+    "it": "Dente per dente",
+    "fr": "D'une scie, deux coups",
+    "de": "Zwei Fliegen, eine Säge",
+    "es": "Dos pájaros de un corte"
+  },
+  "easy-come-easy-go": {
+    "api": "POP_TLC_41",
+    "en": "Easy Come, Easy Go",
+    "it": "Vincere facile",
+    "fr": "Sitôt revenu, sitôt reparti",
+    "de": "Immer noch kein Problem",
+    "es": "Lo que fácil viene, fácil se va"
+  }
+}

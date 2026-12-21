@@ -1,3 +1,4 @@
+import titles from "./steam-titles.json";
 import en from "./locales/en";
 import it from "./locales/it";
 import fr from "./locales/fr";
@@ -13,7 +14,7 @@ const locales = { en, it, fr, de, es } satisfies Record<string, Locale>;
 export type Language = keyof typeof locales;
 export type Text = Locale["text"];
 export type TextKey = keyof Text;
-export type Dictionary = Locale;
+export type Dictionary = Locale & { titleFor: (id: string, fallback?: string) => string };
 export type ObjectiveId = keyof Locale["repairs"];
 
 export const LANGUAGES = {
@@ -30,8 +31,12 @@ function supported(value: string): value is Language {
     return Object.hasOwn(locales, value);
 }
 
-export function localeFor(language: Language): Locale {
-    return locales[language];
+export function localeFor(language: Language): Dictionary {
+    const steam: Record<string, Record<Language, string>> = titles;
+    return {
+        ...locales[language],
+        titleFor: (id, fallback = id) => Object.hasOwn(steam, id) ? steam[id][language] : fallback,
+    };
 }
 
 export function initialLanguage(): Language {

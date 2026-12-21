@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import titles from "../src/steam-titles.json";
 import { REPAIRS } from "../src/catalog";
 import { LANGUAGES, localeFor } from "../src/i18n";
 import type { Language } from "../src/i18n";
@@ -251,4 +252,20 @@ test("separates local evidence, manual platform state and repair eligibility", (
     assert.ok(!compatibleSelection(["air-dancer"], "honorable-end"));
     assert.ok(!compatibleSelection(["honorable-end"], "air-dancer"));
     assert.ok(compatibleSelection(["air-dancer"], "shock-trooper"));
+});
+
+test("all Steam titles have unique local names and Core challenges keep their own titles", () => {
+    const steam = CATALOG.objectives.filter(o => o.category !== "ubisoft-core");
+    assert.deepEqual(Object.keys(titles).sort(), steam.map(o => o.id).sort());
+    assert.equal(new Set(Object.values(titles).map(row => row.api)).size, 40);
+    for (const language of Object.keys(LANGUAGES) as Language[]) {
+        const { titleFor } = localeFor(language);
+        const names = steam.map(o => titleFor(o.id));
+        assert.equal(new Set(names).size, 40);
+        assert.ok(names.every(name => name.trim()));
+        for (const o of CATALOG.objectives) {
+            if (o.category === "ubisoft-core" || language === "en") assert.equal(titleFor(o.id, o.title), o.title);
+        }
+    }
+    assert.equal(localeFor("it").titleFor("time-served"), "Ora d'aria");
 });

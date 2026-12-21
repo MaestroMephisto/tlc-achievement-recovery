@@ -120,6 +120,7 @@ function Entry({ objective, dictionary, selection }: {
 }) {
     const { text: t, repairs } = dictionary;
     const { analysis, awards, fixes, trial, busy, onAward, onFix, onTrial } = selection;
+    const title = dictionary.titleFor(objective.id, objective.title);
     const status = awards[objective.id] ?? "unknown";
     const observation = analysis.observations.find(item => item.objectiveId === objective.id);
     const known = analysis.objectives.find(item => item.id === objective.id);
@@ -138,7 +139,7 @@ function Entry({ objective, dictionary, selection }: {
     return (
         <li className="objective" data-objective={objective.id}>
             <div className="objective-heading">
-                <h5>{objective.title}</h5>
+                <h5>{title}</h5>
                 <span className="tag">{t[COVERAGE_KEYS[objective.coverage]]}</span>
             </div>
             {requirement && <p>{requirement}</p>}
@@ -153,7 +154,7 @@ function Entry({ objective, dictionary, selection }: {
             )}
             <label className="objective-platform">
                 <span className="field-label">{t.accountState}</span>
-                <select aria-label={`${t.accountState} · ${objective.title}`}
+                <select aria-label={`${t.accountState} · ${title}`}
                     value={status} disabled={busy} onChange={event => onAward(objective.id, event.target.value as AwardStatus)}>
                     {(Object.keys(AWARD_KEYS) as AwardStatus[]).map(value => (
                         <option key={value} value={value}>{t[AWARD_KEYS[value]]}</option>
@@ -168,7 +169,7 @@ function Entry({ objective, dictionary, selection }: {
                     </details>}
                     <label className="checkbox-row objective-choice">
                         <input type="checkbox" checked={fixes.includes(option.id)}
-                            aria-label={`${t.catalogSelect} · ${objective.title}`}
+                            aria-label={`${t.catalogSelect} · ${title}`}
                             disabled={busy || !!trial || !fix || !compatibleSelection(fixes, option.id)}
                             onChange={event => onFix(option.id, event.target.checked)} />
                         <span>{t.catalogSelect}</span>
@@ -253,11 +254,11 @@ export function ObjectiveCatalog({ dictionary, ...selection }: Selection & {
                 </button>
             </div>
             {trial && <p className="catalog-selection">
-                <strong>{CATALOG.objectives.find(o => o.id === trial.objectiveId)?.title}</strong> · {dictionary.methods[trial.method]}
+                <strong>{dictionary.titleFor(trial.objectiveId)}</strong> · {dictionary.methods[trial.method]}
                 {" "}<button className="button" disabled={busy} onClick={() => selection.onTrial()}>{t.clearTrial}</button>
             </p>}
             {fixes.length > 0 && <p className="catalog-selection">
-                <strong>{t.catalogSelected}</strong> · {REPAIRS.filter(repair => fixes.includes(repair.id)).map(repair => repair.title).join(", ")}
+                <strong>{t.catalogSelected}</strong> · {REPAIRS.filter(repair => fixes.includes(repair.id)).map(repair => dictionary.titleFor(repair.id, repair.title)).join(", ")}
             </p>}
             {groups.filter(({ category }) => filter === "all" || category === filter).map(({ category, objectives }) => (
                 <section key={category} aria-label={t[CATEGORY_KEYS[category]]}>

@@ -4,7 +4,7 @@ For the investigation that led to the current repairs, see the worked example an
 
 ## Desktop setup
 
-The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and leave the shared catalog at `web/src/objectives.json`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
+The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and Tkinter. Extract the [full project ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip) and preserve its directory structure. Keep `tlc_language.py`, `tlc_recovery_gui.py`, `tlc_achievement_recovery.py`, `tlc_trials.py` and `tlc_objective_catalog.py` together in the project root and retain both `desktop/locales/` and `web/src/`. The v0.2.0 desktop release predates experimental trials. If double-clicking opens an editor, open a terminal in the project root and run the command for your system.
 
 | System | Start the desktop app | Check that Tkinter opens a test window |
 |---|---|---|
@@ -44,6 +44,10 @@ The command line accepts multiple IDs after one `--fix`, for example `--fix air-
 Both Python interfaces require a new output path on a writable local file system supporting hard links, such as NTFS, APFS or ext4. `Save.write` checks the rebuilt archive and the SHA-256 of the original ZIP before publishing the verified copy with `os.link`. Keep both archives private. [Install the test, check the award and restore the original](../guides/Guide_EN.md#4-install-the-test-verify-then-restore).
 
 ## Components
+
+Both interfaces use the [Steam achievement titles](https://steamcommunity.com/achievements/2751000) in English, Italian, French, German and Spanish. The file `web/src/steam-titles.json` maps each catalog ID to Steam’s `api_name` and its five display names. The names were matched by API identifier, including the gap in the numeric sequence. Ubisoft Connect Core names stay in English. Changing languages leaves repair IDs, ZIP contents and filenames unchanged.
+
+Both apps read the same instructions in `web/src/locales/shared/`. The remaining desktop labels live in `desktop/locales/`. The desktop app saves only the chosen language in `TLC-Recovery/language.txt` under the user configuration folder (AppData on Windows). If there is no preference, it uses the system language and falls back to English. Steam is never contacted while using the tool.
 
 The Python CLI and desktop Tkinter app share the eight established procedures in `tlc_achievement_recovery.py`. The desktop app also uses `tlc_trials.py` for experimental methods. The static React interface sends user-selected `File` objects and operation parameters to a dedicated TypeScript Web Worker. It receives limited evidence, comparison rows, or a separately generated ZIP `Blob`. The interface uses an in-memory object URL for local downloads and has no backend, account integration, persistent save storage or upload path.
 
