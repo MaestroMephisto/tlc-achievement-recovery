@@ -11,7 +11,7 @@ The [desktop app](../README.md#graphical-interface) needs Python 3.11–3.14 and
 | Windows | `py -3 tlc_recovery_gui.py` | `py -3 -m tkinter` |
 | macOS or Linux | `python3 tlc_recovery_gui.py` | `python3 -m tkinter` |
 
-Some Python distributions package Tkinter separately. The [offline browser app](../README.md#web-application) needs no Python installation.
+Some Python distributions package Tkinter separately. The [browser app](../README.md#web-application) needs no Python installation.
 
 ## Command line
 
@@ -96,4 +96,4 @@ The local real dataset contains 16 ZIPs and 18 snapshot records with an integrit
 
 ## GitHub Pages
 
-The website is offline. Pushes and pull requests run the tests only. The Pages upload and deployment steps require a manual run of the Tests workflow on `main` with `publish_pages` selected and Pages enabled. The site build uses the base path `/tlc-achievement-recovery/`. The standalone [offline file](../offline/TLC-Recovery.html) works independently of Pages. To refresh the checked-in copy after testing, run `node scripts/portable.mjs ../offline/TLC-Recovery.html` from `web/`. Private regression data and backups stay outside the repository and all downloads.
+GitHub Pages hosts [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/). Pushes and pull requests run the tests only. The Pages upload and deployment steps require a manual run of the Tests workflow on `main` with `publish_pages` selected and Pages enabled. The site build uses the base path `/tlc-achievement-recovery/`. The standalone [offline file](../offline/TLC-Recovery.html) works independently of Pages. To refresh the checked-in copy after testing, run `node scripts/portable.mjs ../offline/TLC-Recovery.html` from `web/`. Private regression data and backups stay outside the repository and all downloads.

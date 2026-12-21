@@ -76,9 +76,11 @@ Nutze unter Windows die ZIP-Funktion des Explorers, PowerShell 7 oder 7-Zip. `Co
 
 Die Zahl in `lastSavedFolder.txt` entspricht dem Teil nach `Save_` im Namen des Ordners, den das Spiel lädt. Das Änderungsdatum allein reicht zur Auswahl nicht aus. Verwende für den Test nur ein Gerät und lade den Testspielstand nicht in die Cloud hoch. Bewahre das Backup separat auf, falls OneDrive oder eine andere Synchronisierung dazwischenfunkt. Für die spätere Prüfung der Auszeichnungen bleiben Steam und Ubisoft Connect angemeldet.
 
-## 2. Spielstand prüfen und einen Offline-Test vorbereiten
+## 2. Spielstand prüfen und einen Test vorbereiten
 
-Die Website ist offline. Öffne [TLC-Recovery.html](../offline/TLC-Recovery.html) auf GitHub, klicke auf **Download raw file** (↓) und öffne die heruntergeladene Datei im Browser. Hast du das Repository bereits entpackt, öffne `offline/TLC-Recovery.html`. Die ZIP-Datei wird lokal verarbeitet.
+Öffne [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) im Browser. Die ZIP-Datei wird lokal verarbeitet und dein Spielstand bleibt auf deinem Gerät.
+
+Falls du lieber offline arbeitest, öffne [TLC-Recovery.html](../offline/TLC-Recovery.html) auf GitHub, klicke auf **Download raw file** (↓) und öffne die heruntergeladene Datei im Browser.
 
 1. Öffne die ZIP-Datei eines Speicherplatzes. Wähle unter **Prüfen** das Steam-Hauptspiel oder die Core-Herausforderungen von Ubisoft Connect. Suche dein Ziel und überprüfe den Status auf der jeweiligen Plattform. Wähle **Noch gesperrt**, falls du die Anforderungen bereits erfüllt hast und die Auszeichnung fehlt.
 2. Wähle eine erprobte Reparatur oder einen einzelnen experimentellen Versuch. Bestätige unter **Reparieren** die Sicherung und die angezeigten Risiken. Klicke auf **Reparaturvorschau anzeigen**, prüfe die Änderungen und wähle **Test-ZIP herunterladen**.

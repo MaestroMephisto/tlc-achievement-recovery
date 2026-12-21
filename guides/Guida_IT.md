@@ -80,9 +80,11 @@ All’interno di uno slot puoi trovare più cartelle `Save_…`. Il numero in `l
 
 Durante i test usa un solo dispositivo. Tieni la copia sperimentale fuori dal cloud e lascia Steam e Ubisoft Connect connessi per registrare i trofei.
 
-## 2. Analizzare lo slot e preparare una prova offline
+## 2. Analizzare lo slot e preparare una prova
 
-Il sito è offline. Apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser. Se hai già estratto il repository, fai doppio clic su `offline/TLC-Recovery.html`. Il programma elabora lo ZIP sul tuo dispositivo.
+Apri [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) nel browser. Lo ZIP viene elaborato sul tuo dispositivo e resta sul tuo computer.
+
+Se preferisci lavorare offline, apri [TLC-Recovery.html](../offline/TLC-Recovery.html) su GitHub, premi **Download raw file** (↓) e apri il file scaricato nel browser.
 
 1. Apri lo ZIP di uno slot. In **Analizza** scegli il gioco base Steam oppure le sfide Core di Ubisoft Connect. Cerca l’obiettivo, controlla il suo stato sulla piattaforma corrispondente e scegli **Ancora bloccato** se hai già soddisfatto i requisiti.
 2. Scegli una procedura già provata oppure una sola variante sperimentale. In **Ripara**, conferma il backup e i rischi indicati. Premi **Mostra anteprima**, controlla le modifiche e scegli **Scarica ZIP di prova**.

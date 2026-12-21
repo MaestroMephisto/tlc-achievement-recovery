@@ -92,7 +92,7 @@ class RecoveryApp:
         self.suggested_destination = ""
         self.inputs = []
 
-        window.title("TLC Achievement Recovery")
+        window.title("TLC Achievement Recovery — MaestroMephisto")
         window.minsize(720, 600)
         window.protocol("WM_DELETE_WINDOW", self.close)
         window.columnconfigure(0, weight=1)

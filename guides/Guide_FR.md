@@ -76,9 +76,11 @@ Sous Windows, utilise la compression ZIP de l’Explorateur de fichiers, PowerSh
 
 Le nombre dans `lastSavedFolder.txt` correspond à celui qui suit `Save_` dans le nom du dossier que le jeu charge. La date de modification d’un fichier n’est pas suffisante pour le déterminer. Utilise un seul appareil pendant le test et évite d’envoyer la sauvegarde de test dans le cloud. Si OneDrive ou un autre service interfère, mets cette synchronisation en pause et garde une copie de secours indépendante. Laisse Steam et Ubisoft Connect connectés pour la vérification des récompenses.
 
-## 2. Examiner la sauvegarde et préparer un essai hors ligne
+## 2. Examiner la sauvegarde et préparer un essai
 
-Le site est hors ligne. Ouvre [TLC-Recovery.html](../offline/TLC-Recovery.html) sur GitHub, clique sur **Download raw file** (↓) et ouvre le fichier téléchargé dans ton navigateur. Si tu as déjà extrait le dépôt, ouvre `offline/TLC-Recovery.html`. Le ZIP est traité sur ton appareil.
+Ouvre [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) dans ton navigateur. L’application traite le ZIP en local et ta sauvegarde reste sur ton appareil.
+
+Si tu préfères travailler hors ligne, ouvre [TLC-Recovery.html](../offline/TLC-Recovery.html) sur GitHub, clique sur **Download raw file** (↓) et ouvre le fichier téléchargé dans ton navigateur.
 
 1. Ouvre le ZIP d’un emplacement de sauvegarde. Dans **Analyser**, sélectionne le jeu de base sur Steam ou les défis Core d’Ubisoft Connect. Cherche l’objectif et vérifie son état sur la plateforme concernée. Choisis **Toujours verrouillé** si tu as rempli les conditions et que la récompense manque.
 2. Sélectionne une réparation éprouvée ou une seule méthode expérimentale. Dans **Réparer**, confirme la copie de sécurité et les risques indiqués. Clique sur **Afficher l’aperçu**, vérifie les changements puis choisis **Télécharger le ZIP de test**.

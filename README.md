@@ -1,12 +1,14 @@
 # TLC Achievement Recovery
 
+Created by [MaestroMephisto](https://github.com/MaestroMephisto) for the *Prince of Persia: The Lost Crown* community.
+
 Experimental save recovery for already-earned achievements and Ubisoft Connect Core challenges in *Prince of Persia: The Lost Crown*. The tool prepares a disposable copy of a PC save so the game can replay an event or let you perform the final action again.
 
 [English](guides/Guide_EN.md) · [Italiano](guides/Guida_IT.md) · [Deutsch](guides/Guide_DE.md) · [Español](guides/Guide_ES.md) · [Français](guides/Guide_FR.md)
 
-**[Get the offline app](offline/TLC-Recovery.html)** · [Desktop app](#graphical-interface) · [How the code works](#how-the-code-works) · [Help investigate](#help-investigate-a-missing-award) · [Italiano](#italiano) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
+**[Open the web app](https://maestromephisto.github.io/tlc-achievement-recovery/)** · **[Get the offline app](offline/TLC-Recovery.html)** · [Desktop app](#graphical-interface) · [How the code works](#how-the-code-works) · [Help investigate](#help-investigate-a-missing-award) · [Italiano](#italiano) · [Releases](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases) · [Changelog](CHANGELOG.md)
 
-The website is offline. On the [HTML file page](offline/TLC-Recovery.html), click **Download raw file** (↓), then open the downloaded file in your browser. You can also [download the repository ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it and open `offline/TLC-Recovery.html`. Neither option requires installing software.
+[Open the tool](https://maestromephisto.github.io/tlc-achievement-recovery/) to process a save locally in your browser. For offline use, visit the [HTML file page](offline/TLC-Recovery.html), click **Download raw file** (↓), then open the downloaded file in your browser. You can also [download the repository ZIP](https://github.com/MaestroMephisto/tlc-achievement-recovery/archive/refs/heads/main.zip), extract it and open `offline/TLC-Recovery.html`. Neither option requires installing software.
 
 ## Why I built this
 
@@ -18,7 +20,7 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 
 | What you can try | Worked in my game | Other cases |
 |---|---|---|
-| 29 base-game Steam achievements | Six ZIP repairs | The offline browser app offers experimental methods for the other 23 when the required records are present. |
+| 29 base-game Steam achievements | Six ZIP repairs | The browser app offers experimental methods for the other 23 when the required records are present. |
 | 17 Ubisoft Connect Core challenges | The Silver Claw and Mixologist | Check the other 15 in Ubisoft Connect. The catalog lists their requirements. |
 | 11 *Mask of Darkness* achievements | None tested | Read-only investigation and comparison. |
 
@@ -29,13 +31,13 @@ I recovered **six achievements and two Ubisoft Connect Core challenges** using e
 | Interface | What you can do | What you need |
 |---|---|---|
 | [Download the desktop GUI](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/download/v0.2.0/tlc-achievement-recovery-desktop-v0.2.0.zip) | Inspect the active save and create a verified test ZIP using the Python reference engine. | Python 3.11–3.14 with Tkinter |
-| [Offline browser app](offline/TLC-Recovery.html) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
+| [Browser app](https://maestromephisto.github.io/tlc-achievement-recovery/) | Inspect snapshots, compare saves and generate test ZIPs, including experimental methods for the base game. | A current browser |
 
 Both interfaces work locally. The game and the platform clients handle the award. The tool has no account login or upload function. Keep all save archives private.
 
 ## Web application
 
-Open `offline/TLC-Recovery.html` in a current browser. The app works in English, Italian, French, German and Spanish. You can give another player just the HTML file.
+[Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) or launch `offline/TLC-Recovery.html` in a current browser. The app works in English, Italian, French, German and Spanish. You can give another player just the HTML file.
 
 1. Quit the game, [find your save](guides/Guide_EN.md#1-find-your-save-and-make-a-backup), back up your entire `Saves` folder and ZIP one complete slot.
 2. Open the ZIP. **Analyze** reads the active snapshot and shows saved progress for each supported objective, alongside research observations where available. Use the group filter to browse Steam base, DLC and Ubisoft Core.
@@ -105,7 +107,7 @@ Avevo già sconfitto la Manticora e Sargon alternativo, ma i due achievement era
 
 Le due vittorie erano ancora registrate. Ho modificato una copia per riattivare le azioni successive agli scontri e ho ottenuto entrambi gli achievement al caricamento. In tutto ho recuperato **sei achievement e due sfide Core**. Non so se i trasferimenti tramite il cloud di Ubisoft abbiano contribuito al problema.
 
-Il sito è offline. Apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova. Con i dati necessari il browser offre tentativi per tutti i 29 achievement base, di cui 23 sperimentali.
+[Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) per elaborare lo ZIP sul tuo dispositivo. Se preferisci lavorare offline, apri [TLC-Recovery.html](offline/TLC-Recovery.html), premi **Download raw file** (↓) e apri il file scaricato nel browser. In alternativa c’è l’[applicazione desktop](#graphical-interface). Segui la [guida italiana](guides/Guida_IT.md) per trovare lo slot, fare il backup e ripristinarlo dopo ogni prova. Con i dati necessari il browser offre tentativi per tutti i 29 achievement base, di cui 23 sperimentali.
 
 ### Come funziona il recupero
 

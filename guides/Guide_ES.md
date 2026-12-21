@@ -76,9 +76,11 @@ En Windows, usa la opción de compresión ZIP del Explorador de archivos, PowerS
 
 El número de `lastSavedFolder.txt` coincide con el que aparece después de `Save_` en el nombre de la carpeta que carga el juego. La fecha de modificación del archivo por sí sola no basta para identificarla. Usa un solo dispositivo durante la prueba y evita subir la partida de prueba a la nube. Si OneDrive u otro servicio interfiere, pon en pausa esa sincronización y conserva una copia independiente. Mantén iniciadas las sesiones de Steam y Ubisoft Connect al comprobar las recompensas.
 
-## 2. Examina tu partida y prepara una prueba sin conexión
+## 2. Examina tu partida y prepara una prueba
 
-El sitio está fuera de línea. Abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador. Si ya has descomprimido el repositorio, abre `offline/TLC-Recovery.html`. El ZIP se procesa en tu dispositivo.
+Abre [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) en el navegador. La aplicación procesa el ZIP de forma local y tu partida permanece en tu dispositivo.
+
+Si prefieres trabajar sin conexión, abre [TLC-Recovery.html](../offline/TLC-Recovery.html) en GitHub, pulsa **Download raw file** (↓) y abre el archivo descargado en el navegador.
 
 1. Abre el ZIP de una ranura. En **Analizar**, selecciona el juego base de Steam o los desafíos Core de Ubisoft Connect. Busca el objetivo y comprueba su estado en la plataforma correspondiente. Elige **Sigue bloqueado** si ya cumpliste los requisitos y te falta la recompensa.
 2. Selecciona una reparación probada o un solo método experimental. En **Reparar**, confirma la copia de seguridad y los riesgos indicados. Pulsa **Ver vista previa**, revisa los cambios y elige **Descargar ZIP de prueba**.

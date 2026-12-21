@@ -576,7 +576,7 @@ export function App() {
                     </div>
                 </div>
             </main>
-            <footer className="page-width footer"><span>{t.community}</span><a href={`https://github.com/MaestroMephisto/tlc-achievement-recovery/blob/main/guides/${LANGUAGES[language].guide}`}>{t.languageGuide}</a><span>{t.private}</span></footer>
+            <footer className="page-width footer"><span>{t.community} · <a href="https://github.com/MaestroMephisto/tlc-achievement-recovery">© 2026 MaestroMephisto</a></span><a href={`https://github.com/MaestroMephisto/tlc-achievement-recovery/blob/main/guides/${LANGUAGES[language].guide}`}>{t.languageGuide}</a><span>{t.private}</span></footer>
         </>
     );
 }

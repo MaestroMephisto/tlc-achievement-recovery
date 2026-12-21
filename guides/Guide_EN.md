@@ -80,9 +80,11 @@ One slot can contain several `Save_…` folders. The number in `lastSavedFolder.
 
 **Cloud precautions:** use only one device during recovery. Do not upload a test save to Ubisoft's in-game cloud or allow another device to replace your backup. If cloud or OneDrive synchronization interferes, temporarily stop that synchronization and keep a separate offline copy of the original. Steam/Ubisoft Connect still need to be online and signed in when you want to check awards.
 
-## 2. Inspect your slot and prepare an offline test
+## 2. Inspect your slot and prepare a test
 
-The website is offline. Open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser. If you already extracted the repository, open `offline/TLC-Recovery.html`. The app processes your ZIP locally.
+Open [TLC Achievement Recovery](https://maestromephisto.github.io/tlc-achievement-recovery/) in your browser. The app processes the ZIP locally and your save stays on your device.
+
+To work offline, open [TLC-Recovery.html](../offline/TLC-Recovery.html) on GitHub, click **Download raw file** (↓) and open the downloaded file in your browser.
 
 1. Open a single-slot ZIP. In **Analyze**, select the Steam base game or Ubisoft Connect Core and find your objective. Check its status on the corresponding platform and choose **Still locked** if you met the requirements but the award is missing.
 2. Select an established repair or one experimental method. In **Repair**, confirm the backup and any risks shown. Choose **Preview repair**, check the changes and click **Download test ZIP**.
