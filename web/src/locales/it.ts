@@ -99,6 +99,7 @@ export default {
         downloadStarted: "Download avviato per {filename}.",
         community: "Strumento indipendente della community",
         private: "I file restano nel browser.",
+        visits: "Statistiche sulle visite",
         languageGuide: "Leggi la guida completa",
         loadOnly: "Carica il salvataggio",
         combat: "Combatti",

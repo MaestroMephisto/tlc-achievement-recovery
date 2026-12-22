@@ -4,6 +4,7 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dist = resolve(fileURLToPath(new URL("../dist/", import.meta.url)));
+const { site } = JSON.parse(await readFile(new URL("../goatcounter.json", import.meta.url), "utf8"));
 const files = await readdir(dist, { recursive: true, withFileTypes: true });
 const fingerprints = [
   "Synthetic fixture",
@@ -35,6 +36,9 @@ for (const file of files) {
   if (isIndex) {
     const markup = bytes.toString("utf8").replace(/&#(?:39|x27);/gi, "'");
     assert.ok(markup.includes("connect-src 'none'"), "Missing the production connection policy");
+    const images = site ? "img-src data: https://" + site + "/count;" : "img-src data:;";
+    assert.ok(markup.includes(images), "Unexpected image policy");
+    assert.ok(markup.includes("script-src 'self';"), "External scripts must remain blocked");
     assert.ok(markup.includes("worker-src blob:"), "The save worker must inherit the document policy");
     assert.ok(markup.includes("/tlc-achievement-recovery/assets/"), "Missing the GitHub Project Pages base path");
   }

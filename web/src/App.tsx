@@ -603,6 +603,8 @@ export function App() {
                 <span>{t.community} · <a href="https://github.com/MaestroMephisto/tlc-achievement-recovery">© 2026 MaestroMephisto</a></span>
                 <span>Prince of Persia: The Lost Crown · <a href="https://store.steampowered.com/app/2751000/" target="_blank" rel="noopener noreferrer">© Ubisoft</a></span>
                 <span className="privacy"><Icon name="lock" />{t.private}</span>
+                {import.meta.env.VISIT_ENDPOINT && <a className="visit-notice" target="_blank" rel="noopener noreferrer"
+                    href="https://www.goatcounter.com/help/privacy">{t.visits} · GoatCounter</a>}
             </footer>
         </>
     );

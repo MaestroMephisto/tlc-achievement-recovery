@@ -99,6 +99,7 @@ export default {
         downloadStarted: "Download started for {filename}.",
         community: "Independent community tool",
         private: "Files stay in your browser.",
+        visits: "Visit statistics",
         languageGuide: "Read the full guide",
         loadOnly: "Load the save",
         combat: "Fight",

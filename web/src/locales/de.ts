@@ -99,6 +99,7 @@ export default {
         downloadStarted: "Download von {filename} gestartet.",
         community: "Unabhängiges Community-Werkzeug",
         private: "Die Dateien bleiben im Browser.",
+        visits: "Besuchsstatistik",
         languageGuide: "Vollständige Anleitung lesen",
         loadOnly: "Spielstand laden",
         combat: "Kämpfen",

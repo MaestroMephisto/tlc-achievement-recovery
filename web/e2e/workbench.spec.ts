@@ -14,6 +14,7 @@ test("the portable page makes a trial ZIP offline without a server", async ({ pa
   execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/portable.mjs", import.meta.url)), portable]);
   await context.setOffline(true);
   await page.goto(pathToFileURL(portable).href);
+  await expect(page.locator(".visit-notice")).toHaveCount(0);
   await expect(page.locator(".hero")).toBeVisible();
   await expect.poll(() => page.evaluate(() =>
     Array.from(document.fonts).filter(face => face.status === "loaded").map(face => face.family.replace(/["']/g, "")).sort()
