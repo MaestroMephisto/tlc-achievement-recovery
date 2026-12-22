@@ -1,0 +1,71 @@
+name: Recovery result · Esito di una prova
+description: Tell us what happened, even if the award stayed locked. · Racconta com’è andata, anche se l’obiettivo è rimasto bloccato.
+labels: ["test-result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One objective and platform per report. This issue is public. Keep saves, full comparisons, personal paths and account IDs private.
+
+        Un obiettivo e una piattaforma per segnalazione. Questa pagina è pubblica. Tieni privati salvataggi, confronti completi, percorsi personali e identificativi degli account.
+  - type: input
+    id: objective
+    attributes:
+      label: Objective · Obiettivo
+      placeholder: "Air Dancer · Base game / Gioco base"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform checked · Piattaforma controllata
+      options:
+        - Steam
+        - Ubisoft Connect
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: App used · App usata
+      options:
+        - Web · GitHub Pages
+        - HTML · Offline
+        - Desktop · Windows / Python
+        - CLI · Terminale
+        - Game only · Solo gioco
+        - Other · Altro
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Game and tool versions, if known · Versioni del gioco e dello strumento, se note
+  - type: textarea
+    id: steps
+    attributes:
+      label: Before and after · Prima e dopo
+      description: |
+        What had you completed? Which method did you try? Did the slot load? What did you do next?
+        Cosa avevi completato? Quale metodo hai provato? Lo slot si è caricato? Cosa hai fatto dopo?
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome · Esito
+      description: Check Steam or Ubisoft Connect. · Controlla Steam o Ubisoft Connect.
+      options:
+        - Unlocked · Sbloccato
+        - Still locked · Ancora bloccato
+        - Load failed · Caricamento fallito
+        - Loaded only · Solo caricamento verificato
+        - Unclear · Da verificare
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Optionally include the small **Download result report** JSON after reviewing it. Never attach the ZIP.
+
+        Se vuoi, allega il piccolo JSON di **Scarica resoconto** dopo averlo controllato. Non allegare lo ZIP.

@@ -1,0 +1,11 @@
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to improve? · Cosa vorresti migliorare?
+      description: Describe the problem without sharing saves or personal data. · Descrivi il problema senza condividere salvataggi o dati personali.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How would it work? · Come funzionerebbe?
+      description: A small example helps. · Un breve esempio è utile.

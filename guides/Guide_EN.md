@@ -210,6 +210,8 @@ For locations, see [All Lost Warrior Locations — PowerPyx](https://www.powerpy
 
 Progress made on the test copy will be lost when you restore the original. Achievements already registered by the platform should stay unlocked. Results may vary with the game version and your progress.
 
+You can [report the outcome](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) even if the award stayed locked, or [ask a question](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a). Keep save files, full comparisons and account IDs private.
+
 ## 5. Technical details for anyone investigating the bug
 
 The investigation guide follows one example from the save data to the test result and explains how to add a diagnostic. [What I learned from my save](../docs/SAVE_INVESTIGATION.md)

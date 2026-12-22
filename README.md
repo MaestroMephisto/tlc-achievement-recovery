@@ -6,6 +6,8 @@
 
 **[Open the web app / Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/)**
 
+[Downloads](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) · [Discussions / Discussioni](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions) · [Support / Assistenza](SUPPORT.md) · [Report a result / Segnala un esito](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml)
+
 Open a [ZIP of one save slot](guides/Guide_EN.md#1-find-your-save-and-make-a-backup) to see the progress recorded in your save. Your save stays on your device.
 
 Apri lo [ZIP di uno slot](guides/Guida_IT.md#1-trovare-il-salvataggio-e-fare-il-backup) per vedere i progressi registrati dal gioco. Il salvataggio resta sul tuo dispositivo.
@@ -193,7 +195,9 @@ La copia potrebbe far ripartire altri eventi o non caricarsi. Usa un solo dispos
 
 ### Come segnalare il risultato
 
-Mi è utile sapere anche quando una prova fallisce. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) indicando l’obiettivo, il metodo, se la copia si è caricata e cosa mostrava ciascuna piattaforma prima e dopo. Nel browser, dopo una prova sperimentale, puoi registrare l’esito e scegliere **Scarica resoconto**. Puoi allegare il piccolo file JSON con obiettivo, metodo ed esito. Tieni privati lo ZIP, i confronti completi e i codici dell’account.
+Mi è utile sapere anche quando una prova fallisce. [Compila il modulo su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) per un obiettivo e una piattaforma alla volta. Indica l’app usata, il metodo, se la copia si è caricata e cosa mostrava la piattaforma prima e dopo. Nel browser, dopo una prova sperimentale, puoi scegliere **Scarica resoconto**. L’invio è volontario. Se vuoi, allega il piccolo JSON dopo averlo controllato. Tieni privati lo ZIP, i confronti completi e i codici dell’account.
+
+[Fai una domanda](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a) · [Segnala un bug](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=02-bug.yml) · [Proponi un’idea](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/ideas) · [Come contribuire](CONTRIBUTING.md#italiano) · [Codice di condotta](CODE_OF_CONDUCT.md#italiano) · [Sicurezza](SECURITY.md#italiano)
 
 Per approfondire, in inglese trovi [l’esempio dei cristalli](docs/SAVE_INVESTIGATION.md#crystals), [i tentativi falliti e riusciti](docs/SAVE_INVESTIGATION.md#timeline), [le due prove per Ora d’aria](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test) e [la mappa del codice](docs/SAVE_INVESTIGATION.md#code).
 
@@ -244,7 +248,9 @@ For [**Time Served**](docs/SAVE_INVESTIGATION.md#an-open-case-you-can-test), a c
 
 ## Help investigate a missing award
 
-A failed attempt is useful too. Use the [short report template](docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report) to [open a GitHub issue](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new). Include what you tried, whether the copy loaded and what each platform showed before and after. After an experimental test, click **Download result report** to save a small JSON file containing the objective, method and outcome. You can attach that file to the issue. Keep the ZIP, full comparison and account identifiers private.
+A failed attempt is useful too. [Fill in the GitHub form](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) for one objective and platform at a time. Include the app and method, whether the copy loaded and what the platform showed before and after. After an experimental test, click **Download result report** to save a small JSON file containing the objective, method and outcome. Sharing is voluntary. You can review that file and attach it to the issue. Keep the ZIP, full comparison and account identifiers private.
+
+[Ask a question](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a) · [Report a bug](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=02-bug.yml) · [Suggest an idea](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/ideas) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 If you can isolate one action, compare two snapshots of the same slot immediately before and after it. For example, **Deadly Trap** has two steps with the same name. Does one kill on spikes change step 1’s count, candidate statistic `-108326301`, or both? A short, anonymized list of field names, IDs and old and new values would help test that hypothesis.
 
