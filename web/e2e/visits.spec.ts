@@ -14,7 +14,10 @@ test("the hosted app counts only a fixed path and works if the counter is blocke
         const request = route.request();
         const url = new URL(request.url());
         const path = url.origin + url.pathname;
-        if (path === published) {
+        if (url.protocol === "blob:" && url.origin === new URL(published).origin) {
+            // WebKit exposes the local ZIP reader's in-memory blob to Playwright.
+            await route.continue();
+        } else if (path === published) {
             await route.fulfill({ path: fileURLToPath(new URL("../dist/index.html", import.meta.url)) });
         } else if (path.startsWith(published) && /^assets\/[\w.-]+$/.test(path.slice(published.length))) {
             await route.fulfill({ path: fileURLToPath(new URL("../dist/" + path.slice(published.length), import.meta.url)) });
@@ -38,6 +41,7 @@ test("the hosted app counts only a fixed path and works if the counter is blocke
     await page.locator("#source-zip").setInputFiles({
         name: "private-name.zip", mimeType: "application/zip", buffer: Buffer.from("invalid input"),
     });
+    await expect(page.getByRole("alert")).toBeVisible();
     await expect.poll(() => requests).toEqual([{
         method: "GET", type: "image", url: "https://" + site + "/count?p=/tlc-achievement-recovery",
         referrer: undefined, cookie: undefined,
