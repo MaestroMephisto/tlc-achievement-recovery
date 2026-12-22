@@ -81,6 +81,16 @@ Untouched JSON text, including integer and float lexemes, is copied from source 
 
 Both implementations require a boolean `true` for `m_IsWaveCleared`, numeric values of one for `m_CurrentSpawnCount` and `m_MaxUnitsAlivePossible`, and an empty array of spawned units. They report the same errors for the spawner layouts exercised in the regression suite. On other malformed inputs, TypeScript requires boolean `true` for `m_isSilent`, treats null entity-manager lists as empty, skips entities without `m_objectGUID` when locating a spawner, uses a more limited fold for comparing ZIP paths than Python's Unicode case folding, and limits JSON nesting to 128 levels. Parity is checked against Python on the real and synthetic fixtures.
 
+## Online visit statistics
+
+The GitHub Pages build uses a small local script to request a [GoatCounter counting image](https://www.goatcounter.com/help/pixel) once when the published page becomes visible. The request sends the fixed path `/tlc-achievement-recovery`. It omits cookies, the page query, fragment and referrer. No third-party script runs on the page. The counter has no access to selected files and never records an action in the app.
+
+The browser makes a request to GoatCounter, so the service receives the IP address and standard browser headers. [GoatCounter’s privacy documentation](https://www.goatcounter.com/help/privacy) explains how it groups visits without tracking cookies. Counts can include bots and miss visits from browsers that block the request. The app skips counting in frames, in detected automated browsers and when Do Not Track or Global Privacy Control is enabled.
+
+The production policy permits the configured `/count` endpoint as an image source. Both the page and the save worker retain `connect-src 'none'`. The portable build excludes the counter and permits only embedded images. The desktop app and CLI are independent of this integration.
+
+Only the public hostname belongs in `web/goatcounter.json`. Set `site` to an empty string and rebuild to disable counting. Keep dashboard API tokens out of the web build, repository and CI.
+
 ## Semantic comparison
 
 The table splits the record path and field name into two columns. The JSON export retains the full path in both `key` and `field`. When a string changes to or from a number or boolean, both views quote the string so that, for example, `"4"` and `4` remain distinguishable.

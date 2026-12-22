@@ -296,6 +296,7 @@ th { color: var(--muted); }
 .footer { flex-wrap: wrap; }
 .footer a { color: var(--accent-light); text-underline-offset: 3px; white-space: nowrap; }
 .privacy .icon { color: var(--focus); width: 16px; }
+.footer .visit-notice { white-space: normal; }
 .objective:has(.objective-choice input:checked, .trial-options input:checked) { border-color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {

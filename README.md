@@ -68,6 +68,8 @@ For **An Honorable End**, select this achievement on its own in either app. Conf
 
 ### Web application
 
+[Visit statistics](docs/TECHNICAL.md#online-visit-statistics) apply only to the hosted site. GoatCounter receives a fixed page path and standard browser request information. It never receives your ZIP, filename, progress or repair choices. The standalone HTML and desktop versions have no counter.
+
 [Open the site](https://maestromephisto.github.io/tlc-achievement-recovery/) in a current browser. For offline use, download **TLC-Recovery.html** under **Assets** on the [latest release page](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) and open the file in your browser. The HTML file works on its own.
 
 1. Open the slot ZIP. In **Analyze**, use **Show objectives** to choose the base game, DLC or Ubisoft Connect Core. If you can still complete an action normally, try that first.
@@ -157,6 +159,8 @@ Se Ubisoft Connect ti mostra i titoli in inglese, puoi tenere l’interfaccia in
 Per **Una fine dignitosa** seleziona solo questo obiettivo, sia nel browser sia nell’app desktop. Conferma a parte che la missione verrà riportata indietro e le nove insegne verranno rimosse solo sulla copia di prova.
 
 ### Nel browser
+
+Le [statistiche sulle visite](docs/TECHNICAL.md#online-visit-statistics) riguardano solo il sito online. GoatCounter riceve un percorso fisso e i dati standard di una richiesta del browser. Lo ZIP, il nome del file, i progressi e le riparazioni scelte restano privati. Il file HTML offline e l’app desktop non contengono il contatore.
 
 [Apri il sito](https://maestromephisto.github.io/tlc-achievement-recovery/) con un browser aggiornato. Per usarlo offline, scarica **TLC-Recovery.html** dalla sezione **Assets** dell’[ultima release](https://github.com/MaestroMephisto/tlc-achievement-recovery/releases/latest) e aprilo nel browser. Basta il file HTML.
 

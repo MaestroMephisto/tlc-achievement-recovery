@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const target = process.argv[2] ? resolve(process.argv[2]) : resolve(root, "../dist/TLC-Recovery.html");
 // file: pages have opaque origins. Some browsers cannot share local Files with module workers.
 const bundle = await build({
-  root, logLevel: "error", build: { write: false },
+  root, mode: "portable", logLevel: "error", build: { write: false },
   resolve: { alias: { "./worker-client": join(root, "src/portable-client.ts") } },
 });
 const files = bundle.output;
@@ -34,6 +34,8 @@ const html = read("index.html")
   .replace(/<link [^>]+href="[^"]+\.css">/, () => "<style>" + style + "</style>")
   .replace("</body>", () => '<template id="licenses">' + licenses + "</template></body>");
 assert.ok(html.includes("connect-src &#39;none&#39;") && html.includes("worker-src blob:"));
+assert.ok(html.includes("img-src data:;"));
+assert.doesNotMatch(html, /goatcounter/i);
 assert.ok(html.includes(hash(script)) && html.includes(hash(style)) && html.includes(script) && html.includes(style));
 await mkdir(dirname(target), { recursive: true });
 await writeFile(target, html);
