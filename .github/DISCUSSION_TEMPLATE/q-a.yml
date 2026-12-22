@@ -1,0 +1,17 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [guides](https://github.com/MaestroMephisto/tlc-achievement-recovery#readme) first. Keep ZIPs, full comparisons, personal paths and account IDs private.
+
+        Consulta prima le [guide](https://github.com/MaestroMephisto/tlc-achievement-recovery#readme). Tieni privati ZIP, confronti completi, percorsi personali e dati degli account.
+  - type: textarea
+    attributes:
+      label: What do you need help with? · Dove ti serve aiuto?
+      description: Mention the objective and what you tried. · Indica l’obiettivo e cosa hai provato.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: App and platform · App e piattaforma
+      placeholder: "Web · Firefox · Steam"

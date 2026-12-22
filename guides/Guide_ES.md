@@ -197,6 +197,8 @@ Cuando hice reaparecer a los guerreros y los derroté de nuevo, solo obtuve insi
 
 Al restaurar la partida original se perderán los avances de la copia de prueba. Los logros que la plataforma ya haya registrado deberían seguir desbloqueados.
 
+Puedes [compartir el resultado](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) aunque el logro siga bloqueado, o [hacer una pregunta](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a). No publiques partidas guardadas, comparaciones completas ni identificadores de cuenta.
+
 ## 5. Detalles técnicos
 
 El informe describe el formato del guardado y las pruebas en que se basan las reparaciones. [Investigación en inglés](../docs/SAVE_INVESTIGATION.md)

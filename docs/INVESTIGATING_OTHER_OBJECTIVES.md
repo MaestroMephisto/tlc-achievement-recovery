@@ -63,7 +63,7 @@ The [base-game loading tests](LOAD_TESTS.md#results) used an account with all 29
 
 ## What to report
 
-Copy the fields you can answer into a [new GitHub issue](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new). A failed load, a trial that leaves the objective locked, or a successful retry through normal play can all help narrow down the cause.
+Use the [recovery result form](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) for one objective and platform at a time. A failed load, a trial that leaves the objective locked, or a successful retry through normal play can all help narrow down the cause.
 
 ```text
 Objective and category (base game, DLC or Core)

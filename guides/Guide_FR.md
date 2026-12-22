@@ -197,6 +197,8 @@ En faisant réapparaître les guerriers, j’ai d’abord obtenu des insignes en
 
 En restaurant la sauvegarde d’origine, vous perdrez les progrès réalisés sur la copie de test. Les succès déjà enregistrés par la plateforme devraient rester débloqués.
 
+Vous pouvez [partager le résultat](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) même si le succès reste verrouillé, ou [poser une question](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a). Gardez vos sauvegardes, comparaisons complètes et identifiants de compte privés.
+
 ## 5. Détails techniques
 
 Le rapport explique le format de la sauvegarde et les essais qui ont conduit aux réparations. [Enquête technique en anglais](../docs/SAVE_INVESTIGATION.md)

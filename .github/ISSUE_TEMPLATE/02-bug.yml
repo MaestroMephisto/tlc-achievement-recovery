@@ -1,0 +1,31 @@
+name: Bug report · Segnala un errore
+description: The tool crashed or behaved unexpectedly. · L’app si è chiusa o ha dato risultati inattesi.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue.** Remove saves, file paths and account information. [Report vulnerabilities privately](https://github.com/MaestroMephisto/tlc-achievement-recovery/security/advisories/new).
+
+        **Segnalazione pubblica.** Escludi salvataggi, percorsi e dati degli account. [Segnala le vulnerabilità in privato](https://github.com/MaestroMephisto/tlc-achievement-recovery/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: App, version, OS and browser · App, versione, sistema operativo e browser
+      placeholder: "Web · Windows 11 · Firefox"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Passaggi per riprodurre il problema
+      description: Include the objective or method if relevant. · Indica obiettivo o metodo se pertinente.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior · Risultato atteso e osservato
+      description: Include any error message after removing personal data. · Riporta eventuali messaggi di errore senza dati personali.
+    validations:
+      required: true

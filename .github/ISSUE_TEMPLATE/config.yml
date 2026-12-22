@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and questions · Aiuto e domande
+    url: https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a
+    about: Ask about a save, an objective or a method. · Chiedi aiuto su un salvataggio, un obiettivo o un metodo.
+  - name: Ideas · Proposte
+    url: https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/ideas
+    about: Suggest an improvement. · Suggerisci un miglioramento.
+  - name: Security · Sicurezza
+    url: https://github.com/MaestroMephisto/tlc-achievement-recovery/security/advisories/new
+    about: Disclose a vulnerability privately. · Segnala una vulnerabilità in privato.

@@ -220,7 +220,7 @@ Una prova può far ripartire altri eventi o impedire il caricamento. **Ripristin
 2. **Ripeti una singola azione valida in gioco.** Per un evento irripetibile usa una copia separata di un backup precedente, se ce l’hai. Non caricare la copia di prova nel cloud interno di Ubisoft. Ripristina lo slot attuale dopo la verifica.
 3. **Confronta le istantanee.** Nel browser usa **Confronta** con due istantanee dello stesso slot, una prima e una dopo l’azione. Il confronto copre alcuni record di missioni, statistiche, inventario, potenziamenti e scontri. Controlla l’esito su Steam o Ubisoft Connect.
 
-Se vuoi segnalarmi una prova, indica obiettivo, piattaforma, versione del gioco, metodo scelto e azione eseguita. Dimmi se lo slot si è caricato e cosa vedevi su ciascuna piattaforma prima e dopo. Tieni privati ZIP, confronti completi e identificativi account. [Apri una segnalazione su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new) · [Modello di segnalazione in inglese](../docs/INVESTIGATING_OTHER_OBJECTIVES.md#what-to-report)
+Se vuoi, [segnala l’esito su GitHub](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml) per un obiettivo e una piattaforma alla volta. Indica il metodo, se lo slot si è caricato e cosa vedevi prima e dopo. Tieni privati ZIP, confronti completi e identificativi degli account. Se hai un dubbio, [fai una domanda](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a).
 
 ## 5. Come funziona il recupero
 

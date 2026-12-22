@@ -197,6 +197,8 @@ Das bloße Wiederherstellen der Krieger brachte bei meinem Versuch doppelte Abze
 
 Beim Wiederherstellen des Originals gehen die Fortschritte aus der Testkopie verloren. Erfolge, die auf der Plattform bereits registriert sind, sollten freigeschaltet bleiben.
 
+Du kannst [dein Ergebnis melden](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/new?template=01-result.yml), auch wenn der Erfolg gesperrt blieb, oder [eine Frage stellen](https://github.com/MaestroMephisto/tlc-achievement-recovery/discussions/categories/q-a). Halte Spielstände, vollständige Vergleiche und Konto-IDs privat.
+
 ## 5. Technische Details
 
 Der Bericht erklärt den Aufbau der Spielstände und die Versuche, auf denen die Reparaturen beruhen. [Untersuchung auf Englisch](../docs/SAVE_INVESTIGATION.md)
