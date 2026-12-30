@@ -16,11 +16,22 @@ From a source checkout, `python tlc_objective_catalog.py` validates the shared c
 | Steam DLC | 0 | 8 | 3 |
 | Ubisoft Connect Core | 2 | 0 | 15 |
 
-[Loading tests on Steam for Windows](LOAD_TESTS.md#results) covered one copy for each of the 29 base achievements. All 29 were already unlocked. Loading a copy does not establish that it can recover a missing award, so the 23 experimental objectives retain that classification.
+[Loading tests on Steam for Windows](LOAD_TESTS.md#results) covered one copy for each of the 29 base achievements. All 29 were already unlocked. These tests measured loading only. The table counts objectives by repair category. The two community reports below concern individual methods within the 23 experimental objectives.
 
 Of the eight experimental DLC entries, seven offer test ZIPs on compatible saves. **Broken Mask** has candidate observations only. Together with the three unmapped achievements, that leaves four without a test ZIP.
 
 An experimental mapping identifies candidate records for investigation. The player verifies the award independently on the relevant platform. The Core group also covers Wak Wak Tisane, which requires the DLC.
+
+### Community reports
+
+Ri-Dearg submitted both reports. Each attached JSON identifies the objective, method and outcome. The issue describes the platform, app and starting state.
+
+| Achievement | Method | Platform and app | Reported outcome | Source |
+| --- | --- | --- | --- | --- |
+| Time Served (The Jailer) | `replay` · award step only | Steam · GitHub Pages web app | Unlocked after finishing the game. | [#3](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/3) |
+| Natural Resources | `replay` · saved statistics action only | Steam · GitHub Pages web app | Unlocked on load with all ingots already collected. | [#4](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/4) |
+
+These are separate from the author's six base-game recoveries. Neither report covers the desktop or offline app, other platforms, the Jailer's `sequence` variant or the `condition` and `counter` variants for Natural Resources.
 
 ### Test ZIPs from one save
 
@@ -76,7 +87,7 @@ The catalog displays the requirements in the five browser languages. The two ver
 
 | Candidate | Next verification |
 | --- | --- |
-| Time Served | Reproduce the missing award and check the platform result after loading. The mapped quest is the death manager. Jailer Escape Management describes another event. |
+| Time Served | A Steam unlock was reported for `replay`. The broader `sequence` variant still needs an unlock result on a locked account. |
 | Deadly Trap | Compare snapshots around one qualifying kill to verify the statistic mapping. |
 | The True Moon | Compare the state before and after the final conversation to verify which steps handle the award. |
 | Tools of a Prophet | Verify the Scholar collection check against the last base amulet. The similar MindBling record belongs to the DLC. |

@@ -29,6 +29,8 @@
     "athraNone": "Der Spielstand enthält keine offenen Athra-Bedingungen.",
     "athraUnavailable": "Der Athra-Fortschritt konnte nicht gelesen werden.",
     "coverageExperimental": "Experimentell",
+    "reportedReplay": "Replay · Freischaltung auf Steam gemeldet (Web-App)",
+    "trialUnconfirmed": "Diese Methode ist im Spiel noch unbestätigt.",
     "achievementNames": "Erfolgsnamen",
     "englishNames": "Englisch",
     "bothNames": "Beide",
@@ -39,6 +41,10 @@
     "dlcNoTest": "Keine passende abgeschlossene Sequenz. Prüfe die Quest oder versuche eine andere Sicherung.",
     "dlcCount": "Mask of Darkness · {total} Erfolge · {n} verfügbare Tests",
     "catalogDlcHelp": "DLC-Tests sind experimentell. Markiere einen verdienten Erfolg als noch gesperrt, um passende Tests zu sehen. Prüfe den Erfolg auf der Plattform."
+  },
+  "replayReports": {
+    "time-served": "Ein Spieler meldete eine Freischaltung auf Steam mit der Web-App nach Abschluss des Spiels.",
+    "natural-resources": "Ein Spieler hatte bereits alle Barren gesammelt und meldete eine Freischaltung auf Steam beim Laden mit der Web-App."
   },
   "trialActions": {
     "deadly-trap": "Töte einen Gegner, indem du ihn in Stacheln wirfst.",

@@ -375,7 +375,11 @@ class RecoveryApp:
                 hint = "trialCyra"
             elif method == "counter":
                 hint = "stat"
-        self.hint.configure(text=self.tr[hint])
+        message = self.tr[hint]
+        if hint == "warning":
+            evidence = self.tr.replay_report(*selection) or self.tr["trialUnconfirmed"]
+            message = f"{evidence} {message}"
+        self.hint.configure(text=message)
         if self.dlc and self.last_report is None:
             key = self.trial_titles.get(self.objective_box.get())
             if key:

@@ -3,7 +3,7 @@ import shared from "./shared/it.json";
 export default {
     text: {
         ...shared.text,
-        trialChoice: "Scegli una prova sperimentale",
+        trialChoice: "Scegli una prova",
         clearTrial: "Annulla prova",
         trialUnavailable: "Nessuna modifica compatibile con questa istantanea. Controlla i passaggi della missione o prova un backup vicino all’evento.",
         trialHelp: "Segna un achievement base come Ancora bloccato per vedere le prove disponibili. Provane una alla volta, ripartendo sempre dallo ZIP originale.",
@@ -11,7 +11,7 @@ export default {
         trialLoadFailed: "Lo slot di prova non si carica",
         trialPrivacy: "Il resoconto contiene solo obiettivo, metodo ed esito. Puoi inviarlo tu se vuoi.",
         trialExport: "Scarica resoconto",
-        trialRisk: "Il metodo non è stato confermato in gioco. Potrebbe alterare altri eventi o impedire il caricamento. Ripristina lo slot originale dopo ogni prova, anche se funziona.",
+        trialRisk: "Potrebbe alterare altri eventi o impedire il caricamento. Ripristina lo slot originale dopo ogni prova, anche se funziona.",
         trialConfirm: "Ho capito il rischio e userò questa copia per una sola prova.",
         progressMissing: "Dati dei progressi non disponibili",
         notRecorded: "Non registrato",
@@ -177,6 +177,7 @@ export default {
         visit: "Riattiva il controllo della visita e rientra nella zona.",
         refresh: "Ricarica i controlli in attesa e conserva i conteggi registrati.",
     },
+    replayReports: shared.replayReports,
     trialActions: shared.trialActions,
     coreRequirements: {
         "mythical-warfare": "Cattura 30 nemici distinti con l’Artiglio dimensionale.",

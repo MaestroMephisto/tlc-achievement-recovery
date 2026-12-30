@@ -1,3 +1,4 @@
+import type { Trial } from "./protocol";
 import titles from "./steam-titles.json";
 import en from "./locales/en";
 import it from "./locales/it";
@@ -59,6 +60,11 @@ export function localeFor(language: Language, mode: NameMode = "local"): Diction
             return mode === "both" && local !== english ? local + " (" + english + ")" : local;
         },
     };
+}
+
+export function replayReport({ objectiveId, method }: Trial, dictionary: Dictionary): string | undefined {
+    const reports: Readonly<Record<string, string>> = dictionary.replayReports;
+    return method === "replay" && Object.hasOwn(reports, objectiveId) ? reports[objectiveId] : undefined;
 }
 
 export function initialLanguage(): Language {

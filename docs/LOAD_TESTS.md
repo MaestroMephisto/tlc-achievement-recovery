@@ -6,7 +6,7 @@
 
 ## English
 
-**All 29 copies loaded and Sargon responded to an attack command.** Each copy tested one method for a different base-game achievement. All 29 achievements were already unlocked on Steam, so these tests could not establish whether the methods unlock them. The [six established procedures and 23 experimental objectives](DIAGNOSTIC_CATALOG.md#coverage) keep their existing status.
+**All 29 copies loaded and Sargon responded to an attack command.** Each copy tested one method for a different base-game achievement. All 29 achievements were already unlocked on Steam, so these tests could not establish whether the methods unlock them. The [two community unlock reports](DIAGNOSTIC_CATALOG.md#community-reports) came from separate tests. The table below describes my checks only.
 
 The tests used two saves from one playthrough. The first seven copies covered the six established procedures and **Warrior Within** in the Lower City. The next 22 started in the Haven. We restarted the game for each copy and checked that Sargon appeared in the expected area. The count excludes DLC achievements and Ubisoft Connect Core challenges. It does not cover combined edits, later quest progression or other game builds.
 
@@ -19,7 +19,7 @@ The desktop and browser engines produced identical edited JSON for **55 achievem
 
 ## Italiano
 
-**Tutte le 29 copie si sono caricate e Sargon ha risposto al comando di attacco.** Abbiamo provato un metodo per ciascun achievement del gioco base, usando una copia separata ogni volta. Su Steam tutti e 29 erano già sbloccati, quindi queste prove non consentono di verificare lo sblocco. Restano [sei procedure consolidate e 23 obiettivi sperimentali](DIAGNOSTIC_CATALOG.md#coverage).
+**Tutte le 29 copie si sono caricate e Sargon ha risposto al comando di attacco.** Abbiamo provato un metodo per ciascun achievement del gioco base, usando una copia separata ogni volta. Su Steam tutti e 29 erano già sbloccati, quindi queste prove non consentono di verificare lo sblocco. I [due sblocchi segnalati dalla community](DIAGNOSTIC_CATALOG.md#community-reports) riguardano prove separate. La tabella riporta solo le mie verifiche.
 
 Le prove hanno usato due salvataggi della stessa partita. Le prime sette copie riguardavano le sei procedure consolidate e **Spirito guerriero** nella Città bassa. Le altre 22 partivano dal Rifugio. Per ogni copia abbiamo riavviato il gioco e verificato che Sargon comparisse nell’area prevista. Sono esclusi gli achievement del DLC e le sfide Core di Ubisoft Connect. Queste prove non coprono le modifiche combinate, il proseguimento delle missioni o altre versioni del gioco.
 

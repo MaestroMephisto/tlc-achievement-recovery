@@ -3,7 +3,7 @@ import shared from "./shared/de.json";
 export default {
     text: {
         ...shared.text,
-        trialChoice: "Einen experimentellen Versuch auswählen",
+        trialChoice: "Einen Versuch auswählen",
         clearTrial: "Versuch abwählen",
         trialUnavailable: "Keine passende Änderung für diesen Speicherstand. Prüfe die Questschritte oder nutze eine Sicherung kurz vor oder nach dem Ereignis.",
         trialHelp: "Markiere einen Erfolg des Hauptspiels als gesperrt, um die Versuche zu sehen. Beginne jeden Versuch mit der ursprünglichen ZIP-Datei.",
@@ -11,7 +11,7 @@ export default {
         trialLoadFailed: "Testkopie konnte nicht geladen werden",
         trialPrivacy: "Der Bericht enthält nur Ziel, Methode und Ergebnis. Du kannst ihn selbst weitergeben.",
         trialExport: "Bericht herunterladen",
-        trialRisk: "Diese Methode ist im Spiel noch unbestätigt. Sie kann andere Ereignisse beeinflussen oder das Laden verhindern. Stelle nach jedem Versuch das Original wieder her, auch bei Erfolg.",
+        trialRisk: "Diese Methode kann andere Ereignisse beeinflussen oder das Laden verhindern. Stelle nach jedem Versuch das Original wieder her, auch bei Erfolg.",
         trialConfirm: "Ich verstehe das Risiko und nutze diese Kopie nur für einen Versuch.",
         progressMissing: "Fortschrittsdaten nicht verfügbar",
         notRecorded: "Nicht erfasst",
@@ -177,6 +177,7 @@ export default {
         visit: "Besuch erneut prüfen lassen und das Gebiet noch einmal betreten.",
         refresh: "Ausstehende Prüfungen neu laden und Zählerstände beibehalten.",
     },
+    replayReports: shared.replayReports,
     trialActions: shared.trialActions,
     coreRequirements: {
         "mythical-warfare": "Fange mit der Dimensionsklaue 30 unterschiedliche Gegner.",

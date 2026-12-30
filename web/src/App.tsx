@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { initialLanguage, initialNameMode, LANGUAGES, localeFor, storeLanguage, storeNameMode } from "./i18n";
+import { initialLanguage, initialNameMode, LANGUAGES, localeFor, replayReport, storeLanguage, storeNameMode } from "./i18n";
 import type { Dictionary, Language, Text, TextKey } from "./i18n";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import { REPAIRS } from "./catalog";
@@ -130,7 +130,7 @@ function InGamePlan({ fixes, trial, dictionary, install }: {
             {install ? <ol className="restore-steps"><li>{t.install}</li><li>{t.loadTest}</li></ol> : <p>{t.afterLoad}</p>}
             <ul className="action-list">
                 {trial && <li>
-                    <span className="tag">{t.coverageExperimental}</span>
+                    <span className="tag">{replayReport(trial, dictionary) ? t.reportedReplay : t.coverageExperimental}</span>
                     <strong>{dictionary.titleFor(trial.objectiveId)}</strong>
                     <p>{trialSteps(trial, dictionary)}</p>
                 </li>}
@@ -561,7 +561,7 @@ export function App() {
                                         </label>
                                     </div>}
                                     {trial && <div className="advanced">
-                                        <p>{t.trialRisk}</p>
+                                        <p>{replayReport(trial, dictionary) ?? t.trialUnconfirmed} {t.trialRisk}</p>
                                         <label className="checkbox-row trial-confirmation">
                                             <input type="checkbox" checked={trialConfirmed} disabled={!!busy} onChange={event => {
                                                 setTrialConfirmed(event.target.checked);

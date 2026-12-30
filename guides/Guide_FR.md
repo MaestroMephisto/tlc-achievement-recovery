@@ -32,7 +32,7 @@ Utilisez ces procédures uniquement si vous avez déjà rempli les conditions de
 | The Silver Claw | Faire réapparaître le crabe géant et le vaincre à nouveau. |
 | Mixologist | Remettre en vente les trois améliorations d’efficacité des potions déjà achetées, puis les racheter. |
 
-**Test de chargement.** Sur Steam pour Windows, [les 29 copies de test du jeu de base](../docs/LOAD_TESTS.md#results) se sont chargées et Sargon a répondu à la commande d’attaque à chaque fois. Une seule méthode a été testée par succès. Les 29 succès étaient déjà débloqués. L’efficacité des méthodes expérimentales pour les 23 succès concernés reste à confirmer.
+**Test de chargement.** Sur Steam pour Windows, [les 29 copies de test du jeu de base](../docs/LOAD_TESTS.md#results) se sont chargées et Sargon a répondu à la commande d’attaque à chaque fois. Une seule méthode a été testée par succès. Les 29 succès étaient déjà débloqués.
 
 J’ai testé ces procédures sur une seule partie PC. La compatibilité dépend de la version du jeu et du format de la sauvegarde. Si le programme refuse une réparation, conservez votre sauvegarde d’origine.
 
@@ -105,7 +105,9 @@ Le compteur de cette sauvegarde de démonstration indique **37/30**. Choisissez 
 
 </details>
 
-L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Les modifications pour les 23 autres restent expérimentales.
+L’application de bureau et le navigateur couvrent les 29 succès du jeu de base si la sauvegarde contient les données nécessaires. Six procédures avec ZIP ont fonctionné dans ma partie. Des méthodes expérimentales sont disponibles pour les 23 autres.
+
+[Un joueur a signalé deux déblocages sur Steam](../docs/DIAGNOSTIC_CATALOG.md#community-reports) avec la seule méthode `replay` dans l’application web. Il a obtenu **Détention** après avoir terminé le jeu et **Ressources naturelles** au chargement, alors qu’il avait déjà ramassé tous les lingots.
 
 Pour **Détention**, relancez d’abord uniquement l’étape du succès. En cas d’échec, essayez la variante qui inclut les étapes suivantes. Le geôlier reste vaincu dans les deux copies. Dans le navigateur, indiquez le résultat et cliquez sur **Télécharger le rapport**. Il contient uniquement l’objectif, la méthode et le résultat. Gardez votre sauvegarde privée.
 

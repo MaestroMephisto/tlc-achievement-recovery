@@ -21,7 +21,7 @@
   "choose": "Choose a source ZIP and inspect it to find compatible tests.",
   "missing": "Extract the full project ZIP and inspect the save again.",
   "unavailable": "No compatible test for this achievement in the active save. Try another backup.",
-  "warning": "Unverified in game. Preview one method at a time, starting from the original ZIP.",
+  "warning": "Preview one method at a time, starting from the original ZIP.",
   "athra": "First try all ten Athra Surges on the original. Only test edits if still locked.",
   "stat": "The global statistic might track something else. Check the preview.",
   "replay": "Replay only the award or statistics action",

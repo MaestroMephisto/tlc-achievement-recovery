@@ -21,7 +21,7 @@
   "choose": "Sélectionnez le ZIP d’origine et analysez la sauvegarde pour voir les essais disponibles.",
   "missing": "Extrayez le ZIP du projet complet et relancez l’analyse.",
   "unavailable": "Aucun essai compatible avec ce succès dans cette sauvegarde. Essayez une autre copie.",
-  "warning": "Méthode à vérifier en jeu. Essayez une méthode à la fois à partir du ZIP d’origine.",
+  "warning": "Essayez une méthode à la fois à partir du ZIP d’origine.",
   "athra": "Essayez d’abord les dix éruptions d’Athra sur l’original. Modifiez la copie seulement si le succès reste bloqué.",
   "stat": "La statistique globale pourrait mesurer autre chose. Vérifiez l’aperçu.",
   "replay": "Rejouer uniquement l’attribution ou la mise à jour de la statistique",

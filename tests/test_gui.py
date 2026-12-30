@@ -41,6 +41,18 @@ class ReportTests(unittest.TestCase):
                     self.assertEqual(en.names[o["id"]], o["title"])
                     self.assertTrue(tr.names[o["id"]])
 
+    def test_steam_web_reports_are_specific_to_the_replayed_action(self):
+        for code in LANGUAGES:
+            tr = Translation(code)
+            self.assertEqual(set(tr.replay_reports), {"time-served", "natural-resources"})
+            for key in tr.replay_reports:
+                self.assertIn("Steam", tr.replay_report(key, "replay"))
+                self.assertIn(tr["reportedReplay"], tr.instructions(trial=(key, "replay")))
+            for selection in (("time-served", "sequence"), ("natural-resources", "condition"),
+                              ("natural-resources", "counter"), ("deadly-trap", "replay")):
+                self.assertIsNone(tr.replay_report(*selection))
+                self.assertIn(tr["coverageExperimental"], tr.instructions(trial=selection))
+
     def test_preference_and_system_fallback(self):
         with tempfile.TemporaryDirectory() as folder, patch("tlc_language.system_language") as system:
             path = Path(folder) / "language.txt"
@@ -146,6 +158,8 @@ class RecoveryAppTests(unittest.TestCase):
             app.language_box.event_generate("<<ComboboxSelected>>")
             self.window.update()
             self.assertEqual(app.trial_selection(), ("time-served", "sequence"))
+            self.assertIn(app.tr["trialUnconfirmed"], app.hint.cget("text"))
+            self.assertNotIn(app.tr.replay_reports["time-served"], app.hint.cget("text"))
             self.assertEqual(app.preview, before)
             self.assertEqual(app.destination.get(), target)
             self.assertEqual(app.objective_box.get(), app.tr.names["time-served"])
@@ -207,6 +221,9 @@ class RecoveryAppTests(unittest.TestCase):
         self.assertTrue(app.repair_button.instate(["disabled"]))
         app.preview_button.invoke()
         self.assertIn("Time Served", self.wait_for_report())
+        self.assertIn(app.tr.replay_reports["time-served"], app.hint.cget("text"))
+        self.assertIn(app.tr["warning"], app.hint.cget("text"))
+        self.assertNotIn(app.tr["trialUnconfirmed"], app.hint.cget("text"))
         output = Path(app.destination.get())
         self.assertFalse(output.exists())
         self.assertTrue(app.repair_button.instate(["disabled"]))

@@ -36,9 +36,12 @@ def create(directory):
         element(0), element(4, "ContentSequenceOf_Synthetic Jailer"), element(1, "Jailer Death"),
         element(2, "Achievement"), element(3, ""),
     ], m_GUID="6fd719fd24ad6de47bc239da093262fe"))
+    from test_trials import dlc_quest, synthetic_quest
+    quests.append(synthetic_quest("natural-resources"))
+    candidate["m_list"][0]["m_entities"][0]["m_frames"][1]["m_gameStatsSaves"].append(
+        {"m_hashCodeStatData": 374574128, "m_value": 6})
     write_fixture(directory / "synthetic-candidate.zip", data=candidate)
 
-    from test_trials import dlc_quest
     quests.append(dlc_quest("the-dead-die-twice"))
     write_fixture(directory / "synthetic-dlc.zip", data=candidate)
 

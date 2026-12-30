@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import titles from "../src/steam-titles.json";
 import { REPAIRS } from "../src/catalog";
-import { LANGUAGES, localeFor } from "../src/i18n";
+import { LANGUAGES, localeFor, replayReport } from "../src/i18n";
 import type { Language } from "../src/i18n";
 import { CATALOG, combinedResult, validateCatalog } from "../src/objectives";
 import type { Catalog } from "../src/objectives";
@@ -81,6 +81,20 @@ test("references exactly the existing repairs", () => {
     for (const repair of REPAIRS) {
         const entry = linked.find(item => item.repairId === repair.id);
         assert.equal(entry?.category, repair.category === "Achievement" ? "steam-base" : "ubisoft-core");
+    }
+});
+
+test("community reports cover only the two Steam web replays in every language", () => {
+    for (const language of Object.keys(LANGUAGES) as Language[]) {
+        const dictionary = localeFor(language);
+        assert.deepEqual(Object.keys(dictionary.replayReports).sort(), ["natural-resources", "time-served"]);
+        for (const objectiveId of Object.keys(dictionary.replayReports)) {
+            assert.match(replayReport({ objectiveId, method: "replay" }, dictionary) ?? "", /Steam/);
+        }
+        assert.equal(replayReport({ objectiveId: "time-served", method: "sequence" }, dictionary), undefined);
+        assert.equal(replayReport({ objectiveId: "natural-resources", method: "condition" }, dictionary), undefined);
+        assert.equal(replayReport({ objectiveId: "natural-resources", method: "counter" }, dictionary), undefined);
+        assert.equal(replayReport({ objectiveId: "deadly-trap", method: "replay" }, dictionary), undefined);
     }
 });
 

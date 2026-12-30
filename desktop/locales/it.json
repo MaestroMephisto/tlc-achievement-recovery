@@ -21,7 +21,7 @@
   "choose": "Scegli lo ZIP originale e premi Analizza salvataggio per trovare le prove disponibili.",
   "missing": "Estrai lo ZIP completo del progetto e analizza di nuovo lo slot.",
   "unavailable": "Nessuna prova compatibile con questo achievement nel salvataggio attivo. Prova un altro backup.",
-  "warning": "Metodo da verificare in gioco. Prova un metodo alla volta, ripartendo dallo ZIP originale.",
+  "warning": "Prova un metodo alla volta, ripartendo dallo ZIP originale.",
   "athra": "Prova prima tutte e dieci le Onde di Athra sulla partita originale. Modifica lo slot solo se resta bloccato.",
   "stat": "La statistica globale potrebbe misurare altro. Controlla l’anteprima.",
   "replay": "Ripeti solo il passaggio del premio o della statistica",

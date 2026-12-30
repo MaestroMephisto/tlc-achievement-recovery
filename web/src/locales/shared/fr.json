@@ -29,6 +29,8 @@
     "athraNone": "La sauvegarde n’indique aucune condition d’Athra en attente.",
     "athraUnavailable": "Impossible de lire la progression des éruptions d’Athra.",
     "coverageExperimental": "Expérimental",
+    "reportedReplay": "Replay · Déblocage signalé sur Steam (appli web)",
+    "trialUnconfirmed": "Cette méthode reste à confirmer en jeu.",
     "achievementNames": "Noms des succès",
     "englishNames": "Anglais",
     "bothNames": "Les deux",
@@ -39,6 +41,10 @@
     "dlcNoTest": "Aucune séquence complète compatible ici. Vérifiez la quête ou essayez une autre sauvegarde.",
     "dlcCount": "Mask of Darkness · {total} succès · {n} essais disponibles",
     "catalogDlcHelp": "Les essais du DLC sont expérimentaux. Indiquez les succès déjà mérités mais encore verrouillés pour voir les options. Vérifiez le déblocage sur la plateforme."
+  },
+  "replayReports": {
+    "time-served": "Un joueur a signalé un déblocage sur Steam avec l’application web après avoir terminé le jeu.",
+    "natural-resources": "Un joueur qui avait déjà ramassé tous les lingots a signalé un déblocage sur Steam au chargement avec l’application web."
   },
   "trialActions": {
     "deadly-trap": "Tuez un ennemi en le projetant sur des piques.",
