@@ -29,6 +29,8 @@
     "athraNone": "Il salvataggio non mostra condizioni di Athra in sospeso.",
     "athraUnavailable": "Impossibile leggere i progressi delle Onde di Athra.",
     "coverageExperimental": "Sperimentale",
+    "reportedReplay": "Replay · Sblocco segnalato su Steam (app web)",
+    "trialUnconfirmed": "Il metodo non è stato confermato in gioco.",
     "achievementNames": "Nomi achievement",
     "englishNames": "Inglese",
     "bothNames": "Entrambi",
@@ -39,6 +41,10 @@
     "dlcNoTest": "Questo slot non mostra una sequenza completa compatibile. Controlla la missione o prova un altro backup.",
     "dlcCount": "Mask of Darkness · {total} achievement · {n} prove disponibili per questo slot",
     "catalogDlcHelp": "Le prove per il DLC sono sperimentali. Segna un achievement già guadagnato come Ancora bloccato per vedere i metodi compatibili. Il salvataggio non conferma lo sblocco sulla piattaforma."
+  },
+  "replayReports": {
+    "time-served": "Un giocatore ha segnalato lo sblocco su Steam con l’app web a gioco completato.",
+    "natural-resources": "Un giocatore che aveva già raccolto tutti i lingotti ha segnalato lo sblocco su Steam al caricamento con l’app web."
   },
   "trialActions": {
     "deadly-trap": "Elimina un nemico lanciandolo sugli spuntoni.",

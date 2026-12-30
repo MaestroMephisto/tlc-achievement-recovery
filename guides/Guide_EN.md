@@ -34,7 +34,7 @@ Use these procedures only for objectives whose requirements you already met. I t
 | The Silver Claw | Restore the defeated giant crab encounter, then win the fight again. |
 | Mixologist | Return all three previously purchased potion-efficiency upgrades to the shop and purchase them again. |
 
-**Loading test.** On Steam for Windows, [all 29 base-game test copies](../docs/LOAD_TESTS.md#english) loaded and Sargon responded to the attack command each time. Each copy tested one method for an achievement that was already unlocked. The methods for the 23 experimental objectives still need confirmation from players with missing achievements.
+**Loading test.** On Steam for Windows, [all 29 base-game test copies](../docs/LOAD_TESTS.md#english) loaded and Sargon responded to the attack command each time. Each copy tested one method for an achievement that was already unlocked. That test measured loading only.
 
 **Scope.** I tested these procedures in one PC playthrough. Compatibility depends on the game version and save layout. If a repair is rejected, leave the original in place.
 
@@ -107,7 +107,9 @@ The sample save shows **37/30**. Choose **Still locked** only if you’ve checke
 
 </details>
 
-Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. Edits for the other 23 are experimental.
+Both the browser and desktop apps cover all 29 base achievements when the required records are present. Six ZIP procedures worked in my playthrough. The other 23 have experimental options.
+
+[One player reported two Steam unlocks](../docs/DIAGNOSTIC_CATALOG.md#community-reports) using only `replay` in the web app. **Time Served** unlocked after finishing the game and **Natural Resources** unlocked on load with all ingots already collected.
 
 For **Time Served**, replay just the award step first. If it fails, try the variant that includes the following steps too. Both keep the Jailer defeated. In the browser, select the outcome after testing and click **Download result report** to share just the objective, method and outcome. Keep your save private.
 

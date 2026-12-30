@@ -90,6 +90,7 @@ class Translation:
         self.text.update(shared["dlcMethods"])
         self.steps = shared["steps"]
         self.actions = shared["trialActions"]
+        self.replay_reports = shared["replayReports"]
         titles = read(WEB / "steam-titles.json")
         self.names = {key: self._title(row) for key, row in titles.items()}
         self.steam_names = {row["en"]: self.names[key] for key, row in titles.items()}
@@ -106,6 +107,9 @@ class Translation:
     def __getitem__(self, key):
         return self.text[key]
 
+    def replay_report(self, objective, method):
+        return self.replay_reports.get(objective) if method == "replay" else None
+
     def action(self, objective, method):
         if method in ("replay", "sequence") or method.startswith("dlc"):
             return self["trialLoad"]
@@ -118,7 +122,8 @@ class Translation:
         for fix in fixes:
             steps.extend(("", self.names[fix], self.steps[fix]))
         if trial:
-            steps.extend(("", f"{self.names[trial[0]]} ({self['coverageExperimental']})", self.action(*trial)))
+            label = self["reportedReplay" if self.replay_report(*trial) else "coverageExperimental"]
+            steps.extend(("", f"{self.names[trial[0]]} ({label})", self.action(*trial)))
         steps.extend(("", "3. " + self["restore"]))
         return "\n".join(steps)
 

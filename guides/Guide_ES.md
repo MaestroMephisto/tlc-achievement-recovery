@@ -32,7 +32,7 @@ Usa estos procedimientos solo si ya has cumplido los requisitos del objetivo. Pr
 | The Silver Claw | Hacer reaparecer el cangrejo gigante y derrotarlo de nuevo. |
 | Mixologist | Devolver las tres mejoras ya compradas para la eficacia de las pociones y volver a comprarlas. |
 
-**Prueba de carga.** En Steam para Windows se cargaron [las 29 copias de prueba del juego base](../docs/LOAD_TESTS.md#results) y Sargon respondió al comando de ataque en todas ellas. Se probó un método por logro. Los 29 logros ya estaban desbloqueados, así que esta prueba no confirma nuevos desbloqueos. Los métodos para 23 logros siguen siendo experimentales.
+**Prueba de carga.** En Steam para Windows se cargaron [las 29 copias de prueba del juego base](../docs/LOAD_TESTS.md#results) y Sargon respondió al comando de ataque en todas ellas. Se probó un método por logro. Los 29 logros ya estaban desbloqueados, así que esta prueba no confirma nuevos desbloqueos.
 
 Probé estos procedimientos en una sola partida de PC. La compatibilidad depende de la versión del juego y del formato del archivo. Si el programa rechaza una reparación, conserva el original.
 
@@ -105,7 +105,9 @@ El contador de esta partida de ejemplo marca **37/30**. Elige **Sigue bloqueado*
 
 </details>
 
-Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Los cambios para los otros 23 son experimentales.
+Tanto el navegador como la aplicación de escritorio cubren los 29 logros del juego base si la partida contiene los datos necesarios. Seis procedimientos con ZIP funcionaron en mi partida. Hay métodos experimentales para los otros 23.
+
+[Un jugador informó de dos desbloqueos en Steam](../docs/DIAGNOSTIC_CATALOG.md#community-reports) usando solo `replay` en la aplicación web. Consiguió **Condena cumplida** tras terminar el juego y **Recursos naturales** al cargar la partida con todos los lingotes ya recogidos.
 
 Para **Condena cumplida**, repite primero solo el paso del logro. Si falla, prueba la variante que incluye los pasos siguientes. El carcelero sigue derrotado en ambas copias. En el navegador, indica el resultado y pulsa **Descargar informe**. Solo incluye el objetivo, el método y el resultado. Mantén tu partida en privado.
 

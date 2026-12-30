@@ -209,6 +209,12 @@ test("suggests a recovery from one ZIP when the player marks an experimental obj
 
   await page.goto("./");
   await page.getByLabel("Save ZIP", { exact: true }).setInputFiles(testInfo.outputPath("synthetic-candidate.zip"));
+  const ore = page.locator('[data-objective="natural-resources"]');
+  await ore.getByRole("combobox").selectOption("locked");
+  await expect(ore.locator('[data-trial="replay"]')).toHaveAccessibleName(/all ingots.*Steam unlock on load/);
+  for (const method of ["counter", "condition"]) {
+    await expect(ore.locator(`[data-trial="${method}"]`)).not.toHaveAccessibleName(/Steam unlock/);
+  }
   const objective = page.locator('[data-objective="time-served"]');
   const proposal = objective.getByText("Experimental suggestion for this save", { exact: true });
   await expect(objective).toContainText("Candidate conditions recorded as complete");
@@ -220,6 +226,9 @@ test("suggests a recovery from one ZIP when the player marks an experimental obj
   await expect(objective).toContainText("preserving the defeat");
   const review = page.getByRole("button", { name: /Review selected repairs/ });
   await expect(objective.locator("[data-trial]")).toHaveCount(2);
+  const community = "A player reported a Steam unlock with the web app after finishing the game.";
+  await expect(objective.getByRole("radio", { name: /Replay just/ })).toHaveAccessibleName(/reported a Steam unlock/);
+  await expect(objective.getByRole("radio", { name: /following steps/ })).not.toHaveAccessibleName(/reported/);
   await objective.locator('[data-trial="replay"]').check();
   const air = page.locator('[data-objective="air-dancer"]');
   await air.getByRole("combobox").selectOption("locked");
@@ -231,6 +240,9 @@ test("suggests a recovery from one ZIP when the player marks an experimental obj
   await objective.locator('[data-trial="replay"]').check();
   await review.click();
   const repair = page.locator("#panel-Repair");
+  await expect(repair).toContainText(community);
+  await expect(repair).not.toContainText("No in-game unlock has been confirmed");
+  await expect(repair).toContainText("prevent loading");
   const preview = repair.getByRole("button", { name: "Preview repair" });
   await repair.locator(".earned-confirmation input").check();
   await expect(preview).toBeDisabled();
@@ -241,6 +253,8 @@ test("suggests a recovery from one ZIP when the player marks an experimental obj
   await page.locator("#tab-Analyze").click();
   await objective.locator('[data-trial="sequence"]').check();
   await review.click();
+  await expect(repair).not.toContainText(community);
+  await expect(repair).toContainText("No in-game unlock has been confirmed");
   await expect(download).toHaveCount(0);
   await expect(preview).toBeDisabled();
   await repair.locator(".trial-confirmation input").check();

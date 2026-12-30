@@ -21,7 +21,7 @@
   "choose": "Elige el ZIP original y analiza la partida para ver las pruebas disponibles.",
   "missing": "Extrae todo el ZIP del proyecto y vuelve a analizar la partida.",
   "unavailable": "Esta partida no admite pruebas para este logro. Prueba otra copia de seguridad.",
-  "warning": "Método sin verificar en el juego. Prueba un método cada vez desde el ZIP original.",
+  "warning": "Prueba un método cada vez desde el ZIP original.",
   "athra": "Prueba antes las diez Ondas de Athra en la partida original. Modifica la copia solo si sigue bloqueado.",
   "stat": "La estadística global podría medir otra cosa. Revisa la vista previa.",
   "replay": "Repetir solo la entrega del logro o la actualización de la estadística",

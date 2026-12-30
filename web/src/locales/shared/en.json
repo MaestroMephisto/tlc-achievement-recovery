@@ -29,6 +29,8 @@
     "athraNone": "The save shows no pending Athra conditions.",
     "athraUnavailable": "Athra progress could not be read.",
     "coverageExperimental": "Experimental",
+    "reportedReplay": "Replay · Steam unlock reported (web app)",
+    "trialUnconfirmed": "No in-game unlock has been confirmed for this method.",
     "achievementNames": "Achievement names",
     "englishNames": "English",
     "bothNames": "Both",
@@ -39,6 +41,10 @@
     "dlcNoTest": "No compatible completed sequence in this slot. Check the quest or try another backup.",
     "dlcCount": "Mask of Darkness · {total} achievements · {n} test options for this slot",
     "catalogDlcHelp": "DLC tests are experimental. Mark an earned achievement as still locked to see compatible options. A recorded event does not confirm the award."
+  },
+  "replayReports": {
+    "time-served": "A player reported a Steam unlock with the web app after finishing the game.",
+    "natural-resources": "A player who had collected all ingots reported a Steam unlock on load with the web app."
   },
   "trialActions": {
     "deadly-trap": "Throw an enemy into spikes and kill it.",

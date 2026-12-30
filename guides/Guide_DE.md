@@ -32,7 +32,7 @@ Nutze diese Verfahren nur für Ziele, deren Voraussetzungen du bereits erfüllt 
 | The Silver Claw | Die Riesenkrabbe erneut erscheinen lassen und den Kampf gewinnen. |
 | Mixologist | Die drei bereits gekauften Verbesserungen der Trankwirkung zurückgeben und erneut kaufen. |
 
-**Ladetest.** In der Steam-Version für Windows ließen sich [alle 29 Testkopien für das Hauptspiel](../docs/LOAD_TESTS.md#results) laden. Sargon reagierte jedes Mal auf den Angriffsbefehl. Pro Erfolg wurde eine Methode getestet. Da alle Erfolge bereits freigeschaltet waren, bleibt die Wirkung der experimentellen Methoden für 23 Erfolge offen.
+**Ladetest.** In der Steam-Version für Windows ließen sich [alle 29 Testkopien für das Hauptspiel](../docs/LOAD_TESTS.md#results) laden. Sargon reagierte jedes Mal auf den Angriffsbefehl. Pro Erfolg wurde eine Methode getestet. Alle Erfolge waren bereits freigeschaltet. Ich konnte also nur das Laden prüfen.
 
 Die Tests beruhen auf einem einzigen Spieldurchlauf am PC. Die Kompatibilität hängt von der Spielversion und dem Aufbau des Spielstands ab. Falls das Programm eine Reparatur ablehnt, behalte das Original.
 
@@ -105,7 +105,9 @@ Im Beispielspielstand steht der Zähler auf **37/30**. Wähle **Noch gesperrt** 
 
 </details>
 
-Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Die Änderungen für die übrigen 23 sind experimentell.
+Bei passenden Daten decken die Browser- und die Desktop-Anwendung alle 29 Erfolge des Hauptspiels ab. Sechs ZIP-Verfahren waren in meinem Durchlauf erfolgreich. Für die übrigen 23 gibt es experimentelle Methoden.
+
+[Ein Spieler meldete zwei Freischaltungen auf Steam](../docs/DIAGNOSTIC_CATALOG.md#community-reports) mit `replay` in der Web-App. Er erhielt **Gediente Zeit** nach Abschluss des Spiels und **Natürliches Vorkommen** beim Laden, obwohl er bereits alle Barren gesammelt hatte.
 
 Probiere bei **Gediente Zeit** zuerst den Erfolgsschritt allein und danach bei Bedarf die Variante mit den Folgeschritten. Der Kerkermeister bleibt in beiden Fällen besiegt. Wähle im Browser das Ergebnis und klicke auf **Bericht herunterladen**. Der Bericht enthält nur Ziel, Methode und Ergebnis. Halte deinen Spielstand privat.
 

@@ -29,6 +29,8 @@
     "athraNone": "El guardado no muestra condiciones de Athra pendientes.",
     "athraUnavailable": "No se ha podido leer el progreso de las Ondas de Athra.",
     "coverageExperimental": "Experimental",
+    "reportedReplay": "Replay · Desbloqueo comunicado en Steam (aplicación web)",
+    "trialUnconfirmed": "Falta confirmar este método en el juego.",
     "achievementNames": "Nombres de logros",
     "englishNames": "Inglés",
     "bothNames": "Ambos",
@@ -39,6 +41,10 @@
     "dlcNoTest": "No hay una secuencia completa compatible. Revisa la misión o prueba otra copia.",
     "dlcCount": "Mask of Darkness · {total} logros · {n} pruebas disponibles",
     "catalogDlcHelp": "Las pruebas del DLC son experimentales. Marca un logro conseguido que siga bloqueado para ver los métodos compatibles. Verifica el desbloqueo en la plataforma."
+  },
+  "replayReports": {
+    "time-served": "Un jugador informó de un desbloqueo en Steam con la aplicación web tras terminar el juego.",
+    "natural-resources": "Un jugador que ya había recogido todos los lingotes informó de un desbloqueo en Steam al cargar la partida con la aplicación web."
   },
   "trialActions": {
     "deadly-trap": "Elimina a un enemigo lanzándolo contra unos pinchos.",

@@ -28,7 +28,7 @@ After each test, close the game, move the test slot out of `Saves` and restore y
 | Objective or symptom | What the public reports establish |
 |---|---|
 | Air Dancer and Shock Trooper | Multiple players reported missing awards after attempting the combat requirements. These objectives already have recovery procedures from the original playthrough. [Player-support thread](https://steamcommunity.com/app/2751000/discussions/2/4514381702612978844/) · [Separate Shock Trooper report](https://steamcommunity.com/app/2751000/discussions/0/6149188575099715014/) |
-| Time Served | A player reported success after replaying up to the relevant encounter. The project has no validated repair for it. [Player-support thread](https://steamcommunity.com/app/2751000/discussions/2/590651049589628449/) |
+| Time Served | A player reported success after replaying up to the relevant encounter. See also the [separate web app test](DIAGNOSTIC_CATALOG.md#community-reports). [Player-support thread](https://steamcommunity.com/app/2751000/discussions/2/590651049589628449/) |
 | The True Moon | A player reported that repeating the Moon Gatherer quest from an earlier save worked in their case. The project has no validated repair for it. [Player-support thread](https://steamcommunity.com/app/2751000/discussions/2/4763207322159023082/) |
 | Mask of Darkness achievements | A player reported several missing awards, including *Remember Me, Remember You, Remember Us* and *Easy Come, Easy Go*. The project has no validated DLC repairs. [Player-support thread](https://steamcommunity.com/app/2751000/discussions/2/805720717850259919/) |
 | Wrathful Challenge (Ubisoft Core) | A player reported trouble with the counter for defeating seven Wraths. The project has no validated repair for it. [Player report](https://steamcommunity.com/app/2751000/discussions/0/580551263528191174/) · [Public Core index](https://www.exophase.com/game/prince-of-persia-the-lost-crown-uplay/challenges/) |
@@ -49,13 +49,14 @@ Start with the candidate that best fits the observed records. Test other candida
 
 Log the objective, game version, platform, starting state, method, and file verification for each trial. Record the platform outcome separately as **recovered**, **still locked**, or **not tested**. Count repeated attempts from the same case together when summarizing the outcomes. Publish a success ratio only alongside the number of comparable cases tested, with the method and version identified.
 
-### First local observations
+### Local observations and community reports
 
-The [base-game loading tests](LOAD_TESTS.md#results) used an account with all 29 achievements already unlocked. The observations below leave the platform outcome open.
+The [base-game loading tests](LOAD_TESTS.md#results) used an account with all 29 achievements already unlocked. The community reports below describe separate tests with locked achievements.
 
 | Objective | Candidate and result |
 |---|---|
-| **Time Served** | The [two variants for the Jailer](SAVE_INVESTIGATION.md#an-open-case-you-can-test) differ in how they handle step 3 after the award action. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. The `sequence` copy loaded in game. The `replay` variant passed file checks only. |
+| **Time Served** | The [two variants for the Jailer](SAVE_INVESTIGATION.md#an-open-case-you-can-test) differ in how they handle step 3 after the award action. Reusing the existing replay method on a temporary copy produced a valid ZIP. Only the candidate quest changed and the recorded death stayed intact. The original archive's SHA-256 stayed the same. The `sequence` copy loaded in game. Ri-Dearg [reported a Steam unlock](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/3) with `replay` in the web app after finishing the game. |
+| **Natural Resources** | With no ingots left to collect, Ri-Dearg used `replay` in the web app and [reported a Steam unlock on load](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/4). |
 | **The True Moon** | The Moon Gatherer quest banner appeared when the `sequence` copy loaded. A pair of snapshots immediately before and after the final turn-in could help identify the award action. |
 | **Written in the Sand** | The game autosaved after loading the `sequence` copy. Step 30 (`Achievement`) returned to `Ended`. A player with the award still locked would need to check the platform after loading. |
 | **Deadly Trap** | A matching quest is present. The examined snapshots did not establish the corresponding counter and how a qualifying kill updates it. Compare one qualifying kill through normal play. |

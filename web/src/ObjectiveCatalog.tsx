@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Icon from "./Icon";
 import { REPAIRS } from "./catalog";
-import { LANGUAGES } from "./i18n";
+import { LANGUAGES, replayReport } from "./i18n";
 import type { Dictionary, NameMode, Text, TextKey } from "./i18n";
 import { athraName, stateText } from "./labels";
 import { CATALOG, combinedResult, OBJECTIVE_CATEGORIES } from "./objectives";
@@ -136,14 +136,17 @@ function Entry({ objective, dictionary, selection }: {
     const fix = eligibleFix(objective.id, status, analysis);
     const history = combinedResult(objective.id);
     const showSuggestion = objective.category === "steam-base" && objective.coverage === "experimental" && status === "locked" && analysis.snapshot === analysis.active;
-    const trials = status === "locked" ? analysis.trials.filter(item => item.objectiveId === objective.id) : [];
+    const available = analysis.trials.filter(item => item.objectiveId === objective.id);
+    const trials = status === "locked" ? available : [];
+    const replay = available.find(item => item.method === "replay");
+    const report = replay && replayReport(replay, dictionary);
     const selected = trial?.objectiveId === objective.id;
     return (
         <li className="objective" data-objective={objective.id}>
             <div className="objective-heading">
                 <h5>{title}</h5>
                 <span className={`tag coverage-${objective.coverage}`}>
-                    <Icon name={objective.coverage} />{t[COVERAGE_KEYS[objective.coverage]]}
+                    <Icon name={objective.coverage} />{report ? t.reportedReplay : t[COVERAGE_KEYS[objective.coverage]]}
                 </span>
             </div>
             {requirement && <p>{requirement}</p>}
@@ -184,7 +187,7 @@ function Entry({ objective, dictionary, selection }: {
             ) : objective.id === "warrior-within" ? <p>{repairs["warrior-within"].steps}</p>
                 : objective.category === "steam-dlc" && trials.length ? null
                 : showSuggestion ? <RecoverySuggestion observation={observation} t={t} hasTrials={!!trials.length} />
-                    : <p>{t[NEXT_KEYS[objective.nextStep]]}</p>}
+                    : <p>{report ?? t[NEXT_KEYS[objective.nextStep]]}</p>}
             {trials.length > 0 && (
                 <fieldset className="trial-options">
                     <legend>{t.trialChoice}</legend>
@@ -196,7 +199,9 @@ function Entry({ objective, dictionary, selection }: {
                             <input type="radio" name="trial" data-trial={item.method}
                                 checked={selected && trial.method === item.method} disabled={busy || fixes.length > 0}
                                 onChange={() => onTrial(item)} />
-                            <span>{dictionary.methods[item.method]}</span>
+                            <span>{dictionary.methods[item.method]}
+                                {item.method === "replay" && report && <><br /><strong>{report}</strong></>}
+                            </span>
                         </label>
                     ))}
                     {selected && <>

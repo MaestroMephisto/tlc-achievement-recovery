@@ -36,7 +36,7 @@ Le due sfide Core che ho recuperato si controllano direttamente in Ubisoft Conne
 | The Silver Claw | Far ricomparire e sconfiggere il granchio gigante. |
 | Mixologist | Riacquistare tutti e tre i potenziamenti dell'efficacia delle pozioni. |
 
-**Prova di caricamento.** Su Steam per Windows si sono caricate [tutte e 29 le copie del gioco base](../docs/LOAD_TESTS.md#italiano) e Sargon ha risposto al comando di attacco. Ho provato un metodo per ogni achievement. Li avevo già sbloccati tutti, quindi per i 23 obiettivi sperimentali servono ancora riscontri da chi li ha bloccati.
+**Prova di caricamento.** Su Steam per Windows si sono caricate [tutte e 29 le copie del gioco base](../docs/LOAD_TESTS.md#italiano) e Sargon ha risposto al comando di attacco. Ho provato un metodo per ogni achievement. Li avevo già sbloccati tutti, quindi ho potuto verificare solo il caricamento.
 
 **Limiti.** Ho provato queste procedure su una sola partita PC. La compatibilità dipende dalla versione del gioco e dalla struttura del salvataggio. Se il programma rifiuta una riparazione, conserva lo slot originale.
 
@@ -109,7 +109,9 @@ Il salvataggio di esempio segna **37/30**. Scegli **Ancora bloccato** solo se ha
 
 </details>
 
-Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Le varianti per gli altri 23 sono sperimentali. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
+Sia nel browser sia nell’app desktop puoi provare a recuperare tutti i 29 achievement base, se lo slot contiene i dati necessari. Nella mia partita hanno funzionato sei procedure con ZIP. Per gli altri 23 ci sono metodi sperimentali.
+
+[Un giocatore ha segnalato due sblocchi su Steam](../docs/DIAGNOSTIC_CATALOG.md#community-reports) usando solo `replay` nell’app web. Ha ottenuto **Ora d'aria** a gioco completato e **Risorse naturali** al caricamento, con tutti i lingotti già raccolti. [Esempi e resoconto della prova](#altri-obiettivi-bloccati)
 
 Per gli 11 achievement di *Mask of Darkness*, sul desktop apri la scheda **DLC · Mask of Darkness** dopo aver analizzato lo ZIP. Nel browser seleziona il DLC in **Analizza**. Se hai soddisfatto i requisiti e sulla piattaforma risulta ancora bloccato, scegli un metodo disponibile, controlla l’anteprima e crea uno ZIP di prova. Per sette achievement ci sono tentativi sperimentali, per gli altri quattro solo indicazioni. Non ho ancora confermato lo sblocco di alcun achievement del DLC con questi metodi.
 

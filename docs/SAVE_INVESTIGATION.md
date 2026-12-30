@@ -98,7 +98,7 @@ I don’t know whether cloud transfers contributed to the other issues.
 
 ## An open case you can test
 
-For **Time Served**, both variants passed file checks. The [`sequence` copy loaded and responded to input on Steam for Windows](LOAD_TESTS.md#results). The achievement was already unlocked. I still need a result from a player whose achievement stayed locked after defeating the Jailer.
+For **Time Served**, both variants passed file checks. The [`sequence` copy loaded and responded to input on Steam for Windows](LOAD_TESTS.md#results). The achievement was already unlocked. Ri-Dearg later [reported an unlock on Steam](https://github.com/MaestroMephisto/tlc-achievement-recovery/issues/3) with the GitHub Pages web app after finishing the game. That report covers only `replay`.
 
 The [catalog](../web/src/objectives.json) maps `time-served` to `!Jailer Death Manager`, quest GUID `6fd719fd24ad6de47bc239da093262fe`. The similarly named `Jailer Escape Management` tracks a different event. The [browser code](../web/src/trials.ts) and [desktop module](../tlc_trials.py) check for a unique matching quest, the layout and the expected step names. For a fully completed matching sequence, the variants differ in one follow-up step.
 

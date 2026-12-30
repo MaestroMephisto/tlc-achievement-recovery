@@ -3,7 +3,7 @@ import shared from "./shared/es.json";
 export default {
     text: {
         ...shared.text,
-        trialChoice: "Elige una prueba experimental",
+        trialChoice: "Elige una prueba",
         clearTrial: "Cancelar prueba",
         trialUnavailable: "No hay cambios compatibles con esta captura. Revisa los pasos de la misión o prueba una copia cercana al evento.",
         trialHelp: "Marca un logro del juego base como bloqueado para ver las pruebas disponibles. Haz una a la vez desde el ZIP original.",
@@ -11,7 +11,7 @@ export default {
         trialLoadFailed: "No se pudo cargar la copia",
         trialPrivacy: "El informe solo contiene el objetivo, el método y el resultado. Puedes compartirlo manualmente.",
         trialExport: "Descargar informe",
-        trialRisk: "Falta confirmar este método en el juego. Podría afectar a otros eventos o impedir la carga. Restaura la partida original después de cada prueba, aunque funcione.",
+        trialRisk: "Podría afectar a otros eventos o impedir la carga. Restaura la partida original después de cada prueba, aunque funcione.",
         trialConfirm: "Entiendo el riesgo y usaré esta copia para una única prueba.",
         progressMissing: "Datos de progreso no disponibles",
         notRecorded: "Sin registrar",
@@ -177,6 +177,7 @@ export default {
         visit: "Reactivar la comprobación de la visita y volver a entrar en la zona.",
         refresh: "Recargar las comprobaciones pendientes y conservar los contadores.",
     },
+    replayReports: shared.replayReports,
     trialActions: shared.trialActions,
     coreRequirements: {
         "mythical-warfare": "Atrapa a 30 enemigos distintos con la Garra dimensional.",

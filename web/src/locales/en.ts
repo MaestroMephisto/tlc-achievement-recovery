@@ -3,7 +3,7 @@ import shared from "./shared/en.json";
 export default {
     text: {
         ...shared.text,
-        trialChoice: "Choose one experimental test",
+        trialChoice: "Choose one test",
         clearTrial: "Clear test",
         trialUnavailable: "No compatible edit for this snapshot. Check the quest steps and try a backup taken near the event.",
         trialHelp: "Mark a base achievement as Still locked to see the available tests. Try one at a time, starting each from your original ZIP.",
@@ -11,7 +11,7 @@ export default {
         trialLoadFailed: "The test slot did not load",
         trialPrivacy: "The report contains only the objective, test method and result. Share it manually if you wish.",
         trialExport: "Download result report",
-        trialRisk: "This method has no confirmed in-game result. It can affect other events or prevent loading. Restore the original slot after every test, even if it works.",
+        trialRisk: "This method can affect other events or prevent loading. Restore the original slot after every test, even if it works.",
         trialConfirm: "I understand the risk and will use this copy for one test only.",
         progressMissing: "Progress data unavailable",
         notRecorded: "Not recorded",
@@ -177,6 +177,7 @@ export default {
         visit: "Reopen the visit so you can enter the area again.",
         refresh: "Reload the pending checks. Keep the recorded counts.",
     },
+    replayReports: shared.replayReports,
     trialActions: shared.trialActions,
     coreRequirements: {
         "mythical-warfare": "Use the Dimensional Claw to capture 30 distinct enemies.",

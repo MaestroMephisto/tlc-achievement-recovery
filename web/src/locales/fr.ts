@@ -3,7 +3,7 @@ import shared from "./shared/fr.json";
 export default {
     text: {
         ...shared.text,
-        trialChoice: "Choisir un essai expérimental",
+        trialChoice: "Choisir un essai",
         clearTrial: "Annuler l’essai",
         trialUnavailable: "Aucune modification compatible avec cet instantané. Vérifiez les étapes de la quête ou essayez une sauvegarde proche de l’événement.",
         trialHelp: "Marquez un succès du jeu de base comme encore verrouillé pour voir les essais disponibles. Repartez du ZIP original à chaque essai.",
@@ -11,7 +11,7 @@ export default {
         trialLoadFailed: "Le chargement de la copie a échoué",
         trialPrivacy: "Le rapport contient uniquement l’objectif, la méthode et le résultat. Vous pouvez le partager vous-même.",
         trialExport: "Télécharger le rapport",
-        trialRisk: "Cette méthode reste à confirmer en jeu. Elle peut modifier d’autres événements ou empêcher le chargement. Restaurez la sauvegarde originale après chaque essai, même en cas de réussite.",
+        trialRisk: "Cette méthode peut modifier d’autres événements ou empêcher le chargement. Restaurez la sauvegarde originale après chaque essai, même en cas de réussite.",
         trialConfirm: "Je comprends le risque et je réserve cette copie à un seul essai.",
         progressMissing: "Données de progression indisponibles",
         notRecorded: "Non enregistré",
@@ -177,6 +177,7 @@ export default {
         visit: "Réactiver le contrôle de visite puis revenir dans la zone.",
         refresh: "Recharger les vérifications en attente en conservant les compteurs.",
     },
+    replayReports: shared.replayReports,
     trialActions: shared.trialActions,
     coreRequirements: {
         "mythical-warfare": "Capturez 30 ennemis distincts avec la Griffe dimensionnelle.",
